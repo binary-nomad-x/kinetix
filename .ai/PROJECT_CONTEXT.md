@@ -17,10 +17,11 @@ Kinetix is an Angular 17 blog management system being evolved from a frontend-on
 - `ApiConfigService.useMockApi` is `true`; `environment.apiUrl` points at `/api`.
 - Repository abstraction (`*Repository` / `*MockRepository` / `*HttpRepository`) lives in each domain feature; a single provider in `core/providers/repositories.provider.ts` selects the implementation.
 - Two layouts: `BlogLayoutComponent` (public) and `AdminLayoutComponent` (guarded), nested under lazy-loaded route trees.
-- 9 NgRx slices: `posts`, `categories`, `tags`, `comments`, `users`, `media`, `settings`, `auth`, `ui` — all feature-scoped.
-- Mock auth: three seeded users, fake JWT in `localStorage` under `kinetix_token`, `AuthGuard` + `RoleGuard` on `/admin/*`.
+- 9 NgRx slices: `posts`, `categories`, `tags`, `comments`, `users`, `media`, `settings`, `auth`, `ui` — registered eagerly in `app.config.ts` (see STATE_MAP.md).
+- Client blog reads through `BlogDataService` (published-only joins); admin pages drive the NgRx slices.
+- Mock auth: three seeded users, fake JWT in `localStorage` under `kinetix_token`, `AuthGuard` + `RoleGuard` on `/admin/*`. Login credentials: `admin@kinetix.test / admin123`, `editor@kinetix.test / editor123`, `author@kinetix.test / author123`.
 - Only published posts are visible on the client.
-- Production build output remains `dist/kinetix` (Netlify-compatible). `npm run build` and `npm test -- --watch=false --browsers=ChromeHeadless` pass.
+- Production build output remains `dist/kinetix` (Netlify-compatible). `npm run build` and `npm test -- --watch=false --browsers=ChromeHeadless` pass (2026-12-16).
 
 ## Tech stack
 
@@ -36,11 +37,11 @@ Kinetix is an Angular 17 blog management system being evolved from a frontend-on
 | Area | Path | Notes |
 | --- | --- | --- |
 | Client | `/` | Blog home (hero, featured, latest, newsletter) |
-| Client | `/blog`, `/blog/:slug`, `/blog/category/:slug`, `/blog/tag/:slug`, `/blog/author/:slug`, `/blog/search` | Public reads only |
-| Client | `/about`, `/contact`, `/privacy`, `/terms` | Static pages |
-| Client | `**` | Friendly 404 |
+| Client | `/blog`, `/blog/post/:slug`, `/blog/category/:slug`, `/blog/tag/:slug`, `/blog/author/:slug`, `/blog/archive`, `/blog/archive/:month`, `/blog/search` | Public reads only |
+| Client | `/about`, `/contact`, `/privacy`, `/newsletter` | Static pages |
+| Client | `**` (root level, after admin) | Friendly 404 |
 | Admin | `/admin/login` | Mock login (unguarded) |
-| Admin | `/admin/*` | Dashboard, posts, categories, tags, comments, media, users, settings, profile, activity — guarded |
+| Admin | `/admin`, `/admin/posts`, `/admin/posts/new`, `/admin/posts/edit/:id`, `/admin/categories`, `/admin/tags`, `/admin/comments`, `/admin/media`, `/admin/users`, `/admin/settings`, `/admin/profile` | Dashboard + CRUD — guarded by `AuthGuard`; users also gated by `RoleGuard` |
 
 ## Agent memory files
 

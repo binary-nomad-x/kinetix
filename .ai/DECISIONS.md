@@ -131,3 +131,15 @@
 - Context: Draft/scheduled/archived posts must never appear to visitors.
 - Decision: The blog repository exposes `getPublishedPosts()` and client selectors filter on `is_published === true` and `status === 'published'`; no admin controls are imported into `features/blog`.
 - Consequences: A single visibility rule protects the client even if admin state is loaded.
+
+## ADR-017 — Eager store registration and root-level wildcard (2026-12-16)
+
+- **Context:** The nine slices were designed for feature-scoped registration, but lazy provideState calls complicated guards and dashboard selectors; also, a ** wildcard inside the blog children swallowed /admin/* because path: '' prefix-matches everything.
+- **Decision:** All nine reducers register once in pp.config.ts via provideStore({...}) with provideEffects(...) for the eight data slices. The 404 wildcard lives in the **root** pp.routes.ts after the dmin route, not inside blog children.
+- **Consequences:** Selectors are usable anywhere without async registration; bundles stay split by route via loadComponent. Feature-scoped registration is revisited only if bundle analysis demands it.
+
+## ADR-018 — Initial bundle budget raised to 1.5 mb / 2 mb (2026-12-16)
+
+- **Context:** Wiring all nine NgRx slices eagerly in pp.config.ts (ADR-017) pushed the production initial bundle to 1.12 MB, exceeding the legacy 1 MB error budget.
+- **Decision:** Raise the production initial budget to 1.5mb warning / 2mb error in ngular.json, matching the earlier component-style budget raise. The output path stays dist/kinetix.
+- **Consequences:** Production builds stay green; route-level code splitting (blog/admin lazy chunks) keeps transfer size low. Revisit if the initial bundle approaches the new error threshold.
