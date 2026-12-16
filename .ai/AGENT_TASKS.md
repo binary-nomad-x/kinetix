@@ -4,11 +4,7 @@ Legend: owner `agent` (AI) or `human`; status `now` / `next` / `blocked` / `done
 
 ## Now
 
-- **ID:** REF-015 — **Title:** Final context-file and verification handoff
-  - **Owner:** agent
-  - **Status:** now
-  - **Notes:** Confirm `.ai/*.md` match the code, run build + tests, then mark this item `done` and leave API work as the next task.
-  - **Files touched:** `.ai/*.md`, `README.md`, `docs/*.md`
+_No active task — the refactor is complete and verified. Start with the first item under **Next**._
 
 ## Next (prioritised)
 
@@ -37,6 +33,11 @@ Legend: owner `agent` (AI) or `human`; status `now` / `next` / `blocked` / `done
    - **Status:** next
    - **Notes:** Netlify already serves `dist/kinetix`; only API URL/CORS work remains.
    - **Files touched (planned):** Netlify config, `src/environments/environment.ts`
+6. **ID:** CI-001 — **Title:** Add the missing Angular `lint` target
+   - **Owner:** agent
+   - **Status:** next
+   - **Notes:** `.eslintrc.json` and CI's `npm run lint` exist, but `angular.json` has no `lint` target, so CI fails before build. No dependencies are needed.
+   - **Files touched (planned):** `angular.json`
 
 ## Blocked
 
@@ -69,3 +70,4 @@ Legend: owner `agent` (AI) or `human`; status `now` / `next` / `blocked` / `done
 | REF-012 | Restore production build | agent | done | 2026-12-16 | Raised component-style budget; moved global CSS to `src/styles/` | `angular.json`, `src/styles/styles.css` |
 | REF-013 | Add unit tests for post utils | agent | done | 2026-12-16 | 3 Jasmine specs; `ng test` passes headless | `features/posts/utils/post.utils.spec.ts` |
 | REF-014 | Fix legacy detail-route mismatch | agent | done | 2026-12-16 | View action now navigates to `/post/:id` consistently | `post-list.page.ts`, `post-detail.page.ts` |
+| REF-015 | Final context and verification handoff | agent | done | 2026-12-16 | `npm run build` passes (2 non-fatal warnings); `npm test -- --watch=false --browsers=ChromeHeadless` passes 3/3; output still `dist/kinetix` | `.ai/*.md`, `README.md`, `docs/*.md` |
