@@ -152,3 +152,10 @@ g serve smoke test) found the chain healthy; builds and tests were already green
 - **Decision:** Repair rather than rebuild. Remove all legacy empty directories/files, standardise the npm scripts (dev on port 4200 with --open), and close the concrete feature gaps listed in .ai/DIAGNOSIS.md. Documented deviations (no mock interceptor, per-feature store folders, shared facet page) remain intentional per ADR-010..012 and ADR-017.
 - **Consequences:** src contains no empty folders or empty files; 
 pm run dev opens http://localhost:4200/ directly. Future reports of a blank screen should start from .ai/DIAGNOSIS.md checks before touching code.
+
+## ADR-020 — Blank screen fixed by registering concrete repository providers (2026-12-16)
+
+- **Context:** The app bootstrapped and then crashed with NullInjectorError: No provider for PostMockRepository: the repository factories in REPOSITORY_PROVIDERS injected concrete *MockRepository/*HttpRepository classes that had never been registered, so the first home-page render threw and <app-root> stayed empty.
+- **Decision:** Register all concrete repository classes in REPOSITORY_PROVIDERS alongside the factory entries (single-file fix). Add a permanent render-verification harness (scripts/verify-rendering.mjs, dev-only puppeteer-core) that dumps pp-root innerHTML, exercises login, and fails on any console error.
+- **Consequences:** DI resolves at bootstrap on every environment; future regressions of this class are caught by running the harness against 
+pm run dev instead of relying on builds or HTTP-only smoke tests.

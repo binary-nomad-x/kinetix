@@ -38,6 +38,22 @@ import { UserHttpRepository, UserMockRepository, UserRepository } from '@feature
  */
 export const REPOSITORY_PROVIDERS: Provider[] = [
   { provide: ActivityRepository, useClass: ActivityMockRepository },
+  // Concrete repositories are @Injectable() without `providedIn`, so they must be
+  // registered here before the factories below can inject them as deps.
+  PostMockRepository,
+  PostHttpRepository,
+  CategoryMockRepository,
+  CategoryHttpRepository,
+  TagMockRepository,
+  TagHttpRepository,
+  CommentMockRepository,
+  CommentHttpRepository,
+  UserMockRepository,
+  UserHttpRepository,
+  MediaMockRepository,
+  MediaHttpRepository,
+  SettingsMockRepository,
+  SettingsHttpRepository,
   {
     provide: PostRepository,
     useFactory: (config: ApiConfigService, mock: PostMockRepository, http: PostHttpRepository) =>

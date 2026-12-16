@@ -1,7 +1,9 @@
 # Kinetix — Project Context
 
-**Last updated:** 2026-12-16 (post-diagnosis audit)
+**Last updated:** 2026-12-16 (blank screen fixed)
 **Updated by:** OpenCode AI agent (full blog system build + repair audit)
+
+> **Blank screen fixed — root cause:** concrete mock/HTTP repository classes were never registered as providers, so the `useFactory` deps in `REPOSITORY_PROVIDERS` threw `NullInjectorError` at bootstrap. See [BLANK_SCREEN_DIAGNOSIS.md](./BLANK_SCREEN_DIAGNOSIS.md).
 
 ## Summary
 
