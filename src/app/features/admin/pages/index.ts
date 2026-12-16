@@ -8,3 +8,4 @@ export * from './media';
 export * from './users';
 export * from './settings';
 export * from './profile';
+export * from './activity';

@@ -11,4 +11,3 @@ export * from './stat-card';
 export * from './status-badge';
 export * from './search-input';
 export * from './pagination';
-export * from './header';

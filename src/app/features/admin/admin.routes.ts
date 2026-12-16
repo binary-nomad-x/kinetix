@@ -39,6 +39,7 @@ export const ADMIN_ROUTES: Routes = [
         title: 'Admin — Users',
       },
       { path: 'settings', loadComponent: () => import('./pages').then((m) => m.AdminSettingsPage), title: 'Admin — Settings' },
+      { path: 'activity', loadComponent: () => import('./pages').then((m) => m.AdminActivityPage), title: 'Admin — Activity log' },
       { path: 'profile', loadComponent: () => import('./pages').then((m) => m.AdminProfilePage), title: 'Admin — Profile' },
     ],
   },

@@ -3,10 +3,10 @@ import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatChipsModule } from '@angular/material/chips';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Observable, of, switchMap } from 'rxjs';
+import { combineLatest, map, Observable, of, switchMap } from 'rxjs';
 import { Comment } from '@features/comments/models';
 import { LoadingSpinnerComponent } from '@shared/components';
-import { CommentFormComponent, CommentListComponent } from '../../components';
+import { CommentFormComponent, CommentListComponent, PostMetaComponent, RelatedPostsComponent } from '../../components';
 import { BlogDataService, BlogPageService } from '../../services';
 
 /** Published post detail with approved comments and a comment form. */
@@ -22,6 +22,8 @@ import { BlogDataService, BlogPageService } from '../../services';
     LoadingSpinnerComponent,
     CommentFormComponent,
     CommentListComponent,
+    PostMetaComponent,
+    RelatedPostsComponent,
   ],
   templateUrl: './post-detail.page.html',
   styleUrl: './post-detail.page.css',
@@ -37,6 +39,16 @@ export class PostDetailPage {
   /** Approved comments for the loaded post. */
   readonly comments$: Observable<Comment[]> = this.post$.pipe(
     switchMap((post) => (post ? this.data.approvedComments$(post.id) : of([]))),
+  );
+  /** Up to three posts in the same category, excluding the current one. */
+  readonly related$ = combineLatest([this.post$, this.data.publishedPosts$]).pipe(
+    map(([post, posts]) =>
+      post
+        ? posts
+            .filter((item) => item.id !== post.id && item.categorySlug === post.categorySlug)
+            .slice(0, 3)
+        : [],
+    ),
   );
   /** Confirmation after a pending comment is queued. */
   submitted = false;

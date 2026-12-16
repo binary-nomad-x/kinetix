@@ -143,3 +143,12 @@
 - **Context:** Wiring all nine NgRx slices eagerly in pp.config.ts (ADR-017) pushed the production initial bundle to 1.12 MB, exceeding the legacy 1 MB error budget.
 - **Decision:** Raise the production initial budget to 1.5mb warning / 2mb error in ngular.json, matching the earlier component-style budget raise. The output path stays dist/kinetix.
 - **Consequences:** Production builds stay green; route-level code splitting (blog/admin lazy chunks) keeps transfer size low. Revisit if the initial bundle approaches the new error threshold.
+
+## ADR-019 — Blank-screen report resolved by audit, not rebuild (2026-12-16)
+
+- **Context:** An external report claimed 
+pm run dev rendered nothing and that many folders were empty. A bootstrap-chain audit (main.ts, app.config, index.html, angular.json, styles/theme, zone.js, live 
+g serve smoke test) found the chain healthy; builds and tests were already green.
+- **Decision:** Repair rather than rebuild. Remove all legacy empty directories/files, standardise the npm scripts (dev on port 4200 with --open), and close the concrete feature gaps listed in .ai/DIAGNOSIS.md. Documented deviations (no mock interceptor, per-feature store folders, shared facet page) remain intentional per ADR-010..012 and ADR-017.
+- **Consequences:** src contains no empty folders or empty files; 
+pm run dev opens http://localhost:4200/ directly. Future reports of a blank screen should start from .ai/DIAGNOSIS.md checks before touching code.

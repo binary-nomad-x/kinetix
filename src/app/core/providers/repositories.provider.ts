@@ -1,6 +1,10 @@
 import { Provider } from '@angular/core';
 import { ApiConfigService } from '@core/services';
 import {
+  ActivityMockRepository,
+  ActivityRepository,
+} from '@features/activity/services';
+import {
   CategoryHttpRepository,
   CategoryMockRepository,
   CategoryRepository,
@@ -33,6 +37,7 @@ import { UserHttpRepository, UserMockRepository, UserRepository } from '@feature
  * HTTP repositories; no feature code needs to change.
  */
 export const REPOSITORY_PROVIDERS: Provider[] = [
+  { provide: ActivityRepository, useClass: ActivityMockRepository },
   {
     provide: PostRepository,
     useFactory: (config: ApiConfigService, mock: PostMockRepository, http: PostHttpRepository) =>

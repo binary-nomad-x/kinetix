@@ -43,6 +43,7 @@ export const BLOG_ROUTES: Routes = [
       { path: 'about', loadComponent: () => import('./pages').then((m) => m.StaticPage), data: { page: 'about' }, title: 'About' },
       { path: 'contact', loadComponent: () => import('./pages').then((m) => m.StaticPage), data: { page: 'contact' }, title: 'Contact' },
       { path: 'privacy', loadComponent: () => import('./pages').then((m) => m.StaticPage), data: { page: 'privacy' }, title: 'Privacy' },
+      { path: 'terms', loadComponent: () => import('./pages').then((m) => m.StaticPage), data: { page: 'terms' }, title: 'Terms' },
       { path: 'newsletter', loadComponent: () => import('./pages').then((m) => m.StaticPage), data: { page: 'newsletter' }, title: 'Newsletter' },
     ],
   },

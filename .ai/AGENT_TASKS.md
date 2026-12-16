@@ -4,17 +4,15 @@ Legend: owner `agent` (AI) or `human`; status `now` / `next` / `blocked` / `done
 
 ## Now
 
-- **ID:** FULL-005 — **Title:** Phase E — polish, docs, build and tests
+- **ID:** AUDIT-001 — **Title:** Blank-screen / empty-folder report — audit, repairs and re-verification
   - **Owner:** agent
-  - **Status:** now (docs refreshed 2026-12-16; build + tests green)
-  - **Notes:** Remaining: responsive/a11y pass on client pages, README route guide, `npm run lint` target (CI-001), reducer/effect specs.
+  - **Status:** done → see `.ai/DIAGNOSIS.md` (13 fixes: scripts, empty dirs/files, returnUrl guard, terms page, pipes/utils, post-meta + related posts, activity log page, bulk delete, dark mode, sidebar/topbar extraction)
+  - **Notes:** Production + dev builds green, tests 2/2, `ng serve` smoke test 200 on `/`, `/blog`, `/admin`, mock JSON.
 
 ## Next (prioritised)
 
 1. **ID:** FULL-006 — **Title:** Client UX hardening — loading spinners on every async page, meta title updates, image error fallbacks
    - **Owner:** agent / status: next.
-2. **ID:** FULL-007 — **Title:** Admin activity log page (mock data exists in `activity-log.json`)
-   - **Owner:** agent / status: next — a route exists in docs but no page yet.
 3. **ID:** PHASE5-001 — **Title:** Real Laravel/Node API and real authentication
    - **Owner:** human (backend) + agent (integration) / status: next — implement `.ai/API_CONTRACT.md`, flip `useMockApi`, replace `AuthService`.
 4. **ID:** CI-001 — **Title:** Add the missing Angular `lint` target
@@ -36,3 +34,4 @@ Legend: owner `agent` (AI) or `human`; status `now` / `next` / `blocked` / `done
 | FULL-002 | Phase B — 9 NgRx slices with entity adapters, effects wired to repositories | agent | done | 2026-12-16 | Commit `6505817`; slices registered in `app.config.ts`; store barrels flattened | `src/app/features/*/store/**` |
 | FULL-003 | Phase C — client blog (layout, home, list, detail, archive, facets, search, static, 404, newsletter, comments) | agent | done | 2026-12-16 | Commit `c319432`; published-only data via `BlogDataService`; root wildcard moved out of blog children | `src/app/features/blog/**` |
 | FULL-004 | Phase D — guarded admin (layout, login, dashboard, posts CRUD, taxonomy, comments moderation, media, users, settings, profile) | agent | done | 2026-12-16 | Commit `241e979`; `AuthGuard` on layout, `RoleGuard` on users; confirm dialogs on destructive actions | `src/app/features/admin/**` |
+| AUDIT-001 | Blank-screen / empty-folder audit + repairs | agent | done | 2026-12-16 | `.ai/DIAGNOSIS.md`; scripts standardised, 11 empty dirs + 3 empty files removed, returnUrl guard, terms page, pipes/utils, post-meta + related-posts, activity log, bulk delete, dark mode | `package.json`, `src/app/**`, `.ai/DIAGNOSIS.md` |

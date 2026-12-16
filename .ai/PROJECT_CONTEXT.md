@@ -1,15 +1,15 @@
 # Kinetix — Project Context
 
-**Last updated:** 2026-12-16
-**Updated by:** OpenCode AI agent (full blog system build)
+**Last updated:** 2026-12-16 (post-diagnosis audit)
+**Updated by:** OpenCode AI agent (full blog system build + repair audit)
 
 ## Summary
 
-Kinetix is an Angular 17 blog management system being evolved from a frontend-only learning project into a **complete, production-shaped blog system** with two clearly separated areas: a read-only, SEO-friendly public **Client (Blog)** and a full-CRUD **Admin (Blog Management)**. There is still no real backend: all data comes from JSON files under `src/assets/mock/` through a repository abstraction that is HTTP-ready, so a Laravel/Node API can be dropped in by changing one DI provider.
+Kinetix is an Angular 17 blog management system: a read-only, SEO-friendly public **Client (Blog)** and a full-CRUD **Admin (Blog Management)**. There is no real backend: all data comes from JSON files under `src/assets/mock/` through a repository abstraction that is HTTP-ready, so a Laravel/Node API can be dropped in by changing one DI provider.
 
 ## Current phase
 
-**Phase 4 — Full Blog System** (client + admin + mock data layer + 9 NgRx slices).
+**Phase 4 — Full Blog System: delivered** (client + admin + mock data layer + 9 NgRx slices). A blank-screen/empty-folder report was audited and resolved — see [DIAGNOSIS.md](./DIAGNOSIS.md) for root causes and fixes; `.ai/AGENT_TASKS.md` tracks the small follow-ups that remain.
 
 ## Current status
 
@@ -56,12 +56,13 @@ Kinetix is an Angular 17 blog management system being evolved from a frontend-on
 ## Agent handoff protocol
 
 > **Before starting any task**, an agent MUST read, in order:
-> 1. `.ai/PROJECT_CONTEXT.md`
-> 2. `.ai/AGENT_TASKS.md`
-> 3. `.ai/ARCHITECTURE.md`
-> 4. `.ai/STATE_MAP.md` (if touching state)
-> 5. `.ai/API_CONTRACT.md` (if touching services/HTTP)
-> 6. `.ai/CONVENTIONS.md`
+> 1. `.ai/DIAGNOSIS.md` (latest audit + deviations)
+> 2. `.ai/PROJECT_CONTEXT.md`
+> 3. `.ai/AGENT_TASKS.md`
+> 4. `.ai/ARCHITECTURE.md`
+> 5. `.ai/STATE_MAP.md` (if touching state)
+> 6. `.ai/API_CONTRACT.md` (if touching services/HTTP)
+> 7. `.ai/CONVENTIONS.md`
 >
 > **After finishing any task**, an agent MUST:
 > 1. Update `.ai/AGENT_TASKS.md` (move item to Done, add next item).
@@ -69,6 +70,10 @@ Kinetix is an Angular 17 blog management system being evolved from a frontend-on
 > 3. Update `.ai/API_CONTRACT.md` if endpoints/models changed.
 > 4. Add an entry to `.ai/DECISIONS.md` if an architectural choice was made.
 > 5. Update the "Last updated" line in `.ai/PROJECT_CONTEXT.md`.
+>
+> **Mock → HTTP switch:** set `ApiConfigService.useMockApi = false`, configure `environment.apiUrl`, and replace the mock factories in `core/providers/repositories.provider.ts` with the HTTP implementations (or add the planned `mockApiInterceptor`). Repositories already return `Observable<T>`, so no feature code changes are needed.
+>
+> **Verify before finishing:** run `npm run build` and `npm run dev`, and complete the 25-point checklist from the master task prompt.
 
 ## Mock → HTTP switch
 

@@ -1,29 +1,10 @@
 <mat-sidenav-container class="admin-shell">
   <mat-sidenav [opened]="sidebarOpen$ | async" mode="side" class="admin-sidenav">
-    <div class="brand">Kinetix Admin</div>
-    <mat-nav-list>
-      @for (link of links; track link.path) {
-        <a mat-list-item [routerLink]="link.path" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: link.exact }">
-          <mat-icon matListItemIcon>{{ link.icon }}</mat-icon>
-          <span matListItemTitle>{{ link.label }}</span>
-        </a>
-      }
-    </mat-nav-list>
+    <app-admin-sidebar></app-admin-sidebar>
   </mat-sidenav>
 
   <mat-sidenav-content>
-    <mat-toolbar class="admin-toolbar">
-      <button mat-icon-button (click)="toggleSidebar()" aria-label="Toggle sidebar">
-        <mat-icon>menu</mat-icon>
-      </button>
-      <span class="spacer"></span>
-      @if (user$ | async; as user) {
-        <span class="user">{{ user.name }} · {{ user.role }}</span>
-        <button mat-icon-button (click)="logout()" aria-label="Log out">
-          <mat-icon>logout</mat-icon>
-        </button>
-      }
-    </mat-toolbar>
+    <app-admin-topbar (toggle)="toggleSidebar()"></app-admin-topbar>
     <main class="admin-main">
       @if (authenticated$ | async) {
         <router-outlet></router-outlet>

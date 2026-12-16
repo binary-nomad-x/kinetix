@@ -9,9 +9,18 @@
 } @else {
   @if (posts$ | async; as posts) {
     @if (posts.length) {
+    <div class="bulk">
+      <mat-checkbox [checked]="allSelected(posts)" (change)="toggleAll(posts, $event.checked)">
+        Select all
+      </mat-checkbox>
+      <button mat-stroked-button color="warn" [disabled]="!selected.size" (click)="bulkDelete()">
+        Delete selected ({{ selected.size }})
+      </button>
+    </div>
     <table>
       <thead>
         <tr>
+          <th></th>
           <th>Title</th>
           <th>Status</th>
           <th>Published</th>
@@ -23,6 +32,10 @@
         @for (post of posts; track post.id) {
           @if (matches(post)) {
             <tr>
+              <td>
+                <mat-checkbox [checked]="selected.has(post.id)" (change)="toggle(post.id, $event.checked)" [attr.aria-label]="'Select ' + post.title">
+                </mat-checkbox>
+              </td>
               <td><a [routerLink]="['/admin/posts/edit', post.id]">{{ post.title }}</a></td>
               <td><app-status-badge [status]="post.status"></app-status-badge></td>
               <td>{{ post.published_at | date: 'shortDate' }}</td>

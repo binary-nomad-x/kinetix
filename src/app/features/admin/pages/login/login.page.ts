@@ -4,10 +4,11 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import { AuthActions } from '@features/auth';
+import { NotificationService } from '@core/services';
 import { Subscription } from 'rxjs';
 
 /** Mock login screen for the guarded admin area. */
@@ -21,7 +22,6 @@ import { Subscription } from 'rxjs';
       .wrap { display: grid; place-items: center; min-height: 100vh; background: #f3f4f6; }
       mat-card { width: min(380px, 92vw); padding: 1.5rem; }
       form { display: grid; gap: 1rem; margin-top: 1rem; }
-      .error { color: #c62828; font-size: .85rem; margin: 0; }
       .hint { color: #6b7280; font-size: .8rem; margin-top: 1rem; }
     `,
   ],
@@ -29,8 +29,13 @@ import { Subscription } from 'rxjs';
 export class AdminLoginPage {
   private readonly store = inject(Store);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   private readonly actions$ = inject(Actions);
+  private readonly notify = inject(NotificationService);
   private readonly subscription: Subscription;
+
+  /** Target URL restored after a successful login. */
+  private readonly returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') ?? '/admin';
 
   /** Email/password form. */
   readonly form = new FormBuilder().nonNullable.group({
@@ -40,8 +45,14 @@ export class AdminLoginPage {
 
   constructor() {
     this.subscription = this.actions$.pipe(ofType(AuthActions.loginSuccess)).subscribe(() => {
-      void this.router.navigate(['/admin']);
+      this.notify.success('Signed in');
+      void this.router.navigateByUrl(this.returnUrl);
     });
+    this.subscription.add(
+      this.actions$.pipe(ofType(AuthActions.loginFailure)).subscribe(() => {
+        this.notify.error('Invalid credentials');
+      }),
+    );
   }
 
   /** Dispatches the login action. */

@@ -2,10 +2,7 @@
   <article class="post-detail">
     <a routerLink="/blog" (click)="clearFilters()">← All posts</a>
     <h1>{{ post.title }}</h1>
-    <p class="meta">
-      <a [routerLink]="['/blog/category', post.categorySlug]">{{ post.categoryName }}</a> ·
-      {{ post.publishedAt | date: 'mediumDate' }} · {{ post.readingTime }} min read · {{ post.views }} views
-    </p>
+    <app-post-meta [post]="post"></app-post-meta>
     @if (post.featuredImage) {
       <img class="hero" [src]="post.featuredImage" [alt]="post.title" />
     }
@@ -24,6 +21,9 @@
       @if (submitted) {
         <p class="notice">Your comment is awaiting moderation.</p>
       }
+    }
+    @if (related$ | async; as related) {
+      <app-related-posts [posts]="related"></app-related-posts>
     }
   </article>
 } @else {
