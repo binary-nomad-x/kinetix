@@ -1,0 +1,8 @@
+<div class="picker">
+  @if (url) { <img [src]="url" alt="Selected preview" class="preview" /> }
+  <mat-form-field appearance="outline" class="url-field">
+    <mat-label>Image URL</mat-label>
+    <input matInput #urlInput [value]="url" (input)="onUrl(urlInput.value)" />
+  </mat-form-field>
+  <input type="file" accept="image/*" (change)="onFile($event)" aria-label="Upload image" />
+</div>

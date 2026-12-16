@@ -1,0 +1,16 @@
+<header class="page-header">
+  @if (breadcrumbs.length) {
+    <nav aria-label="Breadcrumb" class="breadcrumbs">
+      @for (crumb of breadcrumbs; track crumb; let last = $last) {
+        <span>{{ crumb }}@if (!last) { <span class="sep">/</span> }</span>
+      }
+    </nav>
+  }
+  <div class="heading">
+    <div>
+      <h1>{{ title }}</h1>
+      @if (subtitle) { <p>{{ subtitle }}</p> }
+    </div>
+    <div class="actions"><ng-content></ng-content></div>
+  </div>
+</header>

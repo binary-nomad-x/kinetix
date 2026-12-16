@@ -1,0 +1,4 @@
+.table-wrap { overflow-x: auto; }
+table { width: 100%; }
+tr.mat-row { cursor: pointer; }
+.empty { padding: 1.5rem; text-align: center; color: #6b7280; }

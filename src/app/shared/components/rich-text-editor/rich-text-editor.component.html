@@ -1,0 +1,12 @@
+<div class="tabs">
+  <button mat-button type="button" [class.active]="!preview" (click)="preview = false">Write</button>
+  <button mat-button type="button" [class.active]="preview" (click)="preview = true">Preview</button>
+</div>
+@if (preview) {
+  <div class="preview" [innerHTML]="render(value)"></div>
+} @else {
+  <mat-form-field appearance="outline" class="editor">
+    <mat-label>Content (Markdown or HTML)</mat-label>
+    <textarea matInput rows="12" #editor [value]="value" (input)="onInput(editor.value)"></textarea>
+  </mat-form-field>
+}

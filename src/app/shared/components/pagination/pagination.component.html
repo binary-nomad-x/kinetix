@@ -1,0 +1,19 @@
+<nav class="pagination" aria-label="Pagination">
+  <button mat-icon-button type="button" (click)="goTo(page - 1)" [disabled]="page <= 1" aria-label="Previous page">
+    <mat-icon>chevron_left</mat-icon>
+  </button>
+  @for (item of pages; track item) {
+    <button mat-button type="button" [class.active]="item === page" (click)="goTo(item)">{{ item }}</button>
+  }
+  <button mat-icon-button type="button" (click)="goTo(page + 1)" [disabled]="page >= totalPages" aria-label="Next page">
+    <mat-icon>chevron_right</mat-icon>
+  </button>
+  <mat-form-field appearance="outline" class="size-field">
+    <mat-label>Per page</mat-label>
+    <mat-select [value]="pageSize" (selectionChange)="changePageSize($event.value)">
+      @for (size of pageSizeOptions; track size) {
+        <mat-option [value]="size">{{ size }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+</nav>
