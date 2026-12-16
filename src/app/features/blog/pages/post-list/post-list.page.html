@@ -1,0 +1,30 @@
+<app-page-header title="Blog" subtitle="Every published guide, in one place."></app-page-header>
+<div class="toolbar">
+  <app-search-input (search)="onSearch($event)"></app-search-input>
+  <label>
+    Sort
+    <select (change)="onSort($event)" aria-label="Sort posts">
+      <option value="newest">Newest</option>
+      <option value="oldest">Oldest</option>
+      <option value="popular">Most viewed</option>
+    </select>
+  </label>
+</div>
+@if (page$ | async; as page) {
+  @if (page.total) {
+    <app-post-list [posts]="page.posts"></app-post-list>
+    <app-pagination
+      [page]="page.page"
+      [pageSize]="page.pageSize"
+      [total]="page.total"
+      (pageChange)="pages.setPage($event)"
+      (pageSizeChange)="pages.setPageSize($event)">
+    </app-pagination>
+  } @else {
+    <app-empty-state
+      title="No posts found"
+      message="Try another search or browse the archives."
+      actionLabel="View all posts">
+    </app-empty-state>
+  }
+}

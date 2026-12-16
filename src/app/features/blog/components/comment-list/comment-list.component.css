@@ -1,0 +1,5 @@
+.thread { display: grid; gap: 1rem; }
+.comment { border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; }
+.reply { margin: 1rem 0 0 1.5rem; background: #f9fafb; }
+time { color: #6b7280; font-size: .8rem; margin-left: .5rem; }
+.empty { color: #6b7280; }

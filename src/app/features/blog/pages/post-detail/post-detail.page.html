@@ -1,0 +1,31 @@
+@if (post$ | async; as post) {
+  <article class="post-detail">
+    <a routerLink="/blog" (click)="clearFilters()">← All posts</a>
+    <h1>{{ post.title }}</h1>
+    <p class="meta">
+      <a [routerLink]="['/blog/category', post.categorySlug]">{{ post.categoryName }}</a> ·
+      {{ post.publishedAt | date: 'mediumDate' }} · {{ post.readingTime }} min read · {{ post.views }} views
+    </p>
+    @if (post.featuredImage) {
+      <img class="hero" [src]="post.featuredImage" [alt]="post.title" />
+    }
+    <div class="content">{{ post.description }}</div>
+    <mat-chip-set aria-label="Tags">
+      @for (tag of post.tags; track tag.slug) {
+        <a mat-chip [routerLink]="['/blog/tag', tag.slug]">{{ tag.name }}</a>
+      }
+    </mat-chip-set>
+    <p class="author">
+      Written by <a [routerLink]="['/blog/author', post.authorSlug]">{{ post.authorName }}</a>
+    </p>
+    @if (comments$ | async; as comments) {
+      <app-comment-list [comments]="comments"></app-comment-list>
+      <app-comment-form (submitComment)="addComment(post.id, $event)"></app-comment-form>
+      @if (submitted) {
+        <p class="notice">Your comment is awaiting moderation.</p>
+      }
+    }
+  </article>
+} @else {
+  <app-loading-spinner label="Loading post…"></app-loading-spinner>
+}

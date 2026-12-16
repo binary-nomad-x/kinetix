@@ -1,0 +1,8 @@
+<app-page-header title="Archives" subtitle="Browse posts by publication month."></app-page-header>
+@if (months$ | async; as months) {
+  <mat-chip-set aria-label="Monthly archives">
+    @for (month of months; track month.slug) {
+      <a mat-chip [routerLink]="['/blog/archive', month.slug]">{{ month.label }} ({{ month.count }})</a>
+    }
+  </mat-chip-set>
+}

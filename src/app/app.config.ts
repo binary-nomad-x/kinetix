@@ -10,15 +10,64 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatStepperModule } from '@angular/material/stepper';
+import { provideEffects } from '@ngrx/effects';
 import { provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { environment } from '@env/environment';
 import { REPOSITORY_PROVIDERS } from '@core/providers';
+import {
+  AuthEffects,
+  authReducer,
+  AUTH_FEATURE_KEY,
+  CategoriesEffects,
+  categoriesReducer,
+  CATEGORIES_FEATURE_KEY,
+  CommentsEffects,
+  commentsReducer,
+  COMMENTS_FEATURE_KEY,
+  MediaEffects,
+  mediaReducer,
+  MEDIA_FEATURE_KEY,
+  PostsEffects,
+  postsReducer,
+  POSTS_FEATURE_KEY,
+  SettingsEffects,
+  settingsReducer,
+  SETTINGS_FEATURE_KEY,
+  TagsEffects,
+  tagsReducer,
+  TAGS_FEATURE_KEY,
+  uiReducer,
+  UI_FEATURE_KEY,
+  UsersEffects,
+  usersReducer,
+  USERS_FEATURE_KEY,
+} from './features';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideStore(),
+    provideStore({
+      [POSTS_FEATURE_KEY]: postsReducer,
+      [CATEGORIES_FEATURE_KEY]: categoriesReducer,
+      [TAGS_FEATURE_KEY]: tagsReducer,
+      [COMMENTS_FEATURE_KEY]: commentsReducer,
+      [USERS_FEATURE_KEY]: usersReducer,
+      [MEDIA_FEATURE_KEY]: mediaReducer,
+      [SETTINGS_FEATURE_KEY]: settingsReducer,
+      [AUTH_FEATURE_KEY]: authReducer,
+      [UI_FEATURE_KEY]: uiReducer,
+    }),
+    provideEffects(
+      PostsEffects,
+      CategoriesEffects,
+      TagsEffects,
+      CommentsEffects,
+      UsersEffects,
+      MediaEffects,
+      SettingsEffects,
+      AuthEffects,
+    ),
     provideStoreDevtools({ maxAge: 25, logOnly: environment.production }),
     provideRouter(routes, withComponentInputBinding(), withEnabledBlockingInitialNavigation()),
     provideAnimations(),

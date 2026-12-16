@@ -1,0 +1,19 @@
+@if (enabled) {
+  <form [formGroup]="form" (ngSubmit)="submit()" class="comment-form">
+    <h2>Leave a comment</h2>
+    <mat-form-field appearance="outline">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="authorName" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" formControlName="authorEmail" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Comment</mat-label>
+      <textarea matInput rows="4" formControlName="content"></textarea>
+    </mat-form-field>
+    <button mat-raised-button color="primary" type="submit">Post comment</button>
+    <p class="hint">New comments are reviewed before appearing publicly.</p>
+  </form>
+}

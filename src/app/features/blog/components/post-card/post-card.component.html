@@ -1,0 +1,24 @@
+<mat-card class="post-card">
+  @if (post.featuredImage) {
+    <img mat-card-image [src]="post.featuredImage" [alt]="post.title" loading="lazy" />
+  }
+  <mat-card-header>
+    <mat-card-title><a [routerLink]="['/blog/post', post.slug]">{{ post.title }}</a></mat-card-title>
+    <mat-card-subtitle>
+      <a [routerLink]="['/blog/category', post.categorySlug]">{{ post.categoryName }}</a>
+      · {{ post.publishedAt | date: 'mediumDate' }} · {{ post.readingTime }} min read
+    </mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <p>{{ post.excerpt }}</p>
+    <mat-chip-set aria-label="Tags">
+      @for (tag of post.tags; track tag.slug) {
+        <a mat-chip [routerLink]="['/blog/tag', tag.slug]">{{ tag.name }}</a>
+      }
+    </mat-chip-set>
+  </mat-card-content>
+  <mat-card-actions>
+    <a mat-button color="primary" [routerLink]="['/blog/post', post.slug]">Read more</a>
+    <span class="author">By <a [routerLink]="['/blog/author', post.authorSlug]">{{ post.authorName }}</a></span>
+  </mat-card-actions>
+</mat-card>
