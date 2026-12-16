@@ -7,8 +7,10 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Store } from '@ngrx/store';
 import { NotificationService } from '@core/services';
+import { PendingChangesService } from '@core/guards';
 import { PageHeaderComponent } from '@shared/components';
 import { Post, PostStatus } from '@features/posts';
 import { CategoriesActions, selectAllCategories } from '@features/categories';
@@ -46,6 +48,7 @@ export class AdminPostEditorPage {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly notify = inject(NotificationService);
+  private readonly pendingChanges = inject(PendingChangesService);
   private readonly formBuilder = new FormBuilder();
   /** Existing post id when editing. */
   readonly postId = this.route.snapshot.paramMap.get('id');
@@ -73,6 +76,10 @@ export class AdminPostEditorPage {
     this.store.dispatch(CategoriesActions.loadCategories());
     this.store.dispatch(TagsActions.loadTags());
     this.store.dispatch(PostsActions.loadPosts());
+    // Track dirty state for unsavedChangesGuard.
+    this.form.valueChanges
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.pendingChanges.setDirty('post-editor', this.form.dirty));
     if (this.postId) {
       this.store.select(selectAllPosts).subscribe((posts) => {
         const post = posts.find((item) => item.id === this.postId);

@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { AuthGuard, RoleGuard } from '@core/guards';
+import { AuthGuard, guestGuard, RoleGuard, unsavedChangesGuard } from '@core/guards';
 import { AdminLayoutComponent } from './layout';
 import {
   AdminCategoriesPage,
@@ -17,7 +17,7 @@ import {
 
 /** Lazy-loaded admin routes; everything except login requires authentication. */
 export const ADMIN_ROUTES: Routes = [
-  { path: 'login', loadComponent: () => import('./pages').then((m) => m.AdminLoginPage), title: 'Admin — Sign in' },
+  { path: 'login', loadComponent: () => import('./pages').then((m) => m.AdminLoginPage), canActivate: [guestGuard], title: 'Admin — Sign in' },
   {
     path: '',
     component: AdminLayoutComponent,
@@ -25,8 +25,8 @@ export const ADMIN_ROUTES: Routes = [
     children: [
       { path: '', loadComponent: () => import('./pages').then((m) => m.AdminDashboardPage), title: 'Admin — Dashboard' },
       { path: 'posts', loadComponent: () => import('./pages').then((m) => m.AdminPostsPage), title: 'Admin — Posts' },
-      { path: 'posts/new', loadComponent: () => import('./pages').then((m) => m.AdminPostEditorPage), title: 'Admin — New post' },
-      { path: 'posts/edit/:id', loadComponent: () => import('./pages').then((m) => m.AdminPostEditorPage), title: 'Admin — Edit post' },
+      { path: 'posts/new', loadComponent: () => import('./pages').then((m) => m.AdminPostEditorPage), canDeactivate: [unsavedChangesGuard], title: 'Admin — New post' },
+      { path: 'posts/edit/:id', loadComponent: () => import('./pages').then((m) => m.AdminPostEditorPage), canDeactivate: [unsavedChangesGuard], title: 'Admin — Edit post' },
       { path: 'categories', loadComponent: () => import('./pages').then((m) => m.AdminCategoriesPage), title: 'Admin — Categories' },
       { path: 'tags', loadComponent: () => import('./pages').then((m) => m.AdminTagsPage), title: 'Admin — Tags' },
       { path: 'comments', loadComponent: () => import('./pages').then((m) => m.AdminCommentsPage), title: 'Admin — Comments' },
