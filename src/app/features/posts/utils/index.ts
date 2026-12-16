@@ -1,1 +1,1 @@
-// Public API for posts utilities.
+export * from './post.utils';
