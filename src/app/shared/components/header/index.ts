@@ -1,1 +1,1 @@
-// Public API for the application header.
+export { HeaderComponent } from './header.component';
