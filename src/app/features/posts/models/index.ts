@@ -1,1 +1,1 @@
-// Public API for posts models and DTOs.
+export * from './post.model';
