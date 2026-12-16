@@ -1,1 +1,1 @@
-// Public API for environment configuration.
+export * from './environment';

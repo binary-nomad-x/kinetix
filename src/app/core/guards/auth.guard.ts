@@ -1,18 +1,16 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { CanActivate, Router, UrlTree } from '@angular/router';
-import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
 import { AuthService } from '@core/services';
 
+/** Redirects unauthenticated visitors to the admin login page. */
 @Injectable({ providedIn: 'root' })
 export class AuthGuard implements CanActivate {
-  constructor(private readonly auth: AuthService, private readonly router: Router) {}
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
 
-  canActivate(): Observable<boolean | UrlTree> {
-    return this.auth.isAuthenticated().pipe(
-      map((isAuthenticated) =>
-        isAuthenticated ? true : this.router.createUrlTree(['/login']),
-      ),
-    );
+  canActivate(): true | UrlTree {
+    return this.auth.isAuthenticatedSnapshot()
+      ? true
+      : this.router.createUrlTree(['/admin/login']);
   }
 }
