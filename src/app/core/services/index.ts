@@ -1,1 +1,2 @@
-// Public API for core singleton services.
+export { AuthService } from './auth.service';
+export { ToastService } from './toast.service';

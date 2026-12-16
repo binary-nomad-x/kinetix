@@ -1,1 +1,1 @@
-// Public API for route guards.
+export { AuthGuard } from './auth.guard';

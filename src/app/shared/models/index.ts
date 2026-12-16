@@ -1,1 +1,1 @@
-// Public API for shared interfaces and types.
+export * from './toast.model';
