@@ -25,6 +25,12 @@ export class MediaHttpRepository extends HttpCollectionRepository<MediaItem> imp
     return this.http.post<MediaItem>(this.baseUrl, item); // TODO: multipart upload
   }
 
+  upload(file: File): Observable<MediaItem> {
+    const formData = new FormData();
+    formData.set('file', file, file.name);
+    return this.http.post<MediaItem>(this.endpoints.media.upload, formData); // multipart/form-data
+  }
+
   updateMedia(item: MediaItem): Observable<MediaItem> {
     return this.update(item);
   }

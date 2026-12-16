@@ -40,4 +40,20 @@ export class PostHttpRepository extends HttpCollectionRepository<Post> implement
   deletePost(id: string): Observable<boolean> {
     return this.remove(id);
   }
+
+  publishPost(id: string): Observable<Post> {
+    return this.postAction(id, 'publish');
+  }
+
+  unpublishPost(id: string): Observable<Post> {
+    return this.postAction(id, 'unpublish');
+  }
+
+  bulkDeletePosts(ids: string[]): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}/bulk-delete`, { ids });
+  }
+
+  bulkPublishPosts(ids: string[]): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}/bulk-publish`, { ids });
+  }
 }
