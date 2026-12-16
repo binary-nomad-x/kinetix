@@ -1,0 +1,248 @@
+/* You can add global styles to this file, and also import other style files */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
+
+/* Global styles for MatSnackBar */
+.snack-bar {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 16px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.snack-bar-success {
+  background-color: #4caf50;
+  /* Green for success */
+  color: white;
+}
+
+.snack-bar-warning {
+  background-color: #ff9800;
+  /* Orange for warning */
+  color: white;
+}
+
+.snack-bar-error {
+  background-color: #f44336;
+  /* Red for error */
+  color: white;
+}
+
+.snack-bar-action {
+  color: #ffffff;
+  /* Ensure action text (e.g., "Close") is white */
+  margin-left: 16px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.snack-bar-action:hover {
+  color: #e0e0e0;
+  /* Lighter white on hover for interactivity */
+}
+
+.mat-snack-bar-container {
+  border-radius: 8px;
+  /* Ensure the container matches the snackbar */
+}
+
+
+/* default values for border */
+
+
+/* Ensure Material table cells respect our custom padding */
+.mat-mdc-cell,
+.mat-mdc-header-cell {
+  padding-top: 1rem !important;
+  padding-bottom: 1rem !important;
+}
+
+/* Prevent border from collapsing into content */
+.mat-mdc-row {
+  border-bottom-width: 1px !important;
+  border-bottom-style: solid !important;
+}
+
+/* Beautiful focus rings that match your design */
+button.mat-mdc-icon-button:focus-visible {
+  outline: 2px solid #6366f1;
+  /* indigo-500 */
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+/* Ensure focus state overrides hover state */
+button.mat-mdc-icon-button:focus-visible:hover {
+  transform: none;
+}
+
+
+/* Smooth slide-in animation from top-right */
+.custom-snackbar {
+  /* Override default Material snackbar positioning for top-right slide */
+  margin-top: 16px !important;
+  margin-right: 16px !important;
+
+  /* Visual polish matching your Tailwind design */
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1),
+    0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+  font-family: inherit !important;
+  min-width: 300px !important;
+  max-width: 420px !important;
+
+  /* Action button styling */
+  .mdc-button__label {
+    color: #818cf8 !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.025em !important;
+  }
+
+  /* Message text */
+  .mat-mdc-snack-bar-label {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    padding: 4px 0 !important;
+  }
+}
+
+/* Override the default animation to slide from right instead of fade */
+.cdk-overlay-pane.mat-mdc-snack-bar-panel {
+  animation: slideInRight 0.35s cubic-bezier(0.21, 1.02, 0.73, 1) forwards !important;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+
+/* ============================================
+   CUSTOM TOAST - TOP RIGHT SLIDE-IN
+   ============================================ */
+
+/* Base toast styling */
+.custom-toast {
+  margin-top: 20px !important;
+  margin-right: 20px !important;
+  border-radius: 12px !important;
+  min-width: 320px !important;
+  max-width: 480px !important;
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+  font-family: inherit !important;
+  overflow: hidden !important;
+
+  /* Left accent bar */
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    border-radius: 12px 0 0 12px;
+  }
+
+  .mat-mdc-snack-bar-label {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    padding: 2px 0 !important;
+    color: inherit !important;
+  }
+
+  .mat-mdc-button-base {
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.03em !important;
+    font-size: 12px !important;
+  }
+}
+
+/* Type-specific colors */
+.toast-success {
+  background-color: #f0fdf4 !important;
+  color: #166534 !important;
+
+  &::before {
+    background-color: #22c55e;
+  }
+
+  .mat-mdc-button-base {
+    color: #16a34a !important;
+  }
+}
+
+.toast-error {
+  background-color: #fef2f2 !important;
+  color: #991b1b !important;
+
+  &::before {
+    background-color: #ef4444;
+  }
+
+  .mat-mdc-button-base {
+    color: #dc2626 !important;
+  }
+}
+
+.toast-warning {
+  background-color: #fffbeb !important;
+  color: #92400e !important;
+
+  &::before {
+    background-color: #f59e0b;
+  }
+
+  .mat-mdc-button-base {
+    color: #d97706 !important;
+  }
+}
+
+/* ============================================
+   ANIMATION OVERRIDE - SLIDE FROM RIGHT
+   ============================================ */
+
+/* Target the overlay pane that wraps the snackbar */
+.cdk-overlay-pane:has(.custom-toast) {
+  animation: toastSlideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+/* Exit animation handled via ngOnDestroy hook below */
+@keyframes toastSlideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(80px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
