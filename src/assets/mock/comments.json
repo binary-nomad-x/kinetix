@@ -1,0 +1,362 @@
+[
+  {
+    "id": "comment-01",
+    "post_id": "post-01",
+    "author_name": "Jamie Lee",
+    "author_email": "reader1@example.com",
+    "content": "Great explanation — the entity adapter example finally clicked for me!",
+    "status": "spam",
+    "parent_id": "comment-00",
+    "created_at": "2025-04-01T09:00:00.000Z"
+  },
+  {
+    "id": "comment-02",
+    "post_id": "post-02",
+    "author_name": "Alex Kim",
+    "author_email": "reader2@example.com",
+    "content": "Would love a follow-up on testing effects with provideMockActions.",
+    "status": "approved",
+    "parent_id": null,
+    "created_at": "2025-05-02T09:00:00.000Z"
+  },
+  {
+    "id": "comment-03",
+    "post_id": "post-03",
+    "author_name": "Taylor Swift",
+    "author_email": "reader3@example.com",
+    "content": "This saved me hours. Thank you for the detailed write-up.",
+    "status": "approved",
+    "parent_id": null,
+    "created_at": "2025-06-03T09:00:00.000Z"
+  },
+  {
+    "id": "comment-04",
+    "post_id": "post-04",
+    "author_name": "Jordan Bell",
+    "author_email": "reader4@example.com",
+    "content": "I disagree about lazy loading everything; small apps may not need it.",
+    "status": "pending",
+    "parent_id": null,
+    "created_at": "2025-07-04T09:00:00.000Z"
+  },
+  {
+    "id": "comment-05",
+    "post_id": "post-05",
+    "author_name": "Casey Smith",
+    "author_email": "reader5@example.com",
+    "content": "Can you cover hydration in a future article?",
+    "status": "pending",
+    "parent_id": null,
+    "created_at": "2025-08-05T09:00:00.000Z"
+  },
+  {
+    "id": "comment-06",
+    "post_id": "post-06",
+    "author_name": "Riley Clark",
+    "author_email": "reader6@example.com",
+    "content": "The repository pattern made our API swap painless. Highly recommended.",
+    "status": "rejected",
+    "parent_id": null,
+    "created_at": "2025-09-06T09:00:00.000Z"
+  },
+  {
+    "id": "comment-07",
+    "post_id": "post-07",
+    "author_name": "Jamie Lee",
+    "author_email": "reader7@example.com",
+    "content": "Nice work, but the code sample has a typo in the selector.",
+    "status": "spam",
+    "parent_id": null,
+    "created_at": "2025-10-07T09:00:00.000Z"
+  },
+  {
+    "id": "comment-08",
+    "post_id": "post-08",
+    "author_name": "Alex Kim",
+    "author_email": "reader8@example.com",
+    "content": "Clear and concise. Exactly what I was looking for.",
+    "status": "approved",
+    "parent_id": "comment-07",
+    "created_at": "2025-11-08T09:00:00.000Z"
+  },
+  {
+    "id": "comment-09",
+    "post_id": "post-09",
+    "author_name": "Taylor Swift",
+    "author_email": "reader9@example.com",
+    "content": "How do you handle optimistic updates with this approach?",
+    "status": "approved",
+    "parent_id": null,
+    "created_at": "2025-12-09T09:00:00.000Z"
+  },
+  {
+    "id": "comment-10",
+    "post_id": "post-10",
+    "author_name": "Jordan Bell",
+    "author_email": "reader10@example.com",
+    "content": "Bookmarked for our next refactor.",
+    "status": "approved",
+    "parent_id": null,
+    "created_at": "2025-04-10T09:00:00.000Z"
+  },
+  {
+    "id": "comment-11",
+    "post_id": "post-11",
+    "author_name": "Casey Smith",
+    "author_email": "reader11@example.com",
+    "content": "Great explanation — the entity adapter example finally clicked for me!",
+    "status": "approved",
+    "parent_id": null,
+    "created_at": "2025-05-11T09:00:00.000Z"
+  },
+  {
+    "id": "comment-12",
+    "post_id": "post-12",
+    "author_name": "Riley Clark",
+    "author_email": "reader12@example.com",
+    "content": "Would love a follow-up on testing effects with provideMockActions.",
+    "status": "pending",
+    "parent_id": null,
+    "created_at": "2025-06-12T09:00:00.000Z"
+  },
+  {
+    "id": "comment-13",
+    "post_id": "post-13",
+    "author_name": "Jamie Lee",
+    "author_email": "reader13@example.com",
+    "content": "This saved me hours. Thank you for the detailed write-up.",
+    "status": "pending",
+    "parent_id": null,
+    "created_at": "2025-07-13T09:00:00.000Z"
+  },
+  {
+    "id": "comment-14",
+    "post_id": "post-14",
+    "author_name": "Alex Kim",
+    "author_email": "reader14@example.com",
+    "content": "I disagree about lazy loading everything; small apps may not need it.",
+    "status": "rejected",
+    "parent_id": null,
+    "created_at": "2025-08-14T09:00:00.000Z"
+  },
+  {
+    "id": "comment-15",
+    "post_id": "post-15",
+    "author_name": "Taylor Swift",
+    "author_email": "reader15@example.com",
+    "content": "Can you cover hydration in a future article?",
+    "status": "spam",
+    "parent_id": "comment-14",
+    "created_at": "2025-09-15T09:00:00.000Z"
+  },
+  {
+    "id": "comment-16",
+    "post_id": "post-16",
+    "author_name": "Jordan Bell",
+    "author_email": "reader16@example.com",
+    "content": "The repository pattern made our API swap painless. Highly recommended.",
+    "status": "approved",
+    "parent_id": null,
+    "created_at": "2025-10-16T09:00:00.000Z"
+  },
+  {
+    "id": "comment-17",
+    "post_id": "post-17",
+    "author_name": "Casey Smith",
+    "author_email": "reader17@example.com",
+    "content": "Nice work, but the code sample has a typo in the selector.",
+    "status": "approved",
+    "parent_id": null,
+    "created_at": "2025-11-17T09:00:00.000Z"
+  },
+  {
+    "id": "comment-18",
+    "post_id": "post-18",
+    "author_name": "Riley Clark",
+    "author_email": "reader18@example.com",
+    "content": "Clear and concise. Exactly what I was looking for.",
+    "status": "approved",
+    "parent_id": null,
+    "created_at": "2025-12-18T09:00:00.000Z"
+  },
+  {
+    "id": "comment-19",
+    "post_id": "post-19",
+    "author_name": "Jamie Lee",
+    "author_email": "reader19@example.com",
+    "content": "How do you handle optimistic updates with this approach?",
+    "status": "approved",
+    "parent_id": null,
+    "created_at": "2025-04-19T09:00:00.000Z"
+  },
+  {
+    "id": "comment-20",
+    "post_id": "post-20",
+    "author_name": "Alex Kim",
+    "author_email": "reader20@example.com",
+    "content": "Bookmarked for our next refactor.",
+    "status": "pending",
+    "parent_id": null,
+    "created_at": "2025-05-20T09:00:00.000Z"
+  },
+  {
+    "id": "comment-21",
+    "post_id": "post-21",
+    "author_name": "Taylor Swift",
+    "author_email": "reader21@example.com",
+    "content": "Great explanation — the entity adapter example finally clicked for me!",
+    "status": "pending",
+    "parent_id": null,
+    "created_at": "2025-06-21T09:00:00.000Z"
+  },
+  {
+    "id": "comment-22",
+    "post_id": "post-22",
+    "author_name": "Jordan Bell",
+    "author_email": "reader22@example.com",
+    "content": "Would love a follow-up on testing effects with provideMockActions.",
+    "status": "rejected",
+    "parent_id": "comment-21",
+    "created_at": "2025-07-22T09:00:00.000Z"
+  },
+  {
+    "id": "comment-23",
+    "post_id": "post-23",
+    "author_name": "Casey Smith",
+    "author_email": "reader23@example.com",
+    "content": "This saved me hours. Thank you for the detailed write-up.",
+    "status": "spam",
+    "parent_id": null,
+    "created_at": "2025-08-23T09:00:00.000Z"
+  },
+  {
+    "id": "comment-24",
+    "post_id": "post-24",
+    "author_name": "Riley Clark",
+    "author_email": "reader24@example.com",
+    "content": "I disagree about lazy loading everything; small apps may not need it.",
+    "status": "approved",
+    "parent_id": null,
+    "created_at": "2025-09-24T09:00:00.000Z"
+  },
+  {
+    "id": "comment-25",
+    "post_id": "post-01",
+    "author_name": "Jamie Lee",
+    "author_email": "reader25@example.com",
+    "content": "Can you cover hydration in a future article?",
+    "status": "approved",
+    "parent_id": null,
+    "created_at": "2025-10-25T09:00:00.000Z"
+  },
+  {
+    "id": "comment-26",
+    "post_id": "post-02",
+    "author_name": "Alex Kim",
+    "author_email": "reader26@example.com",
+    "content": "The repository pattern made our API swap painless. Highly recommended.",
+    "status": "approved",
+    "parent_id": null,
+    "created_at": "2025-11-26T09:00:00.000Z"
+  },
+  {
+    "id": "comment-27",
+    "post_id": "post-03",
+    "author_name": "Taylor Swift",
+    "author_email": "reader27@example.com",
+    "content": "Nice work, but the code sample has a typo in the selector.",
+    "status": "approved",
+    "parent_id": null,
+    "created_at": "2025-12-27T09:00:00.000Z"
+  },
+  {
+    "id": "comment-28",
+    "post_id": "post-04",
+    "author_name": "Jordan Bell",
+    "author_email": "reader28@example.com",
+    "content": "Clear and concise. Exactly what I was looking for.",
+    "status": "pending",
+    "parent_id": null,
+    "created_at": "2025-04-01T09:00:00.000Z"
+  },
+  {
+    "id": "comment-29",
+    "post_id": "post-05",
+    "author_name": "Casey Smith",
+    "author_email": "reader29@example.com",
+    "content": "How do you handle optimistic updates with this approach?",
+    "status": "pending",
+    "parent_id": "comment-28",
+    "created_at": "2025-05-02T09:00:00.000Z"
+  },
+  {
+    "id": "comment-30",
+    "post_id": "post-06",
+    "author_name": "Riley Clark",
+    "author_email": "reader30@example.com",
+    "content": "Bookmarked for our next refactor.",
+    "status": "spam",
+    "parent_id": null,
+    "created_at": "2025-06-03T09:00:00.000Z"
+  },
+  {
+    "id": "comment-31",
+    "post_id": "post-07",
+    "author_name": "Jamie Lee",
+    "author_email": "reader31@example.com",
+    "content": "Great explanation — the entity adapter example finally clicked for me!",
+    "status": "spam",
+    "parent_id": null,
+    "created_at": "2025-07-04T09:00:00.000Z"
+  },
+  {
+    "id": "comment-32",
+    "post_id": "post-08",
+    "author_name": "Alex Kim",
+    "author_email": "reader32@example.com",
+    "content": "Would love a follow-up on testing effects with provideMockActions.",
+    "status": "approved",
+    "parent_id": null,
+    "created_at": "2025-08-05T09:00:00.000Z"
+  },
+  {
+    "id": "comment-33",
+    "post_id": "post-09",
+    "author_name": "Taylor Swift",
+    "author_email": "reader33@example.com",
+    "content": "This saved me hours. Thank you for the detailed write-up.",
+    "status": "approved",
+    "parent_id": null,
+    "created_at": "2025-09-06T09:00:00.000Z"
+  },
+  {
+    "id": "comment-34",
+    "post_id": "post-10",
+    "author_name": "Jordan Bell",
+    "author_email": "reader34@example.com",
+    "content": "I disagree about lazy loading everything; small apps may not need it.",
+    "status": "approved",
+    "parent_id": null,
+    "created_at": "2025-10-07T09:00:00.000Z"
+  },
+  {
+    "id": "comment-35",
+    "post_id": "post-11",
+    "author_name": "Casey Smith",
+    "author_email": "reader35@example.com",
+    "content": "Can you cover hydration in a future article?",
+    "status": "approved",
+    "parent_id": null,
+    "created_at": "2025-11-08T09:00:00.000Z"
+  },
+  {
+    "id": "comment-36",
+    "post_id": "post-12",
+    "author_name": "Riley Clark",
+    "author_email": "reader36@example.com",
+    "content": "The repository pattern made our API swap painless. Highly recommended.",
+    "status": "pending",
+    "parent_id": "comment-35",
+    "created_at": "2025-12-09T09:00:00.000Z"
+  }
+]
