@@ -3,23 +3,24 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
-import { AuthService } from './auth.service';
+import { APP_ROUTE_LINKS } from '../../../../app.constants';
+import { AuthService } from '@core/services';
+import { toErrorMessage } from '@shared/utils';
 
 @Component({
   selector: 'app-login',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
-  templateUrl: './login.component.html',
-  styleUrls: ['./login.component.css'],
+  templateUrl: './login.page.html',
+  styleUrls: ['./login.page.css'],
 })
 export class LoginComponent implements OnDestroy {
-
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly destroy$ = new Subject<void>();
 
-  loginForm = this.fb.nonNullable.group({
+  readonly loginForm = this.fb.nonNullable.group({
     username: ['', [Validators.required, Validators.minLength(3)]],
     password: ['', [Validators.required, Validators.minLength(6)]],
     remember: false,
@@ -65,23 +66,18 @@ export class LoginComponent implements OnDestroy {
     this.auth.login(username, password)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: success => {
+        next: (success) => {
           this.isLoading = false;
-
           if (success) {
-            this.router.navigate(['/']);
+            this.router.navigate([APP_ROUTE_LINKS.root]);
             return;
           }
-
           this.errorMessage = 'Invalid credentials. Please try again.';
           this.password.reset();
         },
-        error: error => {
+        error: (error: unknown) => {
           this.isLoading = false;
-          this.errorMessage =
-            error?.error?.message ||
-            error?.message ||
-            'Something went wrong. Please try again.';
+          this.errorMessage = toErrorMessage(error, 'Something went wrong. Please try again.');
         },
       });
   }

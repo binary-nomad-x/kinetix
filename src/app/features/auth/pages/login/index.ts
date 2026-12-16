@@ -1,1 +1,1 @@
-// Public API for the login page.
+export { LoginComponent } from './login.page';

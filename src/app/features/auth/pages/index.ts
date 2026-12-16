@@ -1,1 +1,1 @@
-// Public API for routed auth pages.
+export * from './login';
