@@ -5,6 +5,7 @@ export const POSTS_ROUTE_PATHS = {
   create: 'create',
   edit: 'edit/:id',
   multiStepCreate: 'multi-step-create',
+  wildcard: '**',
 } as const;
 
 /** RouterLink targets used by posts pages. */

@@ -32,12 +32,12 @@ export class MultiStepPostFormComponent {
   private readonly postService = inject(PostService);
   private readonly router = inject(Router);
 
-  readonly masterForm = this.fb.group({
-    step1: this.fb.group({
+  readonly masterForm = this.fb.nonNullable.group({
+    step1: this.fb.nonNullable.group({
       title: ['', Validators.required],
       slug: ['', Validators.required],
     }),
-    step2: this.fb.group({
+    step2: this.fb.nonNullable.group({
       excerpt: ['', Validators.required],
       description: ['', Validators.required],
       is_published: [false],
