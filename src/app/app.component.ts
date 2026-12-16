@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
-import { HeaderComponent } from './components/header/header.component';
+import { HeaderComponent } from '@shared/components';
 
 @Component({
   selector: 'app-root',

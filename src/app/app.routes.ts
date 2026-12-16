@@ -1,24 +1,18 @@
 import { Routes } from '@angular/router';
-import { PostListComponent } from './components/post-list/post-list.component';
-import { PostDetailComponent } from './components/post-detail/post-detail.component';
-import { PostCreateComponent } from './components/post-create/post-create.component';
-import { PostEditComponent } from './components/post-edit/post-edit.component';
-import { LoginComponent } from './auth/login.component';
-import { AuthGuard } from './auth/auth.guard';
-import { MultiStepPostFormComponent } from './components/multi-step-form/multi-step-form.component';
+import { APP_ROUTE_PATHS } from './app.constants';
+import { AuthGuard } from '@core/guards';
+import { AUTH_ROUTE_PATHS } from '@features/auth/auth.constants';
+import { POSTS_ROUTE_PATHS } from '@features/posts/posts.constants';
 
 export const routes: Routes = [
-  { path: 'login', component: LoginComponent },
   {
-    path: '',
-    canActivate: [AuthGuard],
-    children: [
-      { path: '', component: PostListComponent },
-      { path: 'post/:id', component: PostDetailComponent },
-      { path: 'create', component: PostCreateComponent },
-      { path: 'edit/:id', component: PostEditComponent },
-      { path: 'multi-step-create', component: MultiStepPostFormComponent },
-      { path: '**', redirectTo: '', pathMatch: 'full' },
-    ],
+    path: AUTH_ROUTE_PATHS.login,
+    loadChildren: () => import('@features/auth').then((module) => module.AUTH_ROUTES),
   },
+  {
+    path: POSTS_ROUTE_PATHS.list,
+    canActivate: [AuthGuard],
+    loadChildren: () => import('@features/posts').then((module) => module.POSTS_ROUTES),
+  },
+  { path: APP_ROUTE_PATHS.wildcard, redirectTo: POSTS_ROUTE_PATHS.list },
 ];

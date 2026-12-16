@@ -6,6 +6,21 @@ The project currently focuses on building a modern Angular frontend for managing
 
 > **Current status:** Frontend-only. The application does not have a real backend API yet. A Laravel or Node.js API will be developed and integrated in a future phase.
 
+## For AI Agents & Contributors
+
+This repository keeps an explicit, machine-readable memory in `.ai/`. Read these before changing code:
+
+- [Project context](.ai/PROJECT_CONTEXT.md) — single source of truth, phase, stack, handoff protocol
+- [Agent tasks](.ai/AGENT_TASKS.md) — Now / Next / Blocked / Done; the primary handoff artifact
+- [Architecture](.ai/ARCHITECTURE.md) — layering, data flow, how to add a feature
+- [State map](.ai/STATE_MAP.md) — NgRx slice, actions, effects, selectors
+- [API contract](.ai/API_CONTRACT.md) — Post model and planned REST endpoints
+- [Conventions](.ai/CONVENTIONS.md) — naming, imports, forms, commits
+- [Decisions](.ai/DECISIONS.md) — ADR log
+- [Glossary](.ai/GLOSSARY.md) — domain terms
+
+Human-facing guides: [Setup](docs/SETUP.md) · [Roadmap](docs/ROADMAP.md) · [Docs index](docs/README.md).
+
 ## Features
 
 - Blog post CRUD interface
@@ -41,6 +56,48 @@ The project currently focuses on building a modern Angular frontend for managing
 
 The application is organized around common Angular concepts and separates responsibilities between components, services, state management, models, and routing.
 
+The repository now follows a feature-based + core/shared architecture:
+
+```
+kinetix/
+├── .ai/                        # Agent context & memory (see links above)
+├── docs/                       # Human-facing setup and roadmap
+├── src/
+│   ├── app/
+│   │   ├── core/               # Singleton services, guard, config, interceptors
+│   │   │   ├── services/
+│   │   │   ├── guards/
+│   │   │   ├── interceptors/
+│   │   │   └── core.config.ts
+│   │   ├── shared/             # Stateless reusable UI and utilities
+│   │   │   ├── components/
+│   │   │   ├── models/
+│   │   │   ├── utils/
+│   │   │   ├── directives/
+│   │   │   └── pipes/
+│   │   ├── features/
+│   │   │   ├── posts/
+│   │   │   │   ├── pages/
+│   │   │   │   ├── components/
+│   │   │   │   ├── store/
+│   │   │   │   ├── models/
+│   │   │   │   ├── services/
+│   │   │   │   ├── utils/
+│   │   │   │   ├── posts.routes.ts
+│   │   │   │   ├── posts.constants.ts
+│   │   │   │   └── index.ts
+│   │   │   └── auth/
+│   │   ├── app.routes.ts        # Lazy-loads features only
+│   │   ├── app.config.ts        # Single source of bootstrap providers
+│   │   └── app.component.ts
+│   ├── environments/
+│   ├── styles/
+│   └── main.ts
+└── README.md
+```
+
+Path aliases: `@core/*`, `@shared/*`, `@features/*`, `@env/*` (configured in `tsconfig.json`).
+
 The main blog entity is the `Post` model, which currently contains fields such as:
 
 ```
@@ -53,6 +110,13 @@ is_published
 created_at
 updated_at
 ```
+
+## How to Resume Work
+
+1. Read `.ai/PROJECT_CONTEXT.md` — project summary, current phase, and handoff protocol.
+2. Read `.ai/AGENT_TASKS.md` — start with the highest-priority item under **Now** or **Next**.
+3. Read `.ai/STATE_MAP.md` — required before touching NgRx state.
+4. Start work. After finishing, update `.ai/AGENT_TASKS.md`, `.ai/STATE_MAP.md` / `.ai/API_CONTRACT.md` if relevant, add an ADR if an architectural choice was made, and refresh the "Last updated" line in `.ai/PROJECT_CONTEXT.md`.
 
 ## Current Architecture
 
