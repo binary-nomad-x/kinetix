@@ -13,6 +13,7 @@ import { MatStepperModule } from '@angular/material/stepper';
 import { provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { environment } from '@env/environment';
+import { REPOSITORY_PROVIDERS } from '@core/providers';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -22,6 +23,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withComponentInputBinding(), withEnabledBlockingInitialNavigation()),
     provideAnimations(),
     provideHttpClient(withInterceptors([])),
+    ...REPOSITORY_PROVIDERS,
     importProvidersFrom(ReactiveFormsModule, MatSnackBarModule, MatDialogModule, MatStepperModule),
   ],
 };

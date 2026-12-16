@@ -1,2 +1,3 @@
-export { PostService } from './post.service';
-export { POST_MOCK_DATA } from './post.mock';
+export * from './post.repository';
+export * from './post.mock.repository';
+export * from './post.http.repository';
