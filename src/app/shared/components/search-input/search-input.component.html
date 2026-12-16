@@ -1,0 +1,5 @@
+<mat-form-field appearance="outline" class="search-field">
+  <mat-label>{{ placeholder }}</mat-label>
+  <mat-icon matPrefix>search</mat-icon>
+  <input matInput #input (input)="onInput(input.value)" />
+</mat-form-field>

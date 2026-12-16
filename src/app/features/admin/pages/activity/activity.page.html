@@ -1,0 +1,16 @@
+<app-page-header title="Activity log" subtitle="Recent actions recorded in the mock audit trail."></app-page-header>
+@if (entries$ | async; as entries) {
+  @if (entries.length) {
+    <mat-nav-list>
+      @for (entry of entries; track entry.id) {
+        <mat-list-item>
+          <mat-icon matListItemIcon>history</mat-icon>
+          <span matListItemTitle>{{ entry.action }} — {{ entry.target }}</span>
+          <time matListItemMeta>{{ entry.created_at | date: 'short' }}</time>
+        </mat-list-item>
+      }
+    </mat-nav-list>
+  } @else {
+    <app-empty-state icon="history" title="No activity yet" message="Actions will be recorded here."></app-empty-state>
+  }
+}

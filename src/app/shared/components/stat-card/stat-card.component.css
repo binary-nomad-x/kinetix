@@ -1,0 +1,5 @@
+.stat-card { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; }
+.stat-icon { color: #3f51b5; }
+.stat-value { display: block; font-size: 1.6rem; font-weight: 600; }
+.stat-label { display: block; color: #6b7280; font-size: .85rem; }
+.stat-trend { display: block; color: #2e7d32; font-size: .75rem; }

@@ -1,0 +1,8 @@
+<mat-card class="stat-card">
+  <mat-icon class="stat-icon">{{ icon }}</mat-icon>
+  <div>
+    <span class="stat-value">{{ value }}</span>
+    <span class="stat-label">{{ label }}</span>
+    @if (trend) { <span class="stat-trend">{{ trend }}</span> }
+  </div>
+</mat-card>

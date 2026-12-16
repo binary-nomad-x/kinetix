@@ -1,0 +1,35 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { HttpCollectionRepository } from '@core/data';
+import { ApiConfigService } from '@core/services';
+import { MediaItem } from '@features/media/models';
+import { MediaRepository } from './media.repository';
+
+/** HTTP implementation. TODO: enable when `/api/media` and file storage exist. */
+@Injectable()
+export class MediaHttpRepository extends HttpCollectionRepository<MediaItem> implements MediaRepository {
+  constructor(http: HttpClient, config: ApiConfigService) {
+    super(http, config, 'media');
+  }
+
+  getMedia(): Observable<MediaItem[]> {
+    return this.getAll();
+  }
+
+  getMediaItem(id: string): Observable<MediaItem> {
+    return this.getById(id);
+  }
+
+  uploadMedia(item: MediaItem): Observable<MediaItem> {
+    return this.http.post<MediaItem>(this.baseUrl, item); // TODO: multipart upload
+  }
+
+  updateMedia(item: MediaItem): Observable<MediaItem> {
+    return this.update(item);
+  }
+
+  deleteMedia(id: string): Observable<boolean> {
+    return this.remove(id);
+  }
+}

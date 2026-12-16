@@ -1,0 +1,23 @@
+<app-page-header title="Users" subtitle="Authors, editors and administrators."></app-page-header>
+@if (users$ | async; as users) {
+  @if (users.length) {
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th></tr>
+      </thead>
+      <tbody>
+        @for (user of users; track user.id) {
+          <tr>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.role }}</td>
+            <td><app-status-badge [status]="user.status"></app-status-badge></td>
+            <td>{{ user.created_at | date: 'shortDate' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <app-empty-state icon="people" title="No users" message="Seeded users failed to load."></app-empty-state>
+  }
+}

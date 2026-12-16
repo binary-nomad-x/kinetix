@@ -1,0 +1,14 @@
+<mat-chip-set aria-label="Selected tags">
+  @for (tag of tags; track tag) {
+    <mat-chip (removed)="remove(tag)">
+      {{ tag }}
+      <button matChipRemove type="button" [attr.aria-label]="'Remove ' + tag">
+        <mat-icon>cancel</mat-icon>
+      </button>
+    </mat-chip>
+  }
+</mat-chip-set>
+<mat-form-field appearance="outline" class="add-field">
+  <mat-label>{{ placeholder }}</mat-label>
+  <input matInput #tagInput (keydown.enter)="add(tagInput.value); tagInput.value = ''; $event.preventDefault()" />
+</mat-form-field>

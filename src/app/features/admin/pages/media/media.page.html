@@ -1,0 +1,25 @@
+<app-page-header title="Media" subtitle="Images and assets available to posts."></app-page-header>
+<p class="note">Uploads are simulated in this demo; real file storage is pending the backend phase.</p>
+<label class="add">
+  Add by URL
+  <input type="url" placeholder="https://…" (change)="addUrl($event)" />
+</label>
+@if (media$ | async; as media) {
+  @if (media.length) {
+    <div class="grid">
+      @for (item of media; track item.id) {
+        <figure class="item">
+          <img [src]="item.url" [alt]="item.alt" loading="lazy" />
+          <figcaption class="meta">
+            {{ item.filename }} · {{ item.created_at | date: 'shortDate' }}
+            <button mat-icon-button (click)="confirmDelete(item)" aria-label="Delete media">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </figcaption>
+        </figure>
+      }
+    </div>
+  } @else {
+    <app-empty-state icon="image" title="No media yet" message="Add an image by URL to see it here."></app-empty-state>
+  }
+}

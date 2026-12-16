@@ -1,0 +1,14 @@
+<mat-sidenav-container class="admin-shell">
+  <mat-sidenav [opened]="sidebarOpen$ | async" mode="side" class="admin-sidenav">
+    <app-admin-sidebar></app-admin-sidebar>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <app-admin-topbar (toggle)="toggleSidebar()"></app-admin-topbar>
+    <main class="admin-main">
+      @if (authenticated$ | async) {
+        <router-outlet></router-outlet>
+      }
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

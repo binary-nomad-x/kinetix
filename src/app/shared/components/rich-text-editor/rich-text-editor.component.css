@@ -1,0 +1,4 @@
+.tabs { display: flex; gap: .25rem; }
+.active { background: #e8eaf6; }
+.editor { width: 100%; }
+.preview { border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; min-height: 220px; }

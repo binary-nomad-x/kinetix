@@ -1,0 +1,2 @@
+.newsletter { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.success { width: 100%; color: #2e7d32; }

@@ -1,0 +1,11 @@
+<app-page-header [title]="value" subtitle="Published posts in this collection."></app-page-header>
+@if (facets$ | async; as facets) {
+  <mat-chip-set aria-label="Related collections">
+    @for (facet of facets; track facet.slug) {
+      <a mat-chip [routerLink]="linkFor(facet.slug)">{{ facet.label }} ({{ facet.count }})</a>
+    }
+  </mat-chip-set>
+}
+@if (page$ | async; as page) {
+  <app-post-list [posts]="page.posts" emptyMessage="No published posts in this collection."></app-post-list>
+}

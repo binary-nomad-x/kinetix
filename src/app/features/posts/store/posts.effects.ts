@@ -1,64 +1,73 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { catchError, map, mergeMap } from 'rxjs/operators';
-import { of } from 'rxjs';
-import { PostService } from '@features/posts/services';
-import { toPostError } from '@features/posts/utils';
-import * as PostsActions from './posts.actions';
+import { catchError, map, of, switchMap } from 'rxjs';
+import { toErrorMessage } from '@shared/utils';
+import { PostRepository } from '@features/posts/services';
+import { PostsActions } from './posts.actions';
 
+/** Effects that call the posts repository and emit result actions. */
 @Injectable()
 export class PostsEffects {
-  /** Loads all posts through the service. */
+  private readonly actions$ = inject(Actions);
+  private readonly repository = inject(PostRepository);
+
+  /** Loads the collection. */
   readonly loadPosts$ = createEffect(() =>
     this.actions$.pipe(
       ofType(PostsActions.loadPosts),
-      mergeMap(() =>
-        this.postService.getPosts().pipe(
-          map((posts) => PostsActions.loadPostsSuccess({ posts })),
-          catchError((error: unknown) => of(PostsActions.loadPostsFailure({ error: toPostError(error) }))),
+      switchMap(() =>
+        this.repository.getPosts().pipe(
+          map((items) => PostsActions.loadPostsSuccess({ items })),
+          catchError((error: unknown) =>
+            of(PostsActions.loadPostsFailure({ error: toErrorMessage(error, 'Failed to load posts') })),
+          ),
         ),
       ),
     ),
   );
 
-  /** Creates a post through the service. */
-  readonly addPost$ = createEffect(() =>
+  /** Creates one item. */
+  readonly createPosts$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(PostsActions.addPost),
-      mergeMap(({ post }) =>
-        this.postService.addPost(post).pipe(
-          map((created) => PostsActions.addPostSuccess({ post: created })),
-          catchError((error: unknown) => of(PostsActions.addPostFailure({ error: toPostError(error) }))),
+      ofType(PostsActions.createPosts),
+      switchMap(({ item }) =>
+        this.repository.createPost(item).pipe(
+          map((created) => PostsActions.createPostsSuccess({ item: created })),
+          catchError((error: unknown) =>
+            of(PostsActions.createPostsFailure({ error: toErrorMessage(error, 'Failed to create posts') })),
+          ),
         ),
       ),
     ),
   );
 
-  /** Updates a post through the service. */
-  readonly updatePost$ = createEffect(() =>
+  /** Updates one item. */
+  readonly updatePosts$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(PostsActions.updatePost),
-      mergeMap(({ post }) =>
-        this.postService.updatePost(post).pipe(
-          map((updated) => PostsActions.updatePostSuccess({ post: updated })),
-          catchError((error: unknown) => of(PostsActions.updatePostFailure({ error: toPostError(error) }))),
+      ofType(PostsActions.updatePosts),
+      switchMap(({ item }) =>
+        this.repository.updatePost(item).pipe(
+          map((updated) => PostsActions.updatePostsSuccess({ item: updated })),
+          catchError((error: unknown) =>
+            of(PostsActions.updatePostsFailure({ error: toErrorMessage(error, 'Failed to update posts') })),
+          ),
         ),
       ),
     ),
   );
 
-  /** Deletes a post through the service. */
-  readonly deletePost$ = createEffect(() =>
+  /** Deletes one item. */
+  readonly deletePosts$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(PostsActions.deletePost),
-      mergeMap(({ id }) =>
-        this.postService.deletePost(id).pipe(
-          map(() => PostsActions.deletePostSuccess({ id })),
-          catchError((error: unknown) => of(PostsActions.deletePostFailure({ error: toPostError(error) }))),
+      ofType(PostsActions.deletePosts),
+      switchMap(({ id }) =>
+        this.repository.deletePost(id).pipe(
+          map(() => PostsActions.deletePostsSuccess({ id })),
+          catchError((error: unknown) =>
+            of(PostsActions.deletePostsFailure({ error: toErrorMessage(error, 'Failed to delete posts') })),
+          ),
         ),
       ),
     ),
   );
-
-  constructor(private readonly actions$: Actions, private readonly postService: PostService) {}
 }

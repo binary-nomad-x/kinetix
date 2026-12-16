@@ -1,0 +1,12 @@
+.blog-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.site-bar { position: sticky; top: 0; z-index: 10; display: flex; gap: 1.5rem; }
+.brand { font-weight: 700; text-decoration: none; color: inherit; }
+nav { display: flex; gap: 1rem; flex: 1; }
+nav a { text-decoration: none; color: inherit; opacity: .8; }
+nav a.active { opacity: 1; text-decoration: underline; }
+.blog-main { flex: 1; width: min(1120px, 100%); margin: 0 auto; padding: 2rem 1rem; }
+.site-footer { padding: 2rem 1rem; background: #111827; color: #e5e7eb; }
+.site-footer nav { justify-content: center; margin-top: .5rem; }
+.blog-shell.dark { background: #111827; color: #e5e7eb; }
+.blog-shell.dark .site-bar { background: #1f2937; color: #e5e7eb; }
+.blog-shell.dark a { color: inherit; }

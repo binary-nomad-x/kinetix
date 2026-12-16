@@ -1,35 +1,45 @@
-import { Action, createReducer, on } from '@ngrx/store';
-import * as PostsActions from './posts.actions';
-import { initialPostsState, PostsState } from './posts.state';
+import { createReducer, on } from '@ngrx/store';
+import { PostsActions } from './posts.actions';
+import { postsAdapter, initialPostsState, PostsState } from './posts.state';
 
-const postsReducerInternal = createReducer(
+/** Reducer for the posts slice. */
+export const postsReducer = createReducer(
   initialPostsState,
-  on(PostsActions.loadPostsSuccess, (state, { posts }): PostsState => ({ ...state, posts, error: null })),
-  on(PostsActions.loadPostsFailure, (state, { error }): PostsState => ({ ...state, error })),
-
-  on(PostsActions.addPostSuccess, (state, { post }): PostsState => ({
-    ...state,
-    posts: [...state.posts, post],
-    error: null,
+  on(PostsActions.loadPosts, (state): PostsState => ({ ...state, loading: true, error: null })),
+  on(PostsActions.loadPostsSuccess, (state, { items }): PostsState =>
+    postsAdapter.setAll(items, {
+      ...state,
+      loading: false,
+      pagination: { ...state.pagination, total: items.length },
+    }),
+  ),
+  on(PostsActions.loadPostsFailure, (state, { error }): PostsState => ({ ...state, loading: false, error })),
+  on(PostsActions.createPosts, (state): PostsState => ({ ...state, loading: true, error: null })),
+  on(PostsActions.createPostsSuccess, (state, { item }): PostsState =>
+    postsAdapter.addOne(item, { ...state, loading: false }),
+  ),
+  on(PostsActions.createPostsFailure, (state, { error }): PostsState => ({ ...state, loading: false, error })),
+  on(PostsActions.updatePosts, (state): PostsState => ({ ...state, loading: true, error: null })),
+  on(PostsActions.updatePostsSuccess, (state, { item }): PostsState =>
+    postsAdapter.upsertOne(item, { ...state, loading: false }),
+  ),
+  on(PostsActions.updatePostsFailure, (state, { error }): PostsState => ({ ...state, loading: false, error })),
+  on(PostsActions.deletePosts, (state): PostsState => ({ ...state, loading: true, error: null })),
+  on(PostsActions.deletePostsSuccess, (state, { id }): PostsState => ({
+    ...postsAdapter.removeOne(id, state),
+    loading: false,
+    selectedId: state.selectedId === id ? null : state.selectedId,
   })),
-  on(PostsActions.addPostFailure, (state, { error }): PostsState => ({ ...state, error })),
-
-  on(PostsActions.updatePostSuccess, (state, { post }): PostsState => ({
+  on(PostsActions.deletePostsFailure, (state, { error }): PostsState => ({ ...state, loading: false, error })),
+  on(PostsActions.setPostsFilters, (state, { filters }): PostsState => ({
     ...state,
-    posts: state.posts.map((current) => (current.id === post.id ? post : current)),
-    error: null,
+    filters: { ...state.filters, ...filters },
   })),
-  on(PostsActions.updatePostFailure, (state, { error }): PostsState => ({ ...state, error })),
-
-  on(PostsActions.deletePostSuccess, (state, { id }): PostsState => ({
+  on(PostsActions.setPostsPage, (state, { page, pageSize, total }): PostsState => ({
     ...state,
-    posts: state.posts.filter((post) => post.id !== id),
-    error: null,
+    pagination: { page, pageSize, total },
   })),
-  on(PostsActions.deletePostFailure, (state, { error }): PostsState => ({ ...state, error })),
+  on(PostsActions.selectPosts, (state, { id }): PostsState => ({ ...state, selectedId: id })),
+  on(PostsActions.setCurrentUser, (state, { id }): PostsState => ({ ...state, currentUserId: id })),
+  on(PostsActions.resetPosts, (): PostsState => initialPostsState),
 );
-
-/** Reducer for the posts feature slice. */
-export function postsReducer(state: PostsState | undefined, action: Action): PostsState {
-  return postsReducerInternal(state, action);
-}

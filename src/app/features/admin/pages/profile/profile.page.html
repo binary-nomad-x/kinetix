@@ -1,0 +1,14 @@
+<app-page-header title="Profile" subtitle="Your mock account details."></app-page-header>
+@if (user$ | async; as user) {
+  <mat-card>
+    <dl>
+      <dt>Name</dt><dd>{{ user.name }}</dd>
+      <dt>Email</dt><dd>{{ user.email }}</dd>
+      <dt>Role</dt><dd>{{ user.role }}</dd>
+      <dt>Status</dt><dd>{{ user.status }}</dd>
+      <dt>Joined</dt><dd>{{ user.created_at | date: 'mediumDate' }}</dd>
+    </dl>
+  </mat-card>
+} @else {
+  <p>Signed out.</p>
+}

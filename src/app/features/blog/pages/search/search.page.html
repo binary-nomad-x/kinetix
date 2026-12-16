@@ -1,0 +1,8 @@
+<app-page-header title="Search" subtitle="Find a guide by title, topic or keyword."></app-page-header>
+<app-search-input (search)="onSearch($event)"></app-search-input>
+@if (page$ | async; as page) {
+  <app-post-list
+    [posts]="page.posts"
+    [emptyMessage]="initialQuery ? 'No matches for your query.' : 'Type a query to search.'">
+  </app-post-list>
+}

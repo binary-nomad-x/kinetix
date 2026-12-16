@@ -1,0 +1,74 @@
+[
+  {
+    "id": "user-01",
+    "name": "Ava Morgan",
+    "email": "admin@kinetix.test",
+    "password": "admin123",
+    "slug": "ava-morgan",
+    "role": "admin",
+    "avatar": "https://i.pravatar.cc/120?img=3",
+    "bio": "Admin at Kinetix, writing about Angular, architecture and the web.",
+    "status": "active",
+    "created_at": "2024-01-05T09:00:00.000Z"
+  },
+  {
+    "id": "user-02",
+    "name": "Ethan Brooks",
+    "email": "editor@kinetix.test",
+    "password": "editor123",
+    "slug": "ethan-brooks",
+    "role": "editor",
+    "avatar": "https://i.pravatar.cc/120?img=4",
+    "bio": "Editor at Kinetix, writing about Angular, architecture and the web.",
+    "status": "active",
+    "created_at": "2024-02-05T09:00:00.000Z"
+  },
+  {
+    "id": "user-03",
+    "name": "Mia Chen",
+    "email": "author@kinetix.test",
+    "password": "author123",
+    "slug": "mia-chen",
+    "role": "author",
+    "avatar": "https://i.pravatar.cc/120?img=5",
+    "bio": "Author at Kinetix, writing about Angular, architecture and the web.",
+    "status": "active",
+    "created_at": "2024-03-05T09:00:00.000Z"
+  },
+  {
+    "id": "user-04",
+    "name": "Noah Rivera",
+    "email": "author2@kinetix.test",
+    "password": "author123",
+    "slug": "noah-rivera",
+    "role": "author",
+    "avatar": "https://i.pravatar.cc/120?img=6",
+    "bio": "Author at Kinetix, writing about Angular, architecture and the web.",
+    "status": "active",
+    "created_at": "2024-04-05T09:00:00.000Z"
+  },
+  {
+    "id": "user-05",
+    "name": "Sofia Patel",
+    "email": "editor2@kinetix.test",
+    "password": "editor123",
+    "slug": "sofia-patel",
+    "role": "editor",
+    "avatar": "https://i.pravatar.cc/120?img=7",
+    "bio": "Editor at Kinetix, writing about Angular, architecture and the web.",
+    "status": "suspended",
+    "created_at": "2024-05-05T09:00:00.000Z"
+  },
+  {
+    "id": "user-06",
+    "name": "Liam Foster",
+    "email": "author3@kinetix.test",
+    "password": "author123",
+    "slug": "liam-foster",
+    "role": "author",
+    "avatar": "https://i.pravatar.cc/120?img=8",
+    "bio": "Author at Kinetix, writing about Angular, architecture and the web.",
+    "status": "active",
+    "created_at": "2024-06-05T09:00:00.000Z"
+  }
+]

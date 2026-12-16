@@ -1,0 +1,13 @@
+<section class="hero">
+  <h1>Practical Angular, shared clearly.</h1>
+  <p>Guides, patterns and notes from the Kinetix team.</p>
+  <a mat-raised-button color="primary" routerLink="/blog">Browse all posts</a>
+</section>
+<section>
+  <h2>Latest posts</h2>
+  <app-post-list [posts]="(latest$ | async)?.slice(0, 6) || []"></app-post-list>
+</section>
+<section class="signup">
+  <h2>Get new posts by email</h2>
+  <app-newsletter-form></app-newsletter-form>
+</section>

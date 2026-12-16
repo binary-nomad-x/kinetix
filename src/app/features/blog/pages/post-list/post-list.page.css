@@ -1,0 +1,2 @@
+.toolbar { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+app-search-input { flex: 1; min-width: 240px; }

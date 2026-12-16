@@ -1,0 +1,5 @@
+.badge { display: inline-block; padding: .2rem .55rem; border-radius: 999px; font-size: .72rem; font-weight: 600; text-transform: capitalize; }
+.badge-published, .badge-approved, .badge-active { background: #e8f5e9; color: #2e7d32; }
+.badge-draft, .badge-pending { background: #fff3e0; color: #ef6c00; }
+.badge-scheduled { background: #e3f2fd; color: #1565c0; }
+.badge-archived, .badge-rejected, .badge-spam, .badge-suspended { background: #ffebee; color: #c62828; }

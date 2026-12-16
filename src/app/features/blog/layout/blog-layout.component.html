@@ -1,0 +1,25 @@
+<div class="blog-shell" [class.dark]="(theme$ | async) === 'dark'">
+  <mat-toolbar class="site-bar">
+    <a class="brand" routerLink="/">{{ (settings$ | async)?.site_title || 'Kinetix' }}</a>
+    <nav aria-label="Main navigation">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/blog" routerLinkActive="active">Blog</a>
+      <a routerLink="/blog/archive" routerLinkActive="active">Archives</a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+      <a routerLink="/contact" routerLinkActive="active">Contact</a>
+    </nav>
+    <button mat-icon-button (click)="toggleTheme()" [attr.aria-label]="'Toggle colour theme'">
+      <mat-icon>{{ (theme$ | async) === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+    </button>
+    <a mat-stroked-button routerLink="/admin/login" class="admin-link">Admin</a>
+  </mat-toolbar>
+  <main class="blog-main"><router-outlet></router-outlet></main>
+  <footer class="site-footer">
+    <p>{{ (settings$ | async)?.tagline }}</p>
+    <nav aria-label="Footer navigation">
+      <a routerLink="/privacy">Privacy</a>
+      <a routerLink="/terms">Terms</a>
+      <a routerLink="/newsletter">Newsletter</a>
+    </nav>
+  </footer>
+</div>

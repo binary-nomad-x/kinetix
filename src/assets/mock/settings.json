@@ -1,0 +1,20 @@
+{
+  "site_title": "Kinetix",
+  "tagline": "Angular insights, patterns and practical guides.",
+  "logo_url": "https://picsum.photos/seed/kinetix-logo/120/40",
+  "social_links": {
+    "twitter": "https://twitter.com/kinetix",
+    "facebook": "https://facebook.com/kinetix",
+    "instagram": "https://instagram.com/kinetix",
+    "youtube": "https://youtube.com/@kinetix",
+    "linkedin": "https://linkedin.com/company/kinetix",
+    "github": "https://github.com/kinetix"
+  },
+  "seo_defaults": {
+    "meta_title": "Kinetix — Angular Blog",
+    "meta_description": "Practical Angular, TypeScript and NgRx guides for modern frontend teams.",
+    "og_image": "https://picsum.photos/seed/kinetix-og/1200/630"
+  },
+  "posts_per_page": 9,
+  "comments_enabled": true
+}

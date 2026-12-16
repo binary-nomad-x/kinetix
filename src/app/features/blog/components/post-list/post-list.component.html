@@ -1,0 +1,9 @@
+@if (posts.length) {
+  <div class="post-grid">
+    @for (post of posts; track post.id) {
+      <app-post-card [post]="post"></app-post-card>
+    }
+  </div>
+} @else {
+  <p class="empty">{{ emptyMessage }}</p>
+}

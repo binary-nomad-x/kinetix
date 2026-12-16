@@ -1,0 +1,52 @@
+<app-page-header [title]="postId ? 'Edit post' : 'New post'"></app-page-header>
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-form-field appearance="outline">
+    <mat-label>Title</mat-label>
+    <input matInput formControlName="title" />
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Slug</mat-label>
+    <input matInput formControlName="slug" />
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Excerpt</mat-label>
+    <textarea matInput rows="2" formControlName="excerpt"></textarea>
+  </mat-form-field>
+  <app-rich-text-editor [value]="form.getRawValue().description" (valueChange)="form.patchValue({ description: $event })"></app-rich-text-editor>
+  <app-image-picker [url]="form.getRawValue().featured_image" (urlChange)="form.patchValue({ featured_image: $event })"></app-image-picker>
+  <div class="row">
+    <mat-form-field appearance="outline">
+      <mat-label>Category</mat-label>
+      <mat-select formControlName="category_id">
+        @for (category of categories$ | async; track category.id) {
+          <mat-option [value]="category.id">{{ category.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Status</mat-label>
+      <mat-select formControlName="status">
+        <mat-option value="draft">Draft</mat-option>
+        <mat-option value="published">Published</mat-option>
+        <mat-option value="scheduled">Scheduled</mat-option>
+        <mat-option value="archived">Archived</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+  <app-tag-input [tags]="form.getRawValue().tag_ids" (tagsChange)="form.patchValue({ tag_ids: $event })"></app-tag-input>
+  <mat-checkbox formControlName="is_published">Published</mat-checkbox>
+  <div class="row">
+    <mat-form-field appearance="outline">
+      <mat-label>Meta title</mat-label>
+      <input matInput formControlName="meta_title" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Meta description</mat-label>
+      <input matInput formControlName="meta_description" />
+    </mat-form-field>
+  </div>
+  <div>
+    <button mat-raised-button color="primary" type="submit">Save post</button>
+    <a mat-button routerLink="/admin/posts">Cancel</a>
+  </div>
+</form>
