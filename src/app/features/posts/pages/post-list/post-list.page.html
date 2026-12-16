@@ -7,7 +7,7 @@
         <p class="mt-1 text-sm text-slate-500">Manage your blog posts</p>
       </div>
 
-      <button mat-raised-button color="primary" routerLink="/multi-step-create"
+      <button mat-raised-button color="primary" [routerLink]="links.create"
         class="!inline-flex !items-center !rounded-lg !px-6 !py-2.5 !text-sm !font-semibold !shadow-md hover:!shadow-lg transition-all duration-200">
         <mat-icon class="!mr-2 !text-lg !leading-none">add</mat-icon>
         <span>Create Post</span>
@@ -116,7 +116,7 @@
                 </button>
 
                 <!-- edit button -->
-                <button matTooltip="Edit post" [routerLink]="['/edit', post.id]"
+                <button matTooltip="Edit post" [routerLink]="links.edit(post.id)"
                   class="group inline-flex items-center justify-center h-9 w-9 rounded-lg bg-slate-50 text-slate-500 hover:bg-blue-50 hover:text-blue-600 hover:shadow-sm transition-all duration-200">
                   <mat-icon class="!text-xl !leading-none group-hover:scale-110 transition-transform duration-200">
                     edit

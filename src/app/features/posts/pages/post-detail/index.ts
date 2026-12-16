@@ -1,1 +1,1 @@
-// Public API for the post detail page.
+export { PostDetailComponent } from './post-detail.page';

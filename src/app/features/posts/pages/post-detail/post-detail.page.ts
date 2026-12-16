@@ -1,10 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { Post } from '../../models/post.model';
-import { PostService } from '../../services/post.service';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatButton } from '@angular/material/button';
-import { PostDetailDialogComponent } from '../post-detail-dialog/post-detail-dialog.component';
+import { DatePipe } from '@angular/common';
 import {
   MatCard,
   MatCardActions,
@@ -12,7 +7,13 @@ import {
   MatCardSubtitle,
   MatCardTitle,
 } from '@angular/material/card';
-import { DatePipe } from '@angular/common';
+import { MatButton } from '@angular/material/button';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Post } from '@features/posts/models';
+import { POSTS_ROUTE_LINKS } from '@features/posts/posts.constants';
+import { PostService } from '@features/posts/services';
+import { PostDetailDialogComponent } from '@features/posts/components/post-detail-dialog';
 
 @Component({
   selector: 'app-post-detail',
@@ -28,24 +29,25 @@ import { DatePipe } from '@angular/common';
     RouterLink,
     DatePipe,
   ],
-  templateUrl: './post-detail.component.html',
-  styleUrl: './post-detail.component.css',
+  templateUrl: './post-detail.page.html',
+  styleUrl: './post-detail.page.css',
 })
 export class PostDetailComponent implements OnInit {
   post: Post | undefined;
-  private postService = inject(PostService);
-  private route = inject(ActivatedRoute);
-  private dialog = inject(MatDialog);
+  readonly links = POSTS_ROUTE_LINKS;
+
+  private readonly postService = inject(PostService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly dialog = inject(MatDialog);
 
   ngOnInit(): void {
-    const id = Number(this.route.snapshot.paramMap.get('id'));
+    const id = this.route.snapshot.paramMap.get('id');
     if (id) {
       this.postService.getPost(id).subscribe({
         next: (post) => (this.post = post),
-        error: (err) => console.error('Error fetching post:', err),
+        error: (error: unknown) => console.error('Error fetching post:', error),
       });
     } else {
-      // todo : use a toast instead
       console.error('Invalid post ID.');
     }
   }

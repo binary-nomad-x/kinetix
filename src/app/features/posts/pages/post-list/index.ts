@@ -1,1 +1,1 @@
-// Public API for the post list page.
+export { PostListComponent } from './post-list.page';

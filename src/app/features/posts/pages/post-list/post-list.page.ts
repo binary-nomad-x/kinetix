@@ -1,15 +1,15 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { PostService } from '../../services/post.service';
-import { Post } from '../../models/post.model';
-import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { RouterLink, Router } from '@angular/router';
-import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
-import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { CommonModule, DatePipe } from '@angular/common';
-import { ToastService } from '../../services/toast.service';
+import { Router, RouterLink } from '@angular/router';
+import { Post } from '@features/posts/models';
+import { POSTS_ROUTE_LINKS } from '@features/posts/posts.constants';
+import { PostService } from '@features/posts/services';
 
 @Component({
   selector: 'app-post-list',
@@ -22,24 +22,16 @@ import { ToastService } from '../../services/toast.service';
     MatButtonModule,
     MatIconModule,
     MatTooltipModule,
-    MatSnackBarModule, // ✅ Add this
+    MatSnackBarModule,
     DatePipe,
   ],
-  templateUrl: './post-list.component.html',
-  styleUrl: './post-list.component.css',
+  templateUrl: './post-list.page.html',
+  styleUrl: './post-list.page.css',
 })
 export class PostListComponent implements OnInit {
-
-
-  constructor(
-    private readonly toastService: ToastService
-  ) {
-
-  }
-
-
   posts: Post[] = [];
   dataSource = new MatTableDataSource<Post>(this.posts);
+  readonly links = POSTS_ROUTE_LINKS;
 
   displayedColumns: string[] = [
     'id',
@@ -52,9 +44,9 @@ export class PostListComponent implements OnInit {
     'actions',
   ];
 
-  private postService = inject(PostService);
-  private snackBar = inject(MatSnackBar); // ✅ Inject Snackbar
-  private router = inject(Router);
+  private readonly postService = inject(PostService);
+  private readonly snackBar = inject(MatSnackBar);
+  private readonly router = inject(Router);
 
   ngOnInit(): void {
     this.loadPosts();
@@ -67,7 +59,7 @@ export class PostListComponent implements OnInit {
     });
   }
 
-  deletePost(id: number): void {
+  deletePost(id: number | string): void {
     this.postService.deletePost(id).subscribe(() => {
       this.loadPosts();
       this.showNotification('Post deleted successfully', 'undo');
@@ -76,17 +68,15 @@ export class PostListComponent implements OnInit {
 
   openPostDetail(post: Post): void {
     if (!post) return;
-    // Keep dialog for detail view, or navigate to detail page
-    this.router.navigate(['/posts', post.id]);
+    this.router.navigate(this.links.detail(post.id));
   }
 
-  /** ✅ Reusable notification method */
   showNotification(message: string, action: string = 'Close'): void {
     this.snackBar.open(message, action, {
       duration: 3000,
-      horizontalPosition: 'end', // Top-right corner
+      horizontalPosition: 'end',
       verticalPosition: 'top',
-      panelClass: ['custom-snackbar'], // Custom styling hook
+      panelClass: ['custom-snackbar'],
     });
   }
 }

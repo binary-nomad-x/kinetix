@@ -21,7 +21,7 @@
       <mat-slide-toggle formControlName="is_published" class="full-width">Published</mat-slide-toggle>
       <div class="button-container">
         <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">Create Post</button>
-        <button mat-raised-button routerLink="/">Cancel</button>
+        <button mat-raised-button [routerLink]="appLinks.root">Cancel</button>
       </div>
     </form>
   </mat-card-content>

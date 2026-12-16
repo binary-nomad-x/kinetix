@@ -1,1 +1,1 @@
-// Public API for step 1 of the multi-step form.
+export { Step1Component } from './step1.component';

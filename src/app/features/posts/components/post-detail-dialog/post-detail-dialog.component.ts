@@ -1,7 +1,5 @@
 import { Component, Inject, inject } from '@angular/core';
-import { Post } from '../../models/post.model';
-import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { Router } from '@angular/router';
+import { DatePipe } from '@angular/common';
 import {
   MatCard,
   MatCardActions,
@@ -10,9 +8,12 @@ import {
   MatCardTitle,
 } from '@angular/material/card';
 import { MatButton, MatIconButton } from '@angular/material/button';
-import { MatSlideToggle } from '@angular/material/slide-toggle';
-import { DatePipe } from '@angular/common';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
+import { MatSlideToggle } from '@angular/material/slide-toggle';
+import { Router } from '@angular/router';
+import { Post } from '@features/posts/models';
+import { POSTS_ROUTE_LINKS } from '@features/posts/posts.constants';
 
 @Component({
   selector: 'app-post-detail-dialog',
@@ -31,18 +32,16 @@ import { MatIcon } from '@angular/material/icon';
     DatePipe,
   ],
   templateUrl: './post-detail-dialog.component.html',
-  styleUrl: './post-detail-dialog.component.css'
+  styleUrl: './post-detail-dialog.component.css',
 })
 export class PostDetailDialogComponent {
-  protected dialogRef = inject(MatDialogRef<PostDetailDialogComponent>);
-  private router = inject(Router);
+  protected readonly dialogRef = inject(MatDialogRef<PostDetailDialogComponent>);
+  private readonly router = inject(Router);
 
-  constructor(@Inject(MAT_DIALOG_DATA) public data: { post: Post }) { }
+  constructor(@Inject(MAT_DIALOG_DATA) public data: { post: Post }) {}
 
   navigateToEdit(): void {
     this.dialogRef.close();
-    this.router.navigate(['/edit', this.data.post.id]).then(() => {
-      console.log('Navigated to edit page');
-    });
+    this.router.navigate(POSTS_ROUTE_LINKS.edit(this.data.post.id));
   }
 }
