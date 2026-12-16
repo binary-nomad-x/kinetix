@@ -1,0 +1,22 @@
+<app-page-header title="Comments" subtitle="Approve, reject or mark reader comments as spam."></app-page-header>
+@if (comments$ | async; as comments) {
+  @if (comments.length) {
+    @for (comment of comments; track comment.id) {
+      <article class="comment">
+        <div class="head">
+          <strong>{{ comment.author_name }}</strong>
+          <time>{{ comment.created_at | date: 'medium' }}</time>
+          <app-status-badge [status]="comment.status"></app-status-badge>
+        </div>
+        <p>{{ comment.content }}</p>
+        <div class="actions">
+          <button mat-stroked-button color="primary" (click)="moderate(comment, 'approved')">Approve</button>
+          <button mat-stroked-button (click)="moderate(comment, 'rejected')">Reject</button>
+          <button mat-stroked-button color="warn" (click)="moderate(comment, 'spam')">Spam</button>
+        </div>
+      </article>
+    }
+  } @else {
+    <app-empty-state icon="forum" title="No comments" message="Reader comments will appear here for moderation."></app-empty-state>
+  }
+}

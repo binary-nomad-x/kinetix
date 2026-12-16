@@ -1,0 +1,31 @@
+<app-page-header title="Settings" subtitle="Global site configuration."></app-page-header>
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-form-field appearance="outline">
+    <mat-label>Site title</mat-label>
+    <input matInput formControlName="site_title" />
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Tagline</mat-label>
+    <input matInput formControlName="tagline" />
+  </mat-form-field>
+  <div class="row">
+    <mat-form-field appearance="outline">
+      <mat-label>Posts per page</mat-label>
+      <input matInput type="number" formControlName="posts_per_page" />
+    </mat-form-field>
+    <mat-checkbox formControlName="comments_enabled">Comments enabled</mat-checkbox>
+  </div>
+  <div class="row">
+    <mat-form-field appearance="outline">
+      <mat-label>SEO meta title</mat-label>
+      <input matInput formControlName="meta_title" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>SEO meta description</mat-label>
+      <input matInput formControlName="meta_description" />
+    </mat-form-field>
+  </div>
+  <div>
+    <button mat-raised-button color="primary" type="submit">Save settings</button>
+  </div>
+</form>

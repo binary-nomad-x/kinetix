@@ -1,0 +1,31 @@
+<app-page-header title="Tags" subtitle="Labels used to filter and cross-link posts."></app-page-header>
+<form [formGroup]="form" (ngSubmit)="create()">
+  <mat-form-field appearance="outline">
+    <mat-label>Name</mat-label>
+    <input matInput formControlName="name" />
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Slug</mat-label>
+    <input matInput formControlName="slug" />
+  </mat-form-field>
+  <button mat-raised-button color="primary" type="submit">Add tag</button>
+</form>
+<table>
+  <thead>
+    <tr><th>Name</th><th>Slug</th><th>Posts</th><th></th></tr>
+  </thead>
+  <tbody>
+    @for (tag of tags$ | async; track tag.id) {
+      <tr>
+        <td>{{ tag.name }}</td>
+        <td>{{ tag.slug }}</td>
+        <td>{{ tag.post_count }}</td>
+        <td>
+          <button mat-icon-button (click)="confirmDelete(tag)" aria-label="Delete tag">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

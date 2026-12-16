@@ -1,0 +1,47 @@
+<app-page-header title="Posts" subtitle="Create, edit and publish blog posts.">
+  <a mat-raised-button color="primary" routerLink="/admin/posts/new">New post</a>
+</app-page-header>
+<div class="toolbar">
+  <app-search-input placeholder="Search posts…" (search)="onSearch($event)"></app-search-input>
+</div>
+@if (loading$ | async) {
+  <p>Loading…</p>
+} @else {
+  @if (posts$ | async; as posts) {
+    @if (posts.length) {
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Status</th>
+          <th>Published</th>
+          <th>Views</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (post of posts; track post.id) {
+          @if (matches(post)) {
+            <tr>
+              <td><a [routerLink]="['/admin/posts/edit', post.id]">{{ post.title }}</a></td>
+              <td><app-status-badge [status]="post.status"></app-status-badge></td>
+              <td>{{ post.published_at | date: 'shortDate' }}</td>
+              <td>{{ post.views }}</td>
+              <td>
+                <a mat-icon-button [routerLink]="['/admin/posts/edit', post.id]" aria-label="Edit post">
+                  <mat-icon>edit</mat-icon>
+                </a>
+                <button mat-icon-button (click)="confirmDelete(post)" aria-label="Delete post">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  } @else {
+    <app-empty-state title="No posts yet" message="Create your first post to get started." actionLabel="New post"></app-empty-state>
+  }
+  }
+}

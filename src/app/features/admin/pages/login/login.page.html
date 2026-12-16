@@ -1,0 +1,17 @@
+<div class="wrap">
+  <mat-card>
+    <h1>Admin sign in</h1>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" formControlName="password" />
+      </mat-form-field>
+      <button mat-raised-button color="primary" type="submit">Sign in</button>
+    </form>
+    <p class="hint">Demo accounts: admin&#64;kinetix.test / admin123 · editor&#64;kinetix.test / editor123 · author&#64;kinetix.test / author123</p>
+  </mat-card>
+</div>

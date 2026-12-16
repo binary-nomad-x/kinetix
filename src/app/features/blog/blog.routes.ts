@@ -44,7 +44,6 @@ export const BLOG_ROUTES: Routes = [
       { path: 'contact', loadComponent: () => import('./pages').then((m) => m.StaticPage), data: { page: 'contact' }, title: 'Contact' },
       { path: 'privacy', loadComponent: () => import('./pages').then((m) => m.StaticPage), data: { page: 'privacy' }, title: 'Privacy' },
       { path: 'newsletter', loadComponent: () => import('./pages').then((m) => m.StaticPage), data: { page: 'newsletter' }, title: 'Newsletter' },
-      { path: '**', loadComponent: () => import('./pages').then((m) => m.NotFoundPage), title: 'Not found' },
     ],
   },
 ];

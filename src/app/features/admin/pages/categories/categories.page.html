@@ -1,0 +1,35 @@
+<app-page-header title="Categories" subtitle="Group posts into browsable topics."></app-page-header>
+<form [formGroup]="form" (ngSubmit)="create()">
+  <mat-form-field appearance="outline">
+    <mat-label>Name</mat-label>
+    <input matInput formControlName="name" />
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Slug</mat-label>
+    <input matInput formControlName="slug" />
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Description</mat-label>
+    <input matInput formControlName="description" />
+  </mat-form-field>
+  <button mat-raised-button color="primary" type="submit">Add category</button>
+</form>
+<table>
+  <thead>
+    <tr><th>Name</th><th>Slug</th><th>Posts</th><th></th></tr>
+  </thead>
+  <tbody>
+    @for (category of categories$ | async; track category.id) {
+      <tr>
+        <td>{{ category.name }}</td>
+        <td>{{ category.slug }}</td>
+        <td>{{ category.post_count }}</td>
+        <td>
+          <button mat-icon-button (click)="confirmDelete(category)" aria-label="Delete category">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

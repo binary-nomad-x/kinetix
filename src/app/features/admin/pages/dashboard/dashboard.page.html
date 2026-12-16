@@ -1,0 +1,9 @@
+<h1>Dashboard</h1>
+<div class="grid">
+  <app-stat-card label="Posts" [value]="(posts$ | async)?.length || 0" icon="article"></app-stat-card>
+  <app-stat-card label="Comments" [value]="(comments$ | async)?.length || 0" icon="comment"></app-stat-card>
+  <app-stat-card label="Categories" [value]="(categories$ | async)?.length || 0" icon="category"></app-stat-card>
+  <app-stat-card label="Tags" [value]="(tags$ | async)?.length || 0" icon="label"></app-stat-card>
+  <app-stat-card label="Users" [value]="(users$ | async)?.length || 0" icon="people"></app-stat-card>
+  <app-stat-card label="Media" [value]="(media$ | async)?.length || 0" icon="image"></app-stat-card>
+</div>
