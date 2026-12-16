@@ -1,7 +1,4 @@
 import { Routes } from '@angular/router';
-import { LoginComponent } from './pages/login';
 
-/** Routes owned by the auth feature. */
-export const AUTH_ROUTES: Routes = [
-  { path: '', component: LoginComponent },
-];
+/** Routes owned by the auth feature; the login page is added in the admin phase. */
+export const AUTH_ROUTES: Routes = [];
