@@ -20,3 +20,6 @@
 - [ ] Add end-to-end tests for key admin/public flows.
 - [ ] Address bundle size budgets and optional lint rule cleanup.
 - [ ] Expand role/permission enforcement when backend exists.
+
+## Done
+- [x] Fixed NG0203: resolved `AuthService` inside the `APP_INITIALIZER` factory context instead of in its deferred callback; toast calls and `ToastService` remain unchanged.

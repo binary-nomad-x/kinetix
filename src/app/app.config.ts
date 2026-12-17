@@ -99,7 +99,12 @@ export const appConfig: ApplicationConfig = {
     // Hydrate the auth session (mock: stored profile; HTTP: GET /auth/me).
     {
       provide: APP_INITIALIZER,
-      useFactory: () => () => inject(AuthService).init().toPromise().then(() => undefined),
+      useFactory: () => {
+        // Resolve the dependency while still inside the DI factory context;
+        // the initializer itself runs later, outside any injection context.
+        const auth = inject(AuthService);
+        return () => auth.init().toPromise().then(() => undefined);
+      },
       multi: true,
       deps: [],
     },
