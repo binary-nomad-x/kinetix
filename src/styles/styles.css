@@ -14,6 +14,21 @@
   --kx-muted: #64748b;
   --kx-primary: #4f46e5;
   --kx-radius: 12px;
+
+  /* THN-inspired public blog tokens (see .ai/DESIGN_REFERENCE.md). */
+  --kx-blog-navy: #0f172a;
+  --kx-blog-navy-dark: #0b1220;
+  --kx-blog-heading: #0f172a;
+  --kx-blog-body: #40404a;
+  --kx-blog-meta: #525260;
+  --kx-blog-link: #4b5aef;
+  --kx-blog-border: #dce2f1;
+  --kx-blog-surface: #ffffff;
+  --kx-blog-background: #ffffff;
+  --kx-blog-on-navy: #9bb2ff;
+  --kx-blog-container: 1150px;
+  --kx-blog-sidebar: 300px;
+  --kx-blog-font: Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
 }
 
 *,

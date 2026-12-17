@@ -23,3 +23,4 @@
 
 ## Done
 - [x] Fixed NG0203: resolved `AuthService` inside the `APP_INITIALIZER` factory context instead of in its deferred callback; toast calls and `ToastService` remain unchanged.
+- [x] THN migration Phase 1: extracted live THN palette/type/spacing into `.ai/DESIGN_REFERENCE.md`, added the ADR, and encoded `--kx-blog-*` CSS variables plus Tailwind `blog` theme tokens.

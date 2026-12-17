@@ -32,3 +32,15 @@
 - Auth is demo/local-storage based in mock mode; token refresh is not a real backend flow.
 - Activity log remains read-only.
 - Some pre-existing bundle-size warnings remain.
+
+## 2026-12-17 - Public blog THN-style visual migration
+
+### Scope
+- **Chosen:** Change only presentation for `@features/blog` and blog-used shared UI, plus `tailwind.config.js` / global style tokens.
+- **Why:** The migration is visual-only; routes, data, state, repositories, services, admin UI and behavior must remain untouched.
+
+### Tokens
+- **Chosen:** Extract THN's live CSS palette, Roboto type scale, 1152px container, 24px rhythm and 1px `#DCE2F1` separators, then encode Kinetix adaptations as `--kx-blog-*` CSS variables and Tailwind `blog` colors.
+- **Why:** A single token source keeps the flat news layout consistent and avoids changing existing `--kx-*` tokens consumed by admin screens.
+- **Adaptation:** Navy `#0f172a` replaces THN purple for nav/footer/headlines to match the requested Kinetix aesthetic; THN blue `#4B5AEF` remains the link accent. Source comparison is recorded in `.ai/DESIGN_REFERENCE.md`.
+
