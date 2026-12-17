@@ -13,7 +13,7 @@
     "test:ci": "ng test --watch=false --browsers=ChromeHeadless",
     "lint": "ng lint",
     "format": "prettier --write \"src/**/*.ts\" \"src/**/*.html\" \"src/**/*.css\"",
-    "clean": "powershell -Command \"Remove-Item -Recurse -Force dist, .angular, node_modules/.cache -ErrorAction SilentlyContinue\""
+    "clean": "rimraf dist .angular node_modules/.cache"
   },
   "dependencies": {
     "@angular/animations": "17.3.12",
@@ -59,6 +59,7 @@
     "postcss": "^8.5.28",
     "prettier": "2.8.8",
     "puppeteer-core": "^26.2.0",
+    "rimraf": "^6.1.5",
     "tailwindcss": "^3.4.17",
     "typescript": "5.4.5"
   }
