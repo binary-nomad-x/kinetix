@@ -485,3 +485,124 @@ button.mat-mdc-icon-button:focus-visible {
   margin-left: auto;
   font-size: 12px;
 }
+
+/* Section headings and search fields use the same flat news treatment. */
+.blog-shell app-page-header .page-header {
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--kx-blog-border);
+}
+
+.blog-shell app-page-header .page-header h1 {
+  color: var(--kx-blog-heading);
+  font-size: 35px;
+  font-weight: 900;
+  line-height: 45px;
+}
+
+.blog-shell app-page-header .page-header p {
+  color: var(--kx-blog-meta);
+  font-size: 13px;
+  line-height: 21px;
+}
+
+.blog-shell app-search-input .mat-mdc-form-field {
+  --mdc-outlined-text-field-container-shape: 4px;
+  width: 100%;
+}
+
+.blog-shell app-empty-state .empty-state {
+  padding: 2.5rem 1rem;
+  border: 1px solid var(--kx-blog-border);
+  border-radius: 4px;
+  color: var(--kx-blog-meta);
+}
+
+.blog-shell app-empty-state .empty-state h3 {
+  color: var(--kx-blog-heading);
+}
+
+/* Long-form article copy: THN's 15px/26px rhythm and 80ch measure. */
+.blog-shell .rich-content {
+  max-width: 80ch;
+  color: var(--kx-blog-body);
+  font-size: 15px;
+  line-height: 26px;
+}
+
+.blog-shell .rich-content h1,
+.blog-shell .rich-content h2,
+.blog-shell .rich-content h3,
+.blog-shell .rich-content h4,
+.blog-shell .rich-content h5,
+.blog-shell .rich-content h6 {
+  color: var(--kx-blog-heading);
+  font-weight: 900;
+}
+
+.blog-shell .rich-content h2 {
+  font-size: 22px;
+  line-height: 34px;
+  border-bottom-color: var(--kx-blog-border);
+}
+
+.blog-shell .rich-content h3 {
+  font-size: 20px;
+  line-height: 32px;
+}
+
+.blog-shell .rich-content h4 {
+  font-size: 18px;
+  line-height: 30px;
+}
+
+.blog-shell .rich-content p {
+  margin: 24px 0;
+}
+
+.blog-shell .rich-content a {
+  color: var(--kx-blog-link);
+  text-underline-offset: 2px;
+}
+
+.blog-shell .rich-content a:hover {
+  color: var(--kx-blog-navy);
+}
+
+.blog-shell .rich-content li::marker {
+  color: var(--kx-blog-link);
+}
+
+.blog-shell .rich-content blockquote {
+  border-left: 4px solid var(--kx-blog-navy);
+  border-radius: 0;
+  background: #f4f6fb;
+  color: var(--kx-blog-heading);
+}
+
+.blog-shell .rich-content pre,
+.blog-shell .rich-content code {
+  border-radius: 4px;
+}
+
+.blog-shell .rich-content img {
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.blog-shell .rich-content table {
+  border-color: var(--kx-blog-border);
+  border-radius: 0;
+}
+
+.blog-shell .rich-content th,
+.blog-shell .rich-content td {
+  border-color: var(--kx-blog-border);
+}
+
+@media (max-width: 720px) {
+  .blog-shell app-page-header .page-header h1 {
+    font-size: 26px;
+    line-height: 34px;
+  }
+}

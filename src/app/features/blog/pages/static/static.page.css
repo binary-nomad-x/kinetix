@@ -3,35 +3,30 @@
 }
 
 .static-content {
-  max-width: 760px;
+  max-width: 766px;
   margin: 0 auto;
 }
 
 .body {
-  color: var(--blog-muted, var(--kx-muted));
-  font-size: 1.02rem;
-  line-height: 1.75;
+  color: var(--blog-muted, var(--kx-blog-meta));
+  font-size: 15px;
+  line-height: 26px;
 }
 
 .body p {
-  margin: 0;
+  margin: 24px 0;
 }
 
 .newsletter-panel {
-  margin-top: 2rem;
-  padding: 1.25rem;
-  border: 1px solid var(--blog-border, var(--kx-border));
-  border-radius: var(--kx-radius, 12px);
-  background: var(--blog-surface, var(--kx-surface));
-  color: var(--blog-text, var(--kx-text));
+  margin-top: 32px;
+  padding: 24px;
+  border-radius: 4px;
+  background: var(--kx-blog-navy);
+  color: #f8fafc;
 }
 
 @media (max-width: 600px) {
-  .body {
-    font-size: 1rem;
-  }
-
   .newsletter-panel {
-    padding: 1rem;
+    padding: 20px;
   }
 }

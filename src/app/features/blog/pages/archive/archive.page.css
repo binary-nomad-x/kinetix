@@ -4,31 +4,36 @@
 
 .archive-list {
   display: block;
-  padding: 1.25rem;
-  border: 1px solid var(--blog-border, var(--kx-border));
-  border-radius: var(--kx-radius, 12px);
-  background: var(--blog-surface, var(--kx-surface));
-  color: var(--blog-text, var(--kx-text));
+  padding: 16px;
+  border: 1px solid var(--blog-border, var(--kx-blog-border));
+  border-radius: 4px;
+  background: var(--blog-surface, var(--kx-blog-surface));
 }
 
 .archive-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 8px;
 }
 
 .archive-chip {
+  --mdc-chip-container-height: 30px;
+  --mdc-chip-elevated-container-color: #f4f6fb;
+  --mdc-chip-label-text-color: var(--kx-blog-link);
+  --mdc-chip-label-text-size: 13px;
+  --mdc-chip-outline-width: 1px;
+  --mdc-chip-outline-color: var(--kx-blog-border);
   text-decoration: none;
 }
 
 .count {
-  margin-left: 0.35rem;
-  color: var(--blog-muted, var(--kx-muted));
+  margin-left: 4px;
+  color: var(--blog-muted, var(--kx-blog-meta));
   font-weight: 600;
 }
 
 @media (max-width: 480px) {
   .archive-list {
-    padding: 0.75rem;
+    padding: 12px;
   }
 }
