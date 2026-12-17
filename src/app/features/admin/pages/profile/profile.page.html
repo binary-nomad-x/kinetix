@@ -22,7 +22,7 @@
         <div class="profile-header">
           <div class="avatar" aria-hidden="true">
             @if (user.avatar) {
-              <img [src]="user.avatar" [alt]="user.name + ' avatar'" class="avatar-img" />
+              <img [src]="user.avatar" [alt]="user.name + ' avatar'" class="avatar-img" loading="lazy" appImageFallback />
             } @else {
               <span class="avatar-fallback">{{ initial(user) }}</span>
             }

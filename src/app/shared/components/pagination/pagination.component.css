@@ -1,3 +1,4 @@
 .pagination { display: flex; align-items: center; gap: .25rem; flex-wrap: wrap; margin-top: 1rem; }
+.pager-nav { display: inline-flex; align-items: center; gap: 2px; }
 .active { background: #e8eaf6; }
 .size-field { width: 110px; margin-left: 1rem; }

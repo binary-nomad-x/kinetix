@@ -12,7 +12,7 @@
           </a>
         </div>
         @if (hero.featuredImage) {
-          <img class="featured-image" [src]="hero.featuredImage" [alt]="hero.title" />
+          <img class="featured-image" [src]="hero.featuredImage" [alt]="hero.title" loading="eager" appImageFallback />
         } @else {
           <div class="featured-placeholder" aria-hidden="true"><mat-icon>article</mat-icon></div>
         }

@@ -23,6 +23,7 @@ import {
   SearchInputComponent,
   StatusBadgeComponent,
 } from '@shared/components';
+import { ImageFallbackDirective } from '@shared/directives/image-fallback.directive';
 import { User, UserStatus } from '@features/users';
 import {
   UsersActions,
@@ -49,6 +50,7 @@ import {
     MatTableModule,
     MatTooltipModule,
     EmptyStateComponent,
+    ImageFallbackDirective,
     PageHeaderComponent,
     PaginationComponent,
     SearchInputComponent,

@@ -7,6 +7,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, combineLatest, map, Observable, of, shareReplay, startWith, switchMap } from 'rxjs';
 import { Comment } from '@features/comments/models';
 import { LoadingSpinnerComponent, StatusBadgeComponent } from '@shared/components';
+import { ImageFallbackDirective } from '@shared/directives/image-fallback.directive';
 import { prepareArticleHtml, TocHeading } from '@shared/utils';
 import { CommentFormComponent, CommentListComponent, PostMetaComponent, RelatedPostsComponent } from '../../components';
 import { BlogPostView } from '../../models';
@@ -31,6 +32,7 @@ interface PostDetailState {
     MatIconModule,
     LoadingSpinnerComponent,
     StatusBadgeComponent,
+    ImageFallbackDirective,
     CommentFormComponent,
     CommentListComponent,
     PostMetaComponent,

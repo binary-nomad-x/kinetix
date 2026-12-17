@@ -24,6 +24,7 @@ import {
   SearchInputComponent,
   StatusBadgeComponent,
 } from '@shared/components';
+import { ImageFallbackDirective } from '@shared/directives/image-fallback.directive';
 import { toErrorMessage } from '@shared/utils';
 import { Category, selectAllCategories } from '@features/categories';
 import {
@@ -66,6 +67,7 @@ interface PostsView {
     MatMenuModule,
     MatSelectModule,
     EmptyStateComponent,
+    ImageFallbackDirective,
     LoadingSpinnerComponent,
     PageHeaderComponent,
     PaginationComponent,

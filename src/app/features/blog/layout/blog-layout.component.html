@@ -66,14 +66,14 @@
 
     <aside class="blog-sidebar" aria-label="Blog sidebar">
       <section class="sidebar-block" aria-labelledby="popular-heading">
-        <h2 id="popular-heading" class="sidebar-heading">Popular posts</h2>
+        <h2 id="popular-heading" class="sidebar-heading">Popular stories</h2>
         @if (popular$ | async; as popular) {
           <ol class="popular-list">
             @for (post of popular; track post.id) {
               <li>
                 <a class="popular-link" [routerLink]="['/blog/post', post.slug]">
                   @if (post.featuredImage) {
-                    <img [src]="post.featuredImage" [alt]="post.title" loading="lazy" />
+                    <img [src]="post.featuredImage" [alt]="post.title" loading="lazy" appImageFallback />
                   } @else {
                     <span class="popular-thumb" aria-hidden="true"><mat-icon>article</mat-icon></span>
                   }

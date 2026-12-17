@@ -1,11 +1,13 @@
 <nav class="pagination" aria-label="Pagination">
-  <button mat-icon-button type="button" (click)="goTo(page - 1)" [disabled]="page <= 1" aria-label="Previous page">
+  <button mat-button type="button" class="pager-nav" (click)="goTo(page - 1)" [disabled]="page <= 1" aria-label="Newer posts">
     <mat-icon>chevron_left</mat-icon>
+    <span>Newer</span>
   </button>
   @for (item of pages; track item) {
     <button mat-button type="button" [class.active]="item === page" (click)="goTo(item)">{{ item }}</button>
   }
-  <button mat-icon-button type="button" (click)="goTo(page + 1)" [disabled]="page >= totalPages" aria-label="Next page">
+  <button mat-button type="button" class="pager-nav" (click)="goTo(page + 1)" [disabled]="page >= totalPages" aria-label="Older posts">
+    <span>Older</span>
     <mat-icon>chevron_right</mat-icon>
   </button>
   <mat-form-field appearance="outline" class="size-field">

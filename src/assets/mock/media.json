@@ -1,7 +1,7 @@
 [
   {
     "id": "media-01",
-    "url": "https://picsum.photos/seed/media-1/800/600",
+    "url": "https://picsum.photos/seed/media-1/800/450",
     "filename": "kinetix-asset-01.jpg",
     "alt": "Kinetix illustration 1",
     "size": 120000,
@@ -11,7 +11,7 @@
   },
   {
     "id": "media-02",
-    "url": "https://picsum.photos/seed/media-2/800/600",
+    "url": "https://picsum.photos/seed/media-2/800/450",
     "filename": "kinetix-asset-02.png",
     "alt": "Kinetix illustration 2",
     "size": 135337,
@@ -21,7 +21,7 @@
   },
   {
     "id": "media-03",
-    "url": "https://picsum.photos/seed/media-3/800/600",
+    "url": "https://picsum.photos/seed/media-3/800/450",
     "filename": "kinetix-asset-03.svg",
     "alt": "Kinetix illustration 3",
     "size": 150674,
@@ -31,7 +31,7 @@
   },
   {
     "id": "media-04",
-    "url": "https://picsum.photos/seed/media-4/800/600",
+    "url": "https://picsum.photos/seed/media-4/800/450",
     "filename": "kinetix-asset-04.webp",
     "alt": "Kinetix illustration 4",
     "size": 166011,
@@ -41,7 +41,7 @@
   },
   {
     "id": "media-05",
-    "url": "https://picsum.photos/seed/media-5/800/600",
+    "url": "https://picsum.photos/seed/media-5/800/450",
     "filename": "kinetix-asset-05.jpg",
     "alt": "Kinetix illustration 5",
     "size": 181348,
@@ -51,7 +51,7 @@
   },
   {
     "id": "media-06",
-    "url": "https://picsum.photos/seed/media-6/800/600",
+    "url": "https://picsum.photos/seed/media-6/800/450",
     "filename": "kinetix-asset-06.png",
     "alt": "Kinetix illustration 6",
     "size": 196685,
@@ -61,7 +61,7 @@
   },
   {
     "id": "media-07",
-    "url": "https://picsum.photos/seed/media-7/800/600",
+    "url": "https://picsum.photos/seed/media-7/800/450",
     "filename": "kinetix-asset-07.svg",
     "alt": "Kinetix illustration 7",
     "size": 212022,
@@ -71,7 +71,7 @@
   },
   {
     "id": "media-08",
-    "url": "https://picsum.photos/seed/media-8/800/600",
+    "url": "https://picsum.photos/seed/media-8/800/450",
     "filename": "kinetix-asset-08.webp",
     "alt": "Kinetix illustration 8",
     "size": 227359,
@@ -81,7 +81,7 @@
   },
   {
     "id": "media-09",
-    "url": "https://picsum.photos/seed/media-9/800/600",
+    "url": "https://picsum.photos/seed/media-9/800/450",
     "filename": "kinetix-asset-09.jpg",
     "alt": "Kinetix illustration 9",
     "size": 242696,
@@ -91,7 +91,7 @@
   },
   {
     "id": "media-10",
-    "url": "https://picsum.photos/seed/media-10/800/600",
+    "url": "https://picsum.photos/seed/media-10/800/450",
     "filename": "kinetix-asset-10.png",
     "alt": "Kinetix illustration 10",
     "size": 258033,
@@ -101,7 +101,7 @@
   },
   {
     "id": "media-11",
-    "url": "https://picsum.photos/seed/media-11/800/600",
+    "url": "https://picsum.photos/seed/media-11/800/450",
     "filename": "kinetix-asset-11.svg",
     "alt": "Kinetix illustration 11",
     "size": 273370,
@@ -111,7 +111,7 @@
   },
   {
     "id": "media-12",
-    "url": "https://picsum.photos/seed/media-12/800/600",
+    "url": "https://picsum.photos/seed/media-12/800/450",
     "filename": "kinetix-asset-12.webp",
     "alt": "Kinetix illustration 12",
     "size": 288707,
@@ -121,7 +121,7 @@
   },
   {
     "id": "media-13",
-    "url": "https://picsum.photos/seed/media-13/800/600",
+    "url": "https://picsum.photos/seed/media-13/800/450",
     "filename": "kinetix-asset-13.jpg",
     "alt": "Kinetix illustration 13",
     "size": 304044,
@@ -131,7 +131,7 @@
   },
   {
     "id": "media-14",
-    "url": "https://picsum.photos/seed/media-14/800/600",
+    "url": "https://picsum.photos/seed/media-14/800/450",
     "filename": "kinetix-asset-14.png",
     "alt": "Kinetix illustration 14",
     "size": 319381,
@@ -141,7 +141,7 @@
   },
   {
     "id": "media-15",
-    "url": "https://picsum.photos/seed/media-15/800/600",
+    "url": "https://picsum.photos/seed/media-15/800/450",
     "filename": "kinetix-asset-15.svg",
     "alt": "Kinetix illustration 15",
     "size": 334718,
@@ -151,7 +151,7 @@
   },
   {
     "id": "media-16",
-    "url": "https://picsum.photos/seed/media-16/800/600",
+    "url": "https://picsum.photos/seed/media-16/800/450",
     "filename": "kinetix-asset-16.webp",
     "alt": "Kinetix illustration 16",
     "size": 350055,
@@ -161,7 +161,7 @@
   },
   {
     "id": "media-17",
-    "url": "https://picsum.photos/seed/media-17/800/600",
+    "url": "https://picsum.photos/seed/media-17/800/450",
     "filename": "kinetix-asset-17.jpg",
     "alt": "Kinetix illustration 17",
     "size": 365392,
@@ -171,7 +171,7 @@
   },
   {
     "id": "media-18",
-    "url": "https://picsum.photos/seed/media-18/800/600",
+    "url": "https://picsum.photos/seed/media-18/800/450",
     "filename": "kinetix-asset-18.png",
     "alt": "Kinetix illustration 18",
     "size": 380729,

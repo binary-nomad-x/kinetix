@@ -5,6 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { Router, RouterLink } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { EmptyStateComponent, LoadingSpinnerComponent } from '@shared/components';
+import { ImageFallbackDirective } from '@shared/directives/image-fallback.directive';
 import { SettingsActions } from '@features/settings';
 import { NewsletterFormComponent, PostCardComponent, PostListComponent, PostMetaComponent } from '../../components';
 import { BlogPostView } from '../../models';
@@ -22,6 +23,7 @@ import { BlogDataService } from '../../services';
     MatIconModule,
     EmptyStateComponent,
     LoadingSpinnerComponent,
+    ImageFallbackDirective,
     NewsletterFormComponent,
     PostCardComponent,
     PostListComponent,
