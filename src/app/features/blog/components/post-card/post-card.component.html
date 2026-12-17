@@ -12,16 +12,10 @@
     </h3>
     <p class="meta-line">
       @if (post.publishedAt) {
-        <time [attr.datetime]="post.publishedAt">{{ post.publishedAt | date: 'mediumDate' }}</time>
-        <span class="separator" aria-hidden="true">·</span>
+        <span class="meta-item"><mat-icon aria-hidden="true">schedule</mat-icon><time [attr.datetime]="post.publishedAt">{{ post.publishedAt | date: 'mediumDate' }}</time></span>
       }
-      <a [routerLink]="authorUrl">{{ post.authorName }}</a>
-      <span class="separator" aria-hidden="true">·</span>
-      <span>{{ post.readingTime | number }} min read</span>
-      @if (post.views > 0) {
-        <span class="separator" aria-hidden="true">·</span>
-        <span>{{ post.views | number }} views</span>
-      }
+      <span class="meta-item"><mat-icon aria-hidden="true">person_outline</mat-icon><a [routerLink]="authorUrl">{{ post.authorName }}</a></span>
+      <span class="meta-item meta-muted">{{ post.readingTime | number }} min read</span>
     </p>
     <p class="excerpt">{{ excerptText }}</p>
     @if (post.tags.length) {
