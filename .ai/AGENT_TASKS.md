@@ -22,6 +22,7 @@
 - [ ] Expand role/permission enforcement when backend exists.
 
 ## Done
+- [x] Fixed mock admin login: lazily resolved `AuthRepository` in `AuthService` to break circular DI (`AuthService -> AuthRepository/UserRepository -> HttpClient -> authInterceptor -> AuthService`) that made users load empty and rejected valid README credentials.
 - [x] Fixed NG0203: resolved `AuthService` inside the `APP_INITIALIZER` factory context instead of in its deferred callback; toast calls and `ToastService` remain unchanged.
 - [x] THN migration Phase 1: extracted live THN palette/type/spacing into `.ai/DESIGN_REFERENCE.md`, added the ADR, and encoded `--kx-blog-*` CSS variables plus Tailwind `blog` theme tokens.
 - [x] THN migration Phase 2: white logo bar + navy category nav, 1150px main/sidebar shell, dark footer, flat post rows, popular/newsletter/tags sidebar and Older/Newer pager styling (behavior unchanged).

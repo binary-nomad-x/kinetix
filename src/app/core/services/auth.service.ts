@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, Injector } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject, Observable, catchError, map, of, tap } from 'rxjs';
 import { decodeMockJwt, AuthMockRepository, AuthRepository } from '@core/auth';
@@ -13,10 +13,15 @@ import { StorageService } from './storage.service';
  */
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private readonly repository = inject(AuthRepository);
+  private readonly injector = inject(Injector);
   private readonly storage = inject(StorageService);
   private readonly router = inject(Router);
   private readonly currentUserSubject: BehaviorSubject<User | null>;
+
+  /** Resolved lazily so the mock repository's HttpClient load cannot re-enter AuthService during construction. */
+  private get repository(): AuthRepository {
+    return this.injector.get(AuthRepository);
+  }
 
   constructor() {
     this.currentUserSubject = new BehaviorSubject<User | null>(
