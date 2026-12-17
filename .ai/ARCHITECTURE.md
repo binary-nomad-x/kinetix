@@ -1,80 +1,55 @@
-# Architecture
+# ARCHITECTURE
 
-## Areas
+## High-level structure
+- `src/app/core/` — app-wide config, interceptors, services, auth, repository base classes, providers, data/query utilities.
+- `src/app/shared/` — reusable standalone UI components, pipes, utilities.
+- `src/app/features/` — domain features (auth, posts, categories, tags, comments, users, media, settings, activity, blog, admin).
+- `src/app/store/` — root NgRx registration (`root.reducer.ts`).
+- `src/assets/mock/` — seeded JSON used by mock repositories/interceptor.
 
-Kinetix has two separated areas sharing one set of domain features:
+## Angular conventions
+- Angular 17 standalone components/directives/pipes; no NgModules.
+- Lazy-loaded route groups for blog and admin.
+- Strict TypeScript; no `any`.
+- Reactive Forms for mutable/admin forms; template-driven only avoided.
+- Shared UI uses `@shared/components` and `@shared/pipes` barrel exports.
 
-| Area | Folder | Layout | Access |
-| --- | --- | --- | --- |
-| Client (public blog) | `src/app/features/blog/` | `BlogLayoutComponent` (header, footer, search, theme toggle) | Public, read-only, published posts only |
-| Admin (management) | `src/app/features/admin/` | `AdminLayoutComponent` (sidebar, topbar, breadcrumbs, user menu) | `AuthGuard` + `RoleGuard` on `/admin/*` |
+## State management
+- NgRx Store + Effects + Entity for shared/admin domain slices: auth, posts, categories, tags, users, comments, settings.
+- Components dispatch actions and select state; local UI state is kept for view-only concerns (dialogs, form draft, selection).
+- Public blog uses dedicated read services (`BlogDataService`, `BlogPageService`) over repositories for composed read models.
 
-Domain features (`posts`, `categories`, `tags`, `comments`, `users`, `media`, `settings`, `auth`, `ui`) own their models, repository, store slice, and constants. Both areas consume those domain features through their public `index.ts` barrels — never by deep relative import.
+## Data access layer
+- Repository contracts per domain (`*.repository.ts`) with mock and HTTP implementations.
+- `REPOSITORY_PROVIDERS` in `core/providers/repositories.provider.ts` selects implementation by `ApiConfigService.useMockApi`.
+- `HttpCollectionRepository` / `MockCollectionRepository` provide shared list/get/create/update/delete helpers.
+- HTTP repositories target endpoint constants from `core/api/api.constants.ts`.
+- Query shape is normalized through `core/data/query.util.ts` (`applyQuery`, `paginateItems`, `queryCollection`) for API-style params (`page`, `per_page`, `q/search`, `sort`, `order`, `status/category/tag filters`).
 
-## Layering
+## API/config layer
+- `environment*.ts` owns `apiUrl`, `useMockApi`, mock asset path, mock delay.
+- `ApiConfigService` exposes config.
+- Interceptors:
+  - `mock-api.interceptor.ts`: local mock REST behavior (only active in mock mode). Handles collection CRUD, selected action routes, query filtering/sorting/pagination, and secondary lookups.
+  - `base-url.interceptor.ts`: prefixes relative non-asset requests with `apiUrl`.
+  - `auth.interceptor.ts`: attaches bearer token when present.
+  - `error.interceptor.ts`: normalizes HTTP errors and handles 401 logout/redirect.
 
-| Folder | Contains | Rule |
-| --- | --- | --- |
-| `src/app/core/` | `AuthService`, `NotificationService`, `StorageService`, `ApiConfigService`, `AuthGuard`, `RoleGuard`, `CORE_CONFIG`, repository provider, interceptor | App-wide singletons only. Never import feature code. |
-| `src/app/shared/` | Reusable standalone UI, models, utils | Stateless; feature-agnostic. Never import feature code. |
-| `src/app/features/<name>/` | pages, components, layout, models, services/repositories, store, utils, routes, constants | One self-contained domain or area per folder. |
+## Security / content rendering
+- Rich post content is sanitized by `shared/utils/sanitize-html.util.ts` (allowlisted tags/attrs/URL protocols; strips scripts/event handlers/javascript URLs).
+- Markdown-ish content can be rendered via `shared/utils/rich-text.util.ts`; article HTML is prepared with TOC ids by `prepareArticleHtml`.
+- `SafeHtmlPipe` returns a sanitized HTML string; templates bind with `[innerHTML]` so Angular's sanitizer remains in effect. `bypassSecurityTrustHtml` is not used.
 
-Clients may not import admin code and vice versa. Use `@core/*`, `@shared/*`, `@features/*`, `@env/*` aliases.
+## UI architecture
+- Admin layout: sidebar + top bar + routed content.
+- Blog layout: public header/nav/footer.
+- Shared components: page header, search input, pagination, status badge, stat card, empty state, loading spinner, confirm dialog, toast component.
+- Notifications: `ToastService`/`ToastComponent` for UI, `NotificationService` facade for app code.
 
-## Repository pattern (mock → HTTP)
+## Charts
+- Dashboard uses Chart.js via `ng2-charts` (`BaseChartDirective` + `provideCharts(withDefaultRegisterables())`).
+- Charts are responsive and include empty-state fallbacks.
 
-```text
-Component → NgRx Effect → *Repository (abstract)
-                              ├── *MockRepository  (JSON seed + in-memory CRUD)
-                              └── *HttpRepository  (REST stub, TODO endpoints)
-                                     ↑ selected by core/providers/repositories.provider.ts
-                                       from ApiConfigService.useMockApi
-```
-
-- Every repository method returns `Observable<T>`.
-- Effects call repositories, never `HttpClient` directly.
-- `core/providers/repositories.provider.ts` is the **single** file to change when switching to a real API.
-- Mock JSON lives in `src/assets/mock/*.json` and mirrors the planned DTO shapes.
-
-## Data flow
-
-```text
-Page (dispatch) → Store action → Effect → Repository → (mock JSON | /api/...)
-                      ↓
-                 Reducer (entity adapter) → Selector → Page (async pipe)
-```
-
-Client pages filter published posts via repository/selector methods; admin pages see all posts.
-
-## Routing tree
-
-```text
-app.routes.ts (lazy only)
-├── ""            → BLOG_ROUTES (BlogLayoutComponent parent)
-│   ├── ""            → BlogHomePage
-│   ├── "blog"        → BlogPostListPage
-│   ├── "blog/:slug"  → BlogPostDetailPage
-│   ├── "blog/category/:slug", "blog/tag/:slug", "blog/author/:slug", "blog/search"
-│   ├── "about", "contact", "privacy", "terms"
-│   └── "**"          → NotFoundPage
-├── "admin/login" → AUTH_ROUTES (LoginPage, unguarded)
-└── "admin"       → ADMIN_ROUTES (AdminLayoutComponent parent, guarded)
-    ├── ""            → DashboardPage
-    ├── "posts", "posts/new", "posts/:id/edit"
-    ├── "categories", "tags", "comments", "media"
-    ├── "users", "settings", "profile", "activity"
-    └── "**"          → redirect to admin dashboard
-```
-
-`app.routes.ts` contains no components. Each area owns its `*.routes.ts` and path constants in `*.constants.ts`. Domain slices are registered feature-scoped in their own route files with `provideState` + `provideEffects`; `app.config.ts` provides only the root `provideStore()` plus devtools.
-
-## Adding a feature — checklist
-
-1. Create `src/app/features/<name>/` with `pages/`, `components/`, `models/`, `services/`, `store/`, `utils/`, `<name>.routes.ts`, `<name>.constants.ts`, `index.ts`.
-2. Add `index.ts` barrels to every folder; cross-feature imports go through barrels only.
-3. Define strict models in `models/`; keep DTOs and domain models separate.
-4. For data domains, add `*.repository.ts`, `*.mock.repository.ts`, `*.http.repository.ts`; bind them in `core/providers/repositories.provider.ts`.
-5. For state, add `state.ts`, `actions.ts`, `reducer.ts`, `effects.ts`, `selectors.ts` under `store/`; use `createEntityAdapter` for collections; register in the owning route file.
-6. Put routed pages in `pages/<name>/<name>.page.ts`; child components in `components/`.
-7. Update `.ai/STATE_MAP.md`, `.ai/API_CONTRACT.md`, `.ai/DECISIONS.md`, `.ai/AGENT_TASKS.md`.
-8. Run `npm run build` and `npm test -- --watch=false --browsers=ChromeHeadless`.
+## Testing
+- Unit tests use Karma/Jasmine (`ng test`).
+- Existing/added tests cover post mock repository and sanitization/rich-text utilities.

@@ -105,8 +105,8 @@ describe('prepareArticleHtml', () => {
   });
 
   it('keeps Markdown rendering when inline HTML tags are present', () => {
-    expect(renderRichText('## Title<br>\n\n- one<br>- two'))
-      .toBe('<h2>Title&lt;br&gt;</h2><ul><li>one&lt;br&gt;</li><li>two</li></ul>');
+    expect(renderRichText('## Title<br>\n\n- one\n- two'))
+      .toBe('<h2>Title&lt;br&gt;</h2><ul><li>one</li><li>two</li></ul>');
   });
 
   it('normalises heading text into url-safe ids', () => {

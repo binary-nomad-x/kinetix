@@ -1,49 +1,29 @@
-# Conventions
+# CONVENTIONS
 
-## Naming
+## Code style
+- Angular 17 standalone APIs; keep components small and feature-scoped.
+- Strict TypeScript. No `any`; use `unknown` and narrow.
+- Prefer typed Reactive Forms (`FormBuilder.nonNullable.group`).
+- Use feature barrel exports (`@features/*`, `@core/*`, `@shared/*`, `@env/*`).
+- Keep templates free of arrow functions/complex logic; move logic to component methods.
 
-- Files: `kebab-case.ts` / `.html` / `.css`.
-- Classes, interfaces, types: `PascalCase`. Variables, functions, properties: `camelCase`. Constants: `UPPER_SNAKE_CASE`.
-- One component, service, or utility per file.
-- Routed pages: `*.page.ts` (`post-list.page.ts`, `login.page.ts`). Non-routed components: `*.component.ts`.
-- NgRx files: `posts.actions.ts`, `posts.reducer.ts`, `posts.effects.ts`, `posts.selectors.ts`, `posts.state.ts`.
-- Constants files: `*.constants.ts` — action type strings, route paths, API paths, feature keys.
+## UX/UI
+- Use shared components for common patterns (page header, search, pagination, empty/loading states, status badges, confirm dialog, toasts).
+- Forms must show labels, hints where helpful, inline validation, and disabled/loading submit states.
+- Destructive actions require confirmation dialogs.
+- User-visible success/failure should use `NotificationService` toasts, not `alert()`.
+- Layouts must be responsive (desktop/tablet/mobile).
 
-## NgRx naming
+## Data/state
+- Mutations flow through NgRx actions/effects where a slice exists.
+- Components should not call HTTP directly except narrowly isolated read-only cases already established; prefer repositories.
+- Do not hardcode API URLs/endpoints outside config/constants.
 
-- Actions: imperative intent (`loadPosts`, `addPost`, `updatePost`, `deletePost`) plus `...Success` / `...Failure`.
-- Action type strings live in `POSTS_ACTION_TYPES` and follow `[Posts] Verb Subject [Outcome]`.
-- Selectors always start with `select` (`selectAllPosts`, `selectPostsError`, `selectPostById`).
-- Effects end with `$` (`loadPosts$`) and always map failures to the matching `...Failure` action.
+## Security
+- Never use `bypassSecurityTrustHtml`.
+- Render rich content only through the sanitization utilities/pipes.
+- Do not trust API/mock HTML; allowlist tags/attributes/URL protocols.
 
-## Imports and barrels
-
-- Import order: Angular first → third-party (Material, NgRx, RxJS) → local aliases (`@core`, `@shared`, `@features`, `@env`) → relative files.
-- Cross-feature imports must go through the target feature's `index.ts` barrel: `import { Post } from '@features/posts'`.
-- Within a feature, prefer its sub-barrels (`@features/posts/models`, `@features/posts/store`).
-- Every feature, shared, and store folder has an `index.ts`. Folders with 3+ files must have one.
-- No deep relative imports into another feature (`../../other-feature/...`).
-
-## Forms
-
-- Use Reactive Forms with `fb.nonNullable.group(...)` so raw values need no null checks.
-- Validate required fields with `Validators.required`; slugs additionally with `Validators.pattern(/^[a-z0-9-]+$/)`.
-- Show `mat-error` only when the control is invalid **and** touched.
-- Map form values explicitly into the domain model; never spread untyped `form.value` into a model.
-
-## Commits
-
-Conventional Commits: `type(scope): subject` — for example `refactor(posts): move store into feature folder`.
-
-Allowed types: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `build`, `ci`. Keep the subject imperative and under 72 characters.
-
-## Do / Don't
-
-| Do | Don't |
-| --- | --- |
-| Put route paths and action strings in `*.constants.ts` | Hard-code `'/edit'` or `'[Posts] Load Posts'` in components |
-| Keep mock data in `services/post.mock.ts` with a TODO marker | Fetch mock data from `assets/` when the API phase replaces it |
-| Use `PostError` / `unknown` and `toPostError` | Use `any` in actions, effects, or components |
-| JSDoc one line on public services, actions, selectors | Narration comments like `// ✅ Add this` |
-| Update `.ai/AGENT_TASKS.md` when work moves | Leave stale handoff state for the next agent |
-| Run build and tests before handoff | Commit a broken import path |
+## Files/docs
+- Update `.ai/*` docs when architecture/state/contracts change.
+- Do not claim a real backend or real upload when behavior is mock/local.

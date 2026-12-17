@@ -1,85 +1,76 @@
-# API Contract (planned)
+# API_CONTRACT
 
-> **Backend not implemented yet — services currently return mock data.**
-> The mock dataset lives in `src/app/features/posts/services/post.mock.ts` (`POST_MOCK_DATA`, 91 records) and is marked `TODO: remove when API is ready`. `environment.useApi` is `false`; `environment.apiBaseUrl` is `'/api'`.
+This file documents the REST contract the frontend is prepared to consume. There is **no real backend in this repository**. Mock mode simulates a subset of this contract.
 
-## Post model (`features/posts/models/post.model.ts`)
+## Base URL / config
+- Configured by `environment.apiUrl`.
+- Mock mode: `environment.useMockApi = true` (default in dev).
+- Real API mode: `environment.useMockApi = false`.
 
-```ts
-export interface Post {
-  id: number | string;
-  title: string;
-  slug: string;
-  excerpt: string;
-  description: string;
-  is_published: boolean;
-  created_at: Date;
-  updated_at: Date;
-}
-```
+## Common conventions
+- JSON request/response bodies.
+- Auth: `Authorization: Bearer <token>` (added by auth interceptor when token exists).
+- List endpoints may return either:
+  - plain array `T[]`, or
+  - paginated envelope `{ data: T[], meta: { current_page, per_page, total, last_page, ... } }`.
+- Error shape should be normalizable to `{ status, message, errors? }`; frontend also tolerates Laravel-style validation errors.
+- Query params used by frontend: `page`, `per_page`, `search`/`q`, `sort`, `order`, `status`, plus resource-specific filters.
 
-Wire DTO (string timestamps, mapped by `fromPostDto`):
+## Endpoints (from `core/api/api.constants.ts`)
 
-```ts
-export interface PostDto {
-  id: number | string;
-  title: string;
-  slug: string;
-  excerpt: string;
-  description: string;
-  is_published: boolean;
-  created_at: string;
-  updated_at: string;
-}
-```
+### Auth
+- `POST /auth/login` `{ email, password }` -> `{ access_token, token_type?, expires_in?, user }`
+- `POST /auth/register`
+- `POST /auth/logout`
+- `POST /auth/refresh` `{ refresh_token }`
+- `GET /auth/me` -> `User`
+- `POST /auth/forgot-password`
+- `POST /auth/reset-password`
 
-`id` accepts both legacy UUID strings from the mock dataset and numeric ids generated for new posts. Extra mock fields (`category`, `tags`, `author`, `featured_image`, counters, `published_at`, `is_featured`) are deliberately not part of the domain model yet.
+### Posts
+- `GET /posts`
+- `GET /posts/:id`
+- `GET /posts/slug/:slug`
+- `POST /posts`
+- `PUT /posts/:id`
+- `DELETE /posts/:id`
+- `PATCH /posts/:id/publish`
+- `PATCH /posts/:id/unpublish`
+- `POST /posts/bulk-delete` `{ ids }`
+- `POST /posts/bulk-publish` `{ ids }`
 
-## Endpoints to implement
+### Categories
+- `GET/POST /categories`, `GET/PUT/DELETE /categories/:id`, `GET /categories/slug/:slug`, `POST /categories/bulk-delete`
 
-| Method | Path | Request | Response |
-| --- | --- | --- | --- |
-| `GET` | `/api/posts` | query params below | `200` — `{ data: PostDto[], meta: PaginationMeta }` |
-| `GET` | `/api/posts/{id}` | path id | `200` — `{ data: PostDto }` |
-| `POST` | `/api/posts` | `CreatePostRequest` | `201` — `{ data: PostDto }` |
-| `PUT` | `/api/posts/{id}` | `UpdatePostRequest` | `200` — `{ data: PostDto }` |
-| `DELETE` | `/api/posts/{id}` | path id | `204` — empty body |
+### Tags
+- `GET/POST /tags`, `GET/PUT/DELETE /tags/:id`, `GET /tags/slug/:slug`, `POST /tags/bulk-delete`
 
-`CreatePostRequest` / `UpdatePostRequest` carry `title`, `slug`, `excerpt`, `description`, `is_published`. `created_at` / `updated_at` are server-managed.
+### Comments
+- `GET/POST /comments`, `GET/PUT/DELETE /comments/:id`
+- `PATCH /comments/:id/approve|reject|spam|status`
+- `POST /comments/bulk-approve|bulk-delete`
 
-## Error response
+### Users
+- `GET/POST /users`, `GET/PUT/DELETE /users/:id`
+- `GET /users/email/:email`, `GET /users/slug/:slug`
+- `PATCH /users/:id/activate|suspend|role`
 
-```ts
-interface ApiErrorResponse {
-  error: {
-    code: string;       // e.g. 'POST_NOT_FOUND', 'VALIDATION_FAILED'
-    message: string;    // human-readable, surfaced via ToastService
-    details?: Record<string, string[]>; // field → messages
-  };
-}
-```
+### Media
+- `GET/POST /media`, `GET/PUT/DELETE /media/:id`
+- `POST /media/upload` (multipart file; mock mode does not perform real upload)
 
-Non-2xx responses should use this shape. Effects normalise thrown errors with `toPostError` before storing them in the NgRx slice.
+### Settings
+- `GET /settings`
+- `PUT /settings`
 
-## Pagination, filtering, sorting
+### Newsletter
+- `POST /newsletter/subscribe` `{ email }`
 
-Query parameters on `GET /api/posts`:
+### Activity log (read-only)
+- `GET /activity-log`
 
-| Param | Example | Meaning |
-| --- | --- | --- |
-| `page` | `2` | 1-based page number (default `1`) |
-| `per_page` | `20` | Items per page (default `20`, max `100`) |
-| `sort` | `created_at` | Sort field |
-| `order` | `desc` | `asc` or `desc` |
-| `q` | `angular` | Case-insensitive text search across title/slug/excerpt |
-| `is_published` | `true` | Filter by publish state |
-| `slug` | `mastering-angular-beginners-guide` | Exact slug lookup |
-
-`PaginationMeta = { current_page, per_page, total, last_page }`.
-
-## Migration plan
-
-1. Pick Laravel or Node.js and implement the endpoints above.
-2. Set `environment.useApi = true` (or replace it with a build-time file replacement).
-3. Replace `addPost` / `updatePost` / `deletePost` mock branches with `POSTS_API_PATHS.item(id)` calls.
-4. Delete `post.mock.ts` and update `.ai/AGENT_TASKS.md` / `.ai/DECISIONS.md`.
+## Mock-mode notes
+- Mock interceptor serves data from `src/assets/mock/*.json`.
+- Supports common CRUD, filtering/sorting/pagination, and selected action routes used by the app.
+- Auth mock validates credentials against seeded users/local stored registered users.
+- No real email delivery, no real media storage, no real server-side authorization.

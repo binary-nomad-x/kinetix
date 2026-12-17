@@ -11,8 +11,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { finalize } from 'rxjs';
-import { AuthService, NotificationService } from '@core/services';
+import { NotificationService } from '@core/services';
 import { AuthActions, selectAuthError, selectAuthLoading } from '@features/auth';
 
 /** Login screen for the guarded admin area. */
@@ -38,7 +37,6 @@ export class AdminLoginPage {
   private readonly route = inject(ActivatedRoute);
   private readonly actions$ = inject(Actions);
   private readonly notify = inject(NotificationService);
-  private readonly auth = inject(AuthService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly fb = inject(FormBuilder);
 
@@ -128,7 +126,7 @@ export class AdminLoginPage {
     return '';
   }
 
-  /** Dispatches login and also performs a direct service call fallback for error surfacing. */
+  /** Dispatches the login action; effects/services handle the request. */
   submit(): void {
     this.submitted = true;
     this.serverError = null;
@@ -141,41 +139,6 @@ export class AdminLoginPage {
 
     const { email, password } = this.form.getRawValue();
     this.submitting = true;
-
-    // Dispatch store action for the existing NgRx flow.
     this.store.dispatch(AuthActions.login({ email, password }));
-
-    // Also call AuthService directly to ensure normalized errors surface even when
-    // effects behave unexpectedly. Success is handled by the store success action.
-    this.auth
-      .login(email, password)
-      .pipe(
-        takeUntilDestroyed(this.destroyRef),
-        finalize(() => {
-          // If success action didn't navigate (edge case), don't leave spinner stuck.
-          // Navigation on success will destroy component anyway.
-          if (this.submitting && this.router.url.includes('/admin/login')) {
-            // Keep submitting true only briefly; store actions will also update.
-            // Avoid flipping prematurely on success by checking current route.
-          }
-        }),
-      )
-      .subscribe({
-        next: (user) => {
-          // If the NgRx effect didn't handle it, handle success here.
-          if (user && this.router.url.includes('/admin/login')) {
-            this.submitting = false;
-            this.serverError = null;
-            this.notify.success('Signed in successfully.');
-            void this.router.navigateByUrl(this.returnUrl);
-          }
-        },
-        error: (err: unknown) => {
-          this.submitting = false;
-          this.serverError = this.normalizeError(err);
-          // Do not swallow: also notify for visibility.
-          this.notify.error(this.serverError);
-        },
-      });
   }
 }

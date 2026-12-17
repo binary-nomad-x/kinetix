@@ -1,38 +1,22 @@
-# Agent Tasks — primary handoff artifact
+# AGENT_TASKS
 
-Legend: owner `agent` (AI) or `human`; status `now` / `next` / `blocked` / `done`.
+## Completed in this pass
+- [x] Baseline audit of admin/public pages, state, repositories, interceptors, mock data.
+- [x] Added shared query utility (`core/data/query.util.ts`) for API-shaped filtering/sorting/pagination.
+- [x] Normalized API error/query types and improved mock interceptor URL/query handling.
+- [x] Reworked shared UI primitives: toasts, confirm dialog, search input, pagination, status badge, stat card, image picker, tag input, rich text editor.
+- [x] Added safe rich HTML/Markdown rendering pipeline (`sanitize-html.util.ts`, `rich-text.util.ts`, `safe-html.pipe.ts`).
+- [x] Upgraded admin dashboard with Chart.js/ng2-charts visualizations and summary cards.
+- [x] Upgraded posts list/editor flows (filters, table actions, confirmations, editor validation, toasts).
+- [x] Upgraded categories/tags/media admin forms and tables.
+- [x] Upgraded comments/users/settings/login/profile/activity admin screens for clearer states and safer UX.
+- [x] Upgraded public blog home/search/facet/post detail/archive/layout/components for better discovery and safe content rendering.
+- [x] Added newsletter repository/provider wiring for mock/API-ready subscription flow.
+- [x] Added/fixed auth/API readiness details (no hardcoded login token in effect, mock auth endpoints explicit).
 
-## Now
-
-- **ID:** AUDIT-001 — **Title:** Blank-screen / empty-folder report — audit, repairs and re-verification
-  - **Owner:** agent
-  - **Status:** done → see `.ai/DIAGNOSIS.md` (13 fixes: scripts, empty dirs/files, returnUrl guard, terms page, pipes/utils, post-meta + related posts, activity log page, bulk delete, dark mode, sidebar/topbar extraction)
-  - **Notes:** Production + dev builds green, tests 2/2, `ng serve` smoke test 200 on `/`, `/blog`, `/admin`, mock JSON.
-
-## Next (prioritised)
-
-1. **ID:** FULL-006 — **Title:** Client UX hardening — loading spinners on every async page, meta title updates, image error fallbacks
-   - **Owner:** agent / status: next.
-3. **ID:** PHASE5-001 — **Title:** Real Laravel/Node API and real authentication
-   - **Owner:** human (backend) + agent (integration) / status: next — implement `.ai/API_CONTRACT.md`, flip `useMockApi`, replace `AuthService`.
-4. **ID:** CI-001 — **Title:** Add the missing Angular `lint` target
-   - **Owner:** agent / status: next — `npm run lint` exists in CI but `angular.json` has no lint target.
-
-## Blocked
-
-- **ID:** PHASE5-000 — **Title:** Backend stack decision (Laravel vs Node.js)
-  - **Owner:** human / status: blocked — needed before HTTP repositories and real auth.
-- **ID:** UPLOAD-001 — **Title:** Real file upload/storage
-  - **Owner:** human / status: blocked — media library uses simulated URL-based upload until storage exists.
-
-## Done
-
-| ID | Title | Owner | Status | Date | Notes | Files touched |
-| --- | --- | --- | --- | --- | --- | --- |
-| REF-001..015 | Structural refactor to feature-based repo | agent | done | 2026-12-16 | Barrels, aliases, lazy routes, feature-scoped store, 8 `.ai` files, docs, green build/tests | `src/app/**`, `.ai/**`, `docs/**` |
-| FULL-001 | Phase A foundation — decisions, models, mock JSON, core services, repositories, shared components | agent | done | 2026-12-16 | Commits `1ac3fc1`…`9e3cd4f`; ADR-010..016 | `.ai/**`, `src/assets/mock/**`, `src/app/core/**`, `src/app/shared/components/**` |
-| FULL-002 | Phase B — 9 NgRx slices with entity adapters, effects wired to repositories | agent | done | 2026-12-16 | Commit `6505817`; slices registered in `app.config.ts`; store barrels flattened | `src/app/features/*/store/**` |
-| FULL-003 | Phase C — client blog (layout, home, list, detail, archive, facets, search, static, 404, newsletter, comments) | agent | done | 2026-12-16 | Commit `c319432`; published-only data via `BlogDataService`; root wildcard moved out of blog children | `src/app/features/blog/**` |
-| FULL-004 | Phase D — guarded admin (layout, login, dashboard, posts CRUD, taxonomy, comments moderation, media, users, settings, profile) | agent | done | 2026-12-16 | Commit `241e979`; `AuthGuard` on layout, `RoleGuard` on users; confirm dialogs on destructive actions | `src/app/features/admin/**` |
-| AUDIT-001 | Blank-screen / empty-folder audit + repairs | agent | done | 2026-12-16 | `.ai/DIAGNOSIS.md`; scripts standardised, 11 empty dirs + 3 empty files removed, returnUrl guard, terms page, pipes/utils, post-meta + related-posts, activity log, bulk delete, dark mode | `package.json`, `src/app/**`, `.ai/DIAGNOSIS.md` |
-| BLANK-001 | Runtime blank screen — NullInjectorError at bootstrap | agent | done | 2026-12-16 | Root cause + proof in `.ai/BLANK_SCREEN_DIAGNOSIS.md`; concrete repositories registered in `REPOSITORY_PROVIDERS`; verified in headless Chrome + `scripts/verify-rendering.mjs` (0 console errors, screenshots in `.ai/screenshots/`) | `core/providers/repositories.provider.ts`, `scripts/verify-rendering.mjs` |
+## Remaining / follow-up
+- [ ] Connect to a real backend and verify endpoint/response parity.
+- [ ] Implement real media upload/storage and auth refresh/session policy.
+- [ ] Add end-to-end tests for key admin/public flows.
+- [ ] Address bundle size budgets and optional lint rule cleanup.
+- [ ] Expand role/permission enforcement when backend exists.
