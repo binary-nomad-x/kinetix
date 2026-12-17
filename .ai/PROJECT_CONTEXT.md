@@ -1,6 +1,6 @@
 # PROJECT_CONTEXT
 
-> Last updated: 2026-12-17 — public blog visual migration to a The Hacker News-inspired flat news layout completed (Phases 1–4). Routes, data, state and behavior are unchanged; design tokens are documented in `.ai/DESIGN_REFERENCE.md`.
+> Last updated: 2026-12-17 — fixed mock admin login (AuthService lazy AuthRepository to break auth DI cycle), normalized mock images with shared fallback, unified global form-field/autofill styling, and completed a THN fidelity pass. Design tokens: `.ai/DESIGN_REFERENCE.md`.
 
 ## Project
 - **Name:** Kinetix
