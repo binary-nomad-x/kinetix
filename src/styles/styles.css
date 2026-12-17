@@ -600,6 +600,113 @@ button.mat-mdc-icon-button:focus-visible {
   border-color: var(--kx-blog-border);
 }
 
+/* -------------------------------------------------------------------------- */
+/*  Global form fields (Material outline + native inputs)                      */
+/* -------------------------------------------------------------------------- */
+:root {
+  --kx-form-height: 44px;
+  --kx-form-radius: 4px;
+  --kx-form-border: #d7dce3;
+  --kx-form-border-focus: var(--kx-blog-link);
+  --kx-form-error: #d93025;
+  --kx-form-bg: #ffffff;
+  --kx-form-text: #111827;
+  --kx-form-label: #525260;
+}
+
+.mat-mdc-form-field {
+  --mdc-outlined-text-field-outline-color: var(--kx-form-border);
+  --mdc-outlined-text-field-hover-outline-color: #94a3b8;
+  --mdc-outlined-text-field-focus-outline-color: var(--kx-form-border-focus);
+  --mdc-outlined-text-field-error-outline-color: var(--kx-form-error);
+  --mdc-outlined-text-field-error-focus-outline-color: var(--kx-form-error);
+  --mdc-outlined-text-field-error-hover-outline-color: var(--kx-form-error);
+  --mdc-outlined-text-field-focus-label-text-color: var(--kx-form-border-focus);
+  --mdc-outlined-text-field-error-label-text-color: var(--kx-form-error);
+  --mdc-outlined-text-field-label-text-color: var(--kx-form-label);
+  --mdc-outlined-text-field-input-text-color: var(--kx-form-text);
+  --mdc-outlined-text-field-caret-color: var(--kx-form-border-focus);
+  --mdc-outlined-text-field-container-shape: var(--kx-form-radius);
+  --mat-form-field-container-text-line-height: 20px;
+}
+
+.mat-mdc-form-field .mdc-notched-outline__leading,
+.mat-mdc-form-field .mdc-notched-outline__notch,
+.mat-mdc-form-field .mdc-notched-outline__trailing {
+  border-width: 1px !important;
+}
+
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__leading,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__notch,
+.mat-mdc-form-field.mat-focused .mdc-notched-outline__trailing,
+.mat-mdc-form-field.mat-mdc-form-field-invalid .mdc-notched-outline__leading,
+.mat-mdc-form-field.mat-mdc-form-field-invalid .mdc-notched-outline__notch,
+.mat-mdc-form-field.mat-mdc-form-field-invalid .mdc-notched-outline__trailing {
+  border-width: 1px !important;
+}
+
+.mat-mdc-form-field .mat-mdc-form-field-infix {
+  min-height: var(--kx-form-height);
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+  display: flex;
+  align-items: center;
+}
+
+.mat-mdc-form-field .mat-mdc-form-field-infix textarea.mat-mdc-input-element {
+  align-self: stretch;
+}
+
+.mat-mdc-form-field:has(textarea) .mat-mdc-form-field-infix {
+  align-items: flex-start;
+}
+
+.mat-mdc-form-field .mat-mdc-form-field-subscript-wrapper {
+  min-height: 22px;
+}
+
+.mat-mdc-form-field .mat-mdc-form-field-error-wrapper,
+.mat-mdc-form-field .mat-mdc-form-field-hint-wrapper {
+  padding: 4px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.mat-mdc-form-field .mat-mdc-form-field-error {
+  color: var(--kx-form-error);
+}
+
+.mat-mdc-form-field.mat-mdc-form-field-invalid .mdc-floating-label,
+.mat-mdc-form-field.mat-mdc-form-field-invalid .mat-mdc-select-arrow,
+.mat-mdc-form-field.mat-mdc-form-field-invalid .mat-mdc-form-field-required-marker {
+  color: var(--kx-form-error);
+}
+
+/* Kill Chrome autofill yellow */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+textarea:-webkit-autofill:active,
+.mat-mdc-input-element:-webkit-autofill,
+.mat-mdc-input-element:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--kx-form-bg) inset !important;
+  box-shadow: 0 0 0 1000px var(--kx-form-bg) inset !important;
+  -webkit-text-fill-color: var(--kx-form-text) !important;
+  caret-color: var(--kx-form-text);
+  transition: background-color 9999s ease-out 0s;
+}
+
+/* Native search/input focus consistency */
+.blog-shell .search-box input:focus-visible {
+  outline: 2px solid var(--kx-form-border-focus);
+  outline-offset: 1px;
+  border-radius: 2px;
+}
+
 /* Dark theme: blog components use the aliases set on .blog-shell.dark. */
 .blog-shell.dark {
   color: #e5e7eb;
