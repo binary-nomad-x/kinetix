@@ -1,25 +1,136 @@
+<a class="skip-link" href="#blog-content">Skip to content</a>
+
 <div class="blog-shell" [class.dark]="(theme$ | async) === 'dark'">
-  <mat-toolbar class="site-bar">
-    <a class="brand" routerLink="/">{{ (settings$ | async)?.site_title || 'Kinetix' }}</a>
-    <nav aria-label="Main navigation">
-      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
-      <a routerLink="/blog" routerLinkActive="active">Blog</a>
-      <a routerLink="/blog/archive" routerLinkActive="active">Archives</a>
-      <a routerLink="/about" routerLinkActive="active">About</a>
-      <a routerLink="/contact" routerLinkActive="active">Contact</a>
-    </nav>
-    <button mat-icon-button (click)="toggleTheme()" [attr.aria-label]="'Toggle colour theme'">
-      <mat-icon>{{ (theme$ | async) === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
-    </button>
-    <a mat-stroked-button routerLink="/admin/login" class="admin-link">Admin</a>
-  </mat-toolbar>
-  <main class="blog-main"><router-outlet></router-outlet></main>
+  @if (settings$ | async; as settings) {
+    <header class="site-header">
+      <div class="logo-bar">
+        <a class="brand" routerLink="/" (click)="closeMenu()">
+          <span class="brand-mark" aria-hidden="true">K</span>
+          <span class="brand-copy">
+            <strong>{{ settings.site_title || 'Kinetix' }}</strong>
+            <small>{{ settings.tagline || 'Security insights, clearly explained.' }}</small>
+          </span>
+        </a>
+
+        <form class="header-search" [formGroup]="searchForm" (ngSubmit)="submitSearch()" role="search">
+          <mat-icon aria-hidden="true">search</mat-icon>
+          <input formControlName="term" type="search" placeholder="Search articles" aria-label="Search articles" />
+        </form>
+
+        <div class="header-actions">
+          <button
+            mat-icon-button
+            class="theme-toggle"
+            type="button"
+            [attr.aria-label]="(theme$ | async) === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+            (click)="toggleTheme()">
+            <mat-icon>{{ (theme$ | async) === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+          </button>
+          <a mat-stroked-button routerLink="/admin/login" class="admin-link">Admin</a>
+          <button
+            mat-icon-button
+            #menuToggle
+            class="menu-toggle"
+            type="button"
+            aria-controls="blog-primary-nav"
+            [attr.aria-expanded]="menuOpen"
+            [attr.aria-label]="menuOpen ? 'Close navigation menu' : 'Open navigation menu'"
+            (click)="toggleMenu()">
+            <mat-icon>{{ menuOpen ? 'close' : 'menu' }}</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <nav
+        class="category-nav"
+        id="blog-primary-nav"
+        aria-label="Primary navigation"
+        [class.open]="menuOpen">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="homeLinkOptions"
+          (click)="closeMenu()">Home</a>
+        <a routerLink="/blog" routerLinkActive="active" (click)="closeMenu()">Blog</a>
+        @for (category of categories$ | async; track category.slug) {
+          <a [routerLink]="['/blog/category', category.slug]" routerLinkActive="active" (click)="closeMenu()">
+            {{ category.label }}
+          </a>
+        }
+        <a routerLink="/blog/archive" routerLinkActive="active" (click)="closeMenu()">Archives</a>
+        <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About</a>
+        <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
+      </nav>
+    </header>
+  }
+
+  <div class="blog-body">
+    <main id="blog-content" class="blog-main" tabindex="-1"><router-outlet></router-outlet></main>
+
+    <aside class="blog-sidebar" aria-label="Blog sidebar">
+      <section class="sidebar-block" aria-labelledby="popular-heading">
+        <h2 id="popular-heading" class="sidebar-heading">Popular posts</h2>
+        @if (popular$ | async; as popular) {
+          <ol class="popular-list">
+            @for (post of popular; track post.id) {
+              <li>
+                <a class="popular-link" [routerLink]="['/blog/post', post.slug]">
+                  @if (post.featuredImage) {
+                    <img [src]="post.featuredImage" [alt]="post.title" loading="lazy" />
+                  } @else {
+                    <span class="popular-thumb" aria-hidden="true"><mat-icon>article</mat-icon></span>
+                  }
+                  <span class="popular-copy">
+                    <span class="popular-title">{{ post.title }}</span>
+                    <span class="popular-meta">{{ post.views | number }} views</span>
+                  </span>
+                </a>
+              </li>
+            }
+          </ol>
+        }
+      </section>
+
+      <section class="sidebar-block sidebar-newsletter" aria-labelledby="newsletter-heading">
+        <h2 id="newsletter-heading" class="sidebar-heading">Get the latest news</h2>
+        <p>Fresh guides and security explainers, straight to your inbox.</p>
+        <app-newsletter-form></app-newsletter-form>
+      </section>
+
+      <section class="sidebar-block" aria-labelledby="tags-heading">
+        <h2 id="tags-heading" class="sidebar-heading">Topics</h2>
+        @if (tags$ | async; as tags) {
+          <div class="tag-cloud">
+            @for (tag of tags; track tag.slug) {
+              <a [routerLink]="['/blog/tag', tag.slug]">{{ tag.label }}</a>
+            }
+          </div>
+        }
+      </section>
+    </aside>
+  </div>
+
   <footer class="site-footer">
-    <p>{{ (settings$ | async)?.tagline }}</p>
-    <nav aria-label="Footer navigation">
-      <a routerLink="/privacy">Privacy</a>
-      <a routerLink="/terms">Terms</a>
-      <a routerLink="/newsletter">Newsletter</a>
-    </nav>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <strong>{{ (settings$ | async)?.site_title || 'Kinetix' }}</strong>
+        <p>{{ (settings$ | async)?.tagline || 'Security insights, clearly explained.' }}</p>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <a routerLink="/about">About</a>
+        <a routerLink="/contact">Contact</a>
+        <a routerLink="/admin/login">Admin</a>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <a routerLink="/blog">Blog</a>
+        <a routerLink="/blog/archive">Archives</a>
+        <a routerLink="/newsletter">Newsletter</a>
+      </div>
+      <div>
+        <h3>Legal</h3>
+        <a routerLink="/privacy">Privacy</a>
+        <a routerLink="/terms">Terms</a>
+      </div>
+    </div>
+    <p class="footer-note">© {{ currentYear }} Kinetix. All rights reserved.</p>
   </footer>
 </div>

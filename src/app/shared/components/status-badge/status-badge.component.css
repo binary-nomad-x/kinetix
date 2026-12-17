@@ -1,5 +1,65 @@
-.badge { display: inline-block; padding: .2rem .55rem; border-radius: 999px; font-size: .72rem; font-weight: 600; text-transform: capitalize; }
-.badge-published, .badge-approved, .badge-active { background: #e8f5e9; color: #2e7d32; }
-.badge-draft, .badge-pending { background: #fff3e0; color: #ef6c00; }
-.badge-scheduled { background: #e3f2fd; color: #1565c0; }
-.badge-archived, .badge-rejected, .badge-spam, .badge-suspended { background: #ffebee; color: #c62828; }
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.16rem 0.55rem 0.16rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.status-badge mat-icon {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+}
+
+.badge-published,
+.badge-approved,
+.badge-active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-draft,
+.badge-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-scheduled {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.badge-archived,
+.badge-suspended,
+.badge-inactive {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.badge-rejected,
+.badge-spam {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.badge-admin {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.badge-editor {
+  background: #cffafe;
+  color: #155e75;
+}
+
+.badge-author {
+  background: #e0e7ff;
+  color: #3730a3;
+}

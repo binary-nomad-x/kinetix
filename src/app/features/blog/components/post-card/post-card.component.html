@@ -1,24 +1,35 @@
-<mat-card class="post-card">
+<article class="post-card" [class.compact]="compact">
   @if (post.featuredImage) {
-    <img mat-card-image [src]="post.featuredImage" [alt]="post.title" loading="lazy" />
+    <a class="image-link" [routerLink]="postUrl" [attr.aria-label]="imageAlt" tabindex="-1">
+      <img class="post-image" [src]="post.featuredImage" [alt]="imageAlt" loading="lazy" />
+    </a>
   }
-  <mat-card-header>
-    <mat-card-title><a [routerLink]="['/blog/post', post.slug]">{{ post.title }}</a></mat-card-title>
-    <mat-card-subtitle>
-      <a [routerLink]="['/blog/category', post.categorySlug]">{{ post.categoryName }}</a>
-      · {{ post.publishedAt | date: 'mediumDate' }} · {{ post.readingTime }} min read
-    </mat-card-subtitle>
-  </mat-card-header>
-  <mat-card-content>
-    <p>{{ post.excerpt }}</p>
-    <mat-chip-set aria-label="Tags">
-      @for (tag of post.tags; track tag.slug) {
-        <a mat-chip [routerLink]="['/blog/tag', tag.slug]">{{ tag.name }}</a>
+
+  <div class="post-body">
+    <a class="category-label" [routerLink]="categoryUrl">{{ post.categoryName }}</a>
+    <h3 class="post-title">
+      <a class="title-link" [routerLink]="postUrl">{{ post.title }}</a>
+    </h3>
+    <p class="meta-line">
+      @if (post.publishedAt) {
+        <time [attr.datetime]="post.publishedAt">{{ post.publishedAt | date: 'mediumDate' }}</time>
+        <span class="separator" aria-hidden="true">·</span>
       }
-    </mat-chip-set>
-  </mat-card-content>
-  <mat-card-actions>
-    <a mat-button color="primary" [routerLink]="['/blog/post', post.slug]">Read more</a>
-    <span class="author">By <a [routerLink]="['/blog/author', post.authorSlug]">{{ post.authorName }}</a></span>
-  </mat-card-actions>
-</mat-card>
+      <a [routerLink]="authorUrl">{{ post.authorName }}</a>
+      <span class="separator" aria-hidden="true">·</span>
+      <span>{{ post.readingTime | number }} min read</span>
+      @if (post.views > 0) {
+        <span class="separator" aria-hidden="true">·</span>
+        <span>{{ post.views | number }} views</span>
+      }
+    </p>
+    <p class="excerpt">{{ excerptText }}</p>
+    @if (post.tags.length) {
+      <nav class="tags" aria-label="Tags for this post">
+        @for (tag of post.tags; track tag.slug) {
+          <a [routerLink]="tagUrl(tag)" [attr.aria-label]="'Posts tagged ' + tag.name">{{ tag.name }}</a>
+        }
+      </nav>
+    }
+  </div>
+</article>

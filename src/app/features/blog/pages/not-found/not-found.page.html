@@ -1,7 +1,15 @@
-<app-empty-state
-  icon="explore_off"
-  title="404 — page not found"
-  message="The page you requested does not exist or has moved."
-  actionLabel="Back to the blog">
-</app-empty-state>
-<a mat-button routerLink="/">Return home</a>
+<section class="not-found" aria-label="Page not found">
+  <app-empty-state
+    icon="explore_off"
+    title="404 — page not found"
+    message="The page you requested does not exist or has moved. Try the blog index or one of the links below."
+    actionLabel="Back to the blog"
+    (action)="backToBlog()">
+  </app-empty-state>
+
+  <nav class="helpful-links" aria-label="Helpful links">
+    <a mat-button routerLink="/">Return home</a>
+    <a mat-stroked-button routerLink="/blog/archive">Browse archives</a>
+    <a mat-button routerLink="/contact">Contact us</a>
+  </nav>
+</section>

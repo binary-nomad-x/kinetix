@@ -1,0 +1,46 @@
+:host {
+  display: block;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.85rem;
+  color: var(--blog-muted, var(--kx-blog-meta));
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.meta-item mat-icon {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  font-size: 14px;
+  line-height: 14px;
+  opacity: 0.9;
+}
+
+a {
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--blog-primary, var(--kx-blog-link));
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .meta {
+    gap: 0.25rem 0.65rem;
+  }
+}

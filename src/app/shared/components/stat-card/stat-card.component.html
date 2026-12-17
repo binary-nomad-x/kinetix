@@ -1,8 +1,22 @@
-<mat-card class="stat-card">
-  <mat-icon class="stat-icon">{{ icon }}</mat-icon>
-  <div>
-    <span class="stat-value">{{ value }}</span>
+<mat-card class="stat-card" [class]="'stat-card tone-' + tone">
+  <div class="stat-top">
     <span class="stat-label">{{ label }}</span>
-    @if (trend) { <span class="stat-trend">{{ trend }}</span> }
+    <span class="stat-icon" aria-hidden="true">
+      <mat-icon>{{ icon }}</mat-icon>
+    </span>
+  </div>
+  <span class="stat-value">{{ value }}</span>
+  <div class="stat-foot">
+    @if (trend) {
+      <span class="stat-trend" [class]="'stat-trend trend-' + trendDirection">
+        <mat-icon aria-hidden="true">
+          {{ trendDirection === 'up' ? 'trending_up' : trendDirection === 'down' ? 'trending_down' : 'remove' }}
+        </mat-icon>
+        {{ trend }}
+      </span>
+    }
+    @if (hint) {
+      <span class="stat-hint">{{ hint }}</span>
+    }
   </div>
 </mat-card>

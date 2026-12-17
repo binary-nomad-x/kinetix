@@ -19,7 +19,7 @@ export class AuthEffects {
         this.auth.login(email, password).pipe(
           map((user) =>
             user
-              ? AuthActions.loginSuccess({ user, token: 'mock-jwt-token' })
+              ? AuthActions.loginSuccess({ user, token: this.auth.getToken() ?? '' })
               : AuthActions.loginFailure({ error: 'Invalid credentials.' }),
           ),
           catchError((error: unknown) =>

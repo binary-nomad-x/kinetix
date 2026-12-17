@@ -1,16 +1,25 @@
-<app-page-header title="Activity log" subtitle="Recent actions recorded in the mock audit trail."></app-page-header>
-@if (entries$ | async; as entries) {
-  @if (entries.length) {
-    <mat-nav-list>
-      @for (entry of entries; track entry.id) {
-        <mat-list-item>
-          <mat-icon matListItemIcon>history</mat-icon>
-          <span matListItemTitle>{{ entry.action }} — {{ entry.target }}</span>
-          <time matListItemMeta>{{ entry.created_at | date: 'short' }}</time>
-        </mat-list-item>
-      }
-    </mat-nav-list>
-  } @else {
-    <app-empty-state icon="history" title="No activity yet" message="Actions will be recorded here."></app-empty-state>
+<app-page-header title="Activity log" subtitle="Recent actions recorded in the audit trail."></app-page-header>
+
+@if (vm$ | async; as vm) {
+  @if (vm.loading) {
+    <mat-progress-bar mode="indeterminate" aria-label="Loading activity"></mat-progress-bar>
+  }
+
+  @if (vm.error) {
+    <p class="error-banner" role="alert"><mat-icon>error_outline</mat-icon>{{ vm.error }}</p>
+  } @else if (!vm.loading) {
+    @if (vm.entries.length) {
+      <mat-nav-list aria-label="Activity entries">
+        @for (entry of vm.entries; track entry.id) {
+          <mat-list-item>
+            <mat-icon matListItemIcon>history</mat-icon>
+            <span matListItemTitle>{{ entry.action }} — {{ entry.target }}</span>
+            <time matListItemMeta>{{ entry.created_at | date: 'medium' }}</time>
+          </mat-list-item>
+        }
+      </mat-nav-list>
+    } @else {
+      <app-empty-state icon="history" title="No activity yet" message="Actions will appear here as the system is used."></app-empty-state>
+    }
   }
 }

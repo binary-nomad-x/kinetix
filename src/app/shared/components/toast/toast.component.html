@@ -1,0 +1,9 @@
+<div class="toast" [class]="'toast toast-' + data.type">
+  <span class="toast-icon" aria-hidden="true">
+    <mat-icon>{{ data.icon }}</mat-icon>
+  </span>
+  <span class="toast-message">{{ data.message }}</span>
+  <button mat-icon-button type="button" class="toast-close" (click)="dismiss()" aria-label="Dismiss notification">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>

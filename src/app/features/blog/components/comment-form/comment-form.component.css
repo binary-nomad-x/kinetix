@@ -1,2 +1,30 @@
-.comment-form { display: grid; gap: .5rem; max-width: 640px; margin-top: 2rem; }
-.hint { color: #6b7280; font-size: .8rem; }
+.comment-form {
+  display: grid;
+  gap: 8px;
+  max-width: 640px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--blog-border, var(--kx-blog-border));
+}
+
+.comment-form h2 {
+  margin: 0 0 4px;
+  color: var(--blog-text, var(--kx-blog-heading));
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 30px;
+}
+
+.comment-form button {
+  --mdc-filled-button-container-color: var(--kx-blog-navy);
+  --mdc-filled-button-label-text-color: #fff;
+  justify-self: start;
+  border-radius: 4px;
+}
+
+.hint {
+  margin: 0;
+  color: var(--blog-muted, var(--kx-blog-meta));
+  font-size: 12px;
+  line-height: 20px;
+}

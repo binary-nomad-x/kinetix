@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { EmptyStateComponent } from '@shared/components';
 import { BlogPostView } from '../../models';
 import { PostCardComponent } from '../post-card';
 
@@ -6,29 +7,13 @@ import { PostCardComponent } from '../post-card';
 @Component({
   selector: 'app-related-posts',
   standalone: true,
-  imports: [PostCardComponent],
-  template: `
-    <section class="related">
-      <h2>Related posts</h2>
-      @if (posts.length) {
-        <div class="grid">
-          @for (post of posts; track post.id) {
-            <app-post-card [post]="post"></app-post-card>
-          }
-        </div>
-      } @else {
-        <p class="empty">No related posts yet.</p>
-      }
-    </section>
-  `,
-  styles: [
-    `
-      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
-      .empty { color: #6b7280; }
-    `,
-  ],
+  imports: [PostCardComponent, EmptyStateComponent],
+  templateUrl: './related-posts.component.html',
+  styleUrl: './related-posts.component.css',
 })
 export class RelatedPostsComponent {
   /** Pre-filtered related posts. */
   @Input() posts: BlogPostView[] = [];
+  /** Heading for the related-posts section. */
+  @Input() heading = 'Related posts';
 }

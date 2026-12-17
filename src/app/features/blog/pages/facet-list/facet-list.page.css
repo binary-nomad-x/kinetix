@@ -1,2 +1,44 @@
-app-post-list { display: block; margin-top: 1.5rem; }
-a { text-decoration: none; }
+app-post-list {
+  display: block;
+  margin-top: 16px;
+}
+
+.facets {
+  display: flex;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  padding: 0 0 12px;
+  border-bottom: 2px solid var(--kx-blog-navy);
+}
+
+.facets a {
+  color: var(--blog-muted, var(--kx-blog-meta));
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.facets a:hover,
+.facets a:focus-visible {
+  color: var(--blog-primary, var(--kx-blog-link));
+  text-decoration: underline;
+}
+
+.facets a.active {
+  color: var(--kx-blog-heading);
+  font-weight: 900;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.count {
+  margin-left: 2px;
+  color: var(--blog-muted, var(--kx-blog-meta));
+  font-size: 11px;
+}
+
+.result-count {
+  margin: 16px 0 0;
+  color: var(--blog-muted, var(--kx-blog-meta));
+  font-size: 12px;
+}

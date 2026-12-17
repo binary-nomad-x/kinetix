@@ -1,6 +1,8 @@
 import { Provider } from '@angular/core';
 import { ApiConfigService } from '@core/services';
+import { NewsletterHttpRepository, NewsletterRepository } from '@features/blog/services';
 import {
+  ActivityHttpRepository,
   ActivityMockRepository,
   ActivityRepository,
 } from '@features/activity/services';
@@ -37,9 +39,10 @@ import { UserHttpRepository, UserMockRepository, UserRepository } from '@feature
  * HTTP repositories; no feature code needs to change.
  */
 export const REPOSITORY_PROVIDERS: Provider[] = [
-  { provide: ActivityRepository, useClass: ActivityMockRepository },
   // Concrete repositories are @Injectable() without `providedIn`, so they must be
   // registered here before the factories below can inject them as deps.
+  ActivityMockRepository,
+  ActivityHttpRepository,
   PostMockRepository,
   PostHttpRepository,
   CategoryMockRepository,
@@ -54,6 +57,17 @@ export const REPOSITORY_PROVIDERS: Provider[] = [
   MediaHttpRepository,
   SettingsMockRepository,
   SettingsHttpRepository,
+  NewsletterHttpRepository,
+  { provide: NewsletterRepository, useClass: NewsletterHttpRepository },
+  {
+    provide: ActivityRepository,
+    useFactory: (
+      config: ApiConfigService,
+      mock: ActivityMockRepository,
+      http: ActivityHttpRepository,
+    ) => (config.useMockApi ? mock : http),
+    deps: [ApiConfigService, ActivityMockRepository, ActivityHttpRepository],
+  },
   {
     provide: PostRepository,
     useFactory: (config: ApiConfigService, mock: PostMockRepository, http: PostHttpRepository) =>

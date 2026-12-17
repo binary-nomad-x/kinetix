@@ -6,7 +6,7 @@ import { ApiConfigService } from '@core/services';
 import { MediaItem } from '@features/media/models';
 import { MediaRepository } from './media.repository';
 
-/** HTTP implementation. TODO: enable when `/api/media` and file storage exist. */
+/** HTTP implementation against the endpoints documented in `.ai/API_CONTRACT.md`. */
 @Injectable()
 export class MediaHttpRepository extends HttpCollectionRepository<MediaItem> implements MediaRepository {
   constructor(http: HttpClient, config: ApiConfigService) {
@@ -23,6 +23,12 @@ export class MediaHttpRepository extends HttpCollectionRepository<MediaItem> imp
 
   uploadMedia(item: MediaItem): Observable<MediaItem> {
     return this.http.post<MediaItem>(this.baseUrl, item); // TODO: multipart upload
+  }
+
+  upload(file: File): Observable<MediaItem> {
+    const formData = new FormData();
+    formData.set('file', file, file.name);
+    return this.http.post<MediaItem>(this.endpoints.media.upload, formData); // multipart/form-data
   }
 
   updateMedia(item: MediaItem): Observable<MediaItem> {

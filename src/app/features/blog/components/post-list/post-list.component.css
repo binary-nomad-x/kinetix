@@ -1,2 +1,40 @@
-.post-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
-.empty { padding: 3rem; text-align: center; color: #6b7280; }
+:host {
+  display: block;
+}
+
+.post-list {
+  display: block;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.post-list .post-grid {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--blog-border, var(--kx-blog-border));
+}
+
+.post-grid-item {
+  display: flex;
+  min-width: 0;
+}
+
+.post-grid-item app-post-card {
+  width: 100%;
+}
+
+.loading-more {
+  display: flex;
+  justify-content: center;
+  padding-top: 1.5rem;
+}

@@ -1,1 +1,16 @@
-app-post-list { display: block; margin-top: 1.5rem; }
+.search-box {
+  max-width: 560px;
+  margin-bottom: 12px;
+}
+
+.result-count {
+  margin: 0 0 8px;
+  color: var(--blog-muted, var(--kx-blog-meta));
+  font-size: 12px;
+  font-weight: 600;
+}
+
+app-post-list {
+  display: block;
+  margin-top: 16px;
+}

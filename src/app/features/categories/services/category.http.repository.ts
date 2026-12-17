@@ -6,7 +6,7 @@ import { ApiConfigService } from '@core/services';
 import { Category } from '@features/categories/models';
 import { CategoryRepository } from './category.repository';
 
-/** HTTP implementation. TODO: enable when `/api/categories` exists. */
+/** HTTP implementation against the endpoints documented in `.ai/API_CONTRACT.md`. */
 @Injectable()
 export class CategoryHttpRepository extends HttpCollectionRepository<Category> implements CategoryRepository {
   constructor(http: HttpClient, config: ApiConfigService) {
@@ -22,7 +22,7 @@ export class CategoryHttpRepository extends HttpCollectionRepository<Category> i
   }
 
   getCategoryBySlug(slug: string): Observable<Category> {
-    return this.http.get<Category>(`${this.baseUrl}/slug/${slug}`); // TODO: GET /api/categories/slug/:slug
+    return this.http.get<Category>(this.endpoints.categories.bySlug(slug));
   }
 
   createCategory(category: Category): Observable<Category> {

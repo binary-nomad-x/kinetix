@@ -45,11 +45,26 @@ export class BlogDataService {
           authorSlug: author?.slug ?? '',
           authorAvatar: author?.avatar ?? '',
           publishedAt: post.published_at,
-          readingTime: post.reading_time,
+          readingTime:
+            post.reading_time > 0
+              ? post.reading_time
+              : this.estimateReadingTime(post.description),
           views: post.views,
         };
-      }),
+      })
+        .sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? '')),
     ),
+    shareReplay({ bufferSize: 1, refCount: true }),
+  );
+
+  /** First published post with an image, used as the homepage hero. */
+  readonly featuredPost$: Observable<BlogPostView | undefined> = this.publishedPosts$.pipe(
+    map((posts) => posts.find((post) => Boolean(post.featuredImage)) ?? posts[0]),
+  );
+
+  /** Most-viewed published posts, used for the homepage trending strip. */
+  readonly trendingPosts$: Observable<BlogPostView[]> = this.publishedPosts$.pipe(
+    map((posts) => [...posts].sort((a, b) => b.views - a.views).slice(0, 3)),
     shareReplay({ bufferSize: 1, refCount: true }),
   );
 
@@ -123,10 +138,31 @@ export class BlogDataService {
       }
       return [...counts.entries()]
         .sort(([a], [b]) => b.localeCompare(a))
-        .map(([slug, count]) => ({ label: slug, slug, description: '', count }));
+        .map(([slug, count]) => ({
+          label: this.formatMonth(slug),
+          slug,
+          description: `${count} published ${count === 1 ? 'post' : 'posts'}`,
+          count,
+        }));
     }),
     shareReplay({ bufferSize: 1, refCount: true }),
   );
+
+  /** Fallback reading time for records without a stored estimate. */
+  private estimateReadingTime(description: string): number {
+    const words = description
+      .replace(/<[^>]*>/g, ' ')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean).length;
+    return Math.max(1, Math.ceil(words / 200));
+  }
+
+  private formatMonth(yyyyMm: string): string {
+    const [year, month] = yyyyMm.split('-').map((value) => Number(value));
+    const date = new Date(Date.UTC(year || 1970, (month || 1) - 1, 1));
+    return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  }
 
   /** Approved comments for a published post. */
   approvedComments$(postId: string): Observable<Comment[]> {

@@ -1,1 +1,32 @@
-.body { max-width: 720px; line-height: 1.7; }
+:host {
+  display: block;
+}
+
+.static-content {
+  max-width: 766px;
+  margin: 0 auto;
+}
+
+.body {
+  color: var(--blog-muted, var(--kx-blog-meta));
+  font-size: 15px;
+  line-height: 26px;
+}
+
+.body p {
+  margin: 24px 0;
+}
+
+.newsletter-panel {
+  margin-top: 32px;
+  padding: 24px;
+  border-radius: 4px;
+  background: var(--kx-blog-navy);
+  color: #f8fafc;
+}
+
+@media (max-width: 600px) {
+  .newsletter-panel {
+    padding: 20px;
+  }
+}

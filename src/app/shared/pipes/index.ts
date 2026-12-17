@@ -1,2 +1,1 @@
-export * from './reading-time.pipe';
-export * from './excerpt.pipe';
+export * from './safe-html.pipe';

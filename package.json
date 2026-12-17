@@ -13,7 +13,7 @@
     "test:ci": "ng test --watch=false --browsers=ChromeHeadless",
     "lint": "ng lint",
     "format": "prettier --write \"src/**/*.ts\" \"src/**/*.html\" \"src/**/*.css\"",
-    "clean": "powershell -Command \"Remove-Item -Recurse -Force dist, .angular, node_modules/.cache -ErrorAction SilentlyContinue\""
+    "clean": "rimraf dist .angular node_modules/.cache"
   },
   "dependencies": {
     "@angular/animations": "17.3.12",
@@ -30,7 +30,9 @@
     "@ngrx/entity": "17.2.0",
     "@ngrx/store": "17.2.0",
     "@ngrx/store-devtools": "17.2.0",
+    "chart.js": "^4.6.3",
     "dotenv": "^17.4.2",
+    "ng2-charts": "^6.0.1",
     "rxjs": "7.8.2",
     "tslib": "2.8.1",
     "zone.js": "0.14.10"
@@ -45,6 +47,7 @@
     "@angular/cli": "17.3.17",
     "@angular/compiler-cli": "17.3.12",
     "@types/jasmine": "5.1.0",
+    "@typescript-eslint/parser": "7.2.0",
     "autoprefixer": "^10.6.0",
     "eslint": "8.57.1",
     "jasmine-core": "5.1.0",
@@ -56,6 +59,7 @@
     "postcss": "^8.5.28",
     "prettier": "2.8.8",
     "puppeteer-core": "^26.2.0",
+    "rimraf": "^6.1.5",
     "tailwindcss": "^3.4.17",
     "typescript": "5.4.5"
   }

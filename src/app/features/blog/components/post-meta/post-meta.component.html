@@ -1,0 +1,26 @@
+<div class="meta" role="group" [attr.aria-label]="'Details for ' + post.title">
+  @if (post.publishedAt) {
+    <span class="meta-item">
+      <mat-icon aria-hidden="true">calendar_today</mat-icon>
+      <span>Published <time [attr.datetime]="post.publishedAt">{{ post.publishedAt | date: 'mediumDate' }}</time></span>
+    </span>
+  }
+  <span class="meta-item">
+    <mat-icon aria-hidden="true">schedule</mat-icon>
+    <span>{{ post.readingTime | number }} min read</span>
+  </span>
+  @if (post.views > 0) {
+    <span class="meta-item">
+      <mat-icon aria-hidden="true">visibility</mat-icon>
+      <span>{{ post.views | number }} views</span>
+    </span>
+  }
+  <span class="meta-item">
+    <mat-icon aria-hidden="true">person</mat-icon>
+    <a [routerLink]="authorUrl">{{ post.authorName }}</a>
+  </span>
+  <span class="meta-item">
+    <mat-icon aria-hidden="true">category</mat-icon>
+    <a [routerLink]="categoryUrl">{{ post.categoryName }}</a>
+  </span>
+</div>

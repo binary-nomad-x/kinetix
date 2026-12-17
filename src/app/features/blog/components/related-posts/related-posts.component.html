@@ -1,0 +1,18 @@
+<section class="related" [attr.aria-label]="heading">
+  <h2 class="related-heading">{{ heading }}</h2>
+  @if (posts.length) {
+    <div class="grid">
+      @for (post of posts; track post.id) {
+        <article class="related-item">
+          <app-post-card [post]="post" [compact]="true"></app-post-card>
+        </article>
+      }
+    </div>
+  } @else {
+    <app-empty-state
+      icon="recommend"
+      title="No related posts yet"
+      message="Explore the blog to find more articles on this topic.">
+    </app-empty-state>
+  }
+</section>

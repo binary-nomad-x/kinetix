@@ -1,3 +1,13 @@
 <app-page-header [title]="title"></app-page-header>
-<p class="body">{{ body }}</p>
-@if (pageKey === 'newsletter') { <app-newsletter-form></app-newsletter-form> }
+
+<section class="static-content" [attr.aria-label]="title">
+  <div class="body rich-content">
+    <p>{{ body }}</p>
+  </div>
+
+  @if (pageKey === 'newsletter') {
+    <div class="newsletter-panel">
+      <app-newsletter-form></app-newsletter-form>
+    </div>
+  }
+</section>

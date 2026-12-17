@@ -1,8 +1,43 @@
 <div class="picker">
-  @if (url) { <img [src]="url" alt="Selected preview" class="preview" /> }
-  <mat-form-field appearance="outline" class="url-field">
-    <mat-label>Image URL</mat-label>
-    <input matInput #urlInput [value]="url" (input)="onUrl(urlInput.value)" />
-  </mat-form-field>
-  <input type="file" accept="image/*" (change)="onFile($event)" aria-label="Upload image" />
+  <div class="preview-box">
+    @if (previewUrl) {
+      <img [src]="previewUrl" alt="Selected image preview" class="preview" (error)="localError = 'The image could not be loaded from that URL.'" />
+    } @else {
+      <div class="preview-placeholder" aria-hidden="true">
+        <mat-icon>image</mat-icon>
+      </div>
+    }
+  </div>
+
+  <div class="controls">
+    <mat-form-field appearance="outline" class="url-field">
+      <mat-label>{{ label }}</mat-label>
+      <mat-icon matPrefix>link</mat-icon>
+      <input
+        matInput
+        #urlInput
+        [value]="url"
+        [attr.aria-invalid]="shownError ? 'true' : null"
+        placeholder="https://example.com/image.jpg"
+        (input)="onUrl(urlInput.value)"
+        (blur)="onBlur()" />
+      @if (url) {
+        <button mat-icon-button matSuffix type="button" aria-label="Clear image" (click)="clear()">
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+      <mat-hint>{{ hint }}</mat-hint>
+      @if (shownError) {
+        <mat-error>{{ shownError }}</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="upload-row">
+      <label class="upload-button" [class.disabled]="uploading">
+        <mat-icon>{{ uploading ? 'hourglass_top' : 'upload' }}</mat-icon>
+        <span>{{ uploading ? 'Reading file…' : 'Upload image' }}</span>
+        <input type="file" accept="image/png,image/jpeg,image/gif,image/webp" [disabled]="uploading" (change)="onFile($event)" aria-label="Upload image file" />
+      </label>
+    </div>
+  </div>
 </div>

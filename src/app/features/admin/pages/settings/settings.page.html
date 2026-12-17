@@ -1,31 +1,150 @@
-<app-page-header title="Settings" subtitle="Global site configuration."></app-page-header>
-<form [formGroup]="form" (ngSubmit)="save()">
-  <mat-form-field appearance="outline">
-    <mat-label>Site title</mat-label>
-    <input matInput formControlName="site_title" />
-  </mat-form-field>
-  <mat-form-field appearance="outline">
-    <mat-label>Tagline</mat-label>
-    <input matInput formControlName="tagline" />
-  </mat-form-field>
-  <div class="row">
-    <mat-form-field appearance="outline">
-      <mat-label>Posts per page</mat-label>
-      <input matInput type="number" formControlName="posts_per_page" />
-    </mat-form-field>
-    <mat-checkbox formControlName="comments_enabled">Comments enabled</mat-checkbox>
+<app-page-header title="Settings" subtitle="Configure global site options, social links, and SEO defaults.">
+  <button mat-stroked-button type="button" (click)="reload()" aria-label="Reload settings">
+    <mat-icon>refresh</mat-icon>
+    Refresh
+  </button>
+</app-page-header>
+
+@if (loading$ | async) {
+  <mat-progress-bar mode="indeterminate" aria-label="Loading settings"></mat-progress-bar>
+}
+
+@if (error$ | async; as error) {
+  <div class="error-banner" role="alert">
+    <span>{{ error }}</span>
+    <button mat-button type="button" (click)="reload()">Try again</button>
   </div>
-  <div class="row">
+}
+
+<form [formGroup]="form" (ngSubmit)="save()" novalidate class="settings-form">
+  <section class="form-card" aria-labelledby="general-heading">
+    <h2 id="general-heading">General</h2>
+    <p class="section-hint">Basic information shown across the site.</p>
+
     <mat-form-field appearance="outline">
-      <mat-label>SEO meta title</mat-label>
-      <input matInput formControlName="meta_title" />
+      <mat-label>Site title</mat-label>
+      <input matInput formControlName="site_title" placeholder="Kinetix" autocomplete="organization" />
+      <mat-hint>Required. Displayed in the header and default page titles.</mat-hint>
+      @if (showError('site_title')) {
+        <mat-error>{{ errorMessage('site_title') }}</mat-error>
+      }
     </mat-form-field>
+
     <mat-form-field appearance="outline">
-      <mat-label>SEO meta description</mat-label>
-      <input matInput formControlName="meta_description" />
+      <mat-label>Tagline</mat-label>
+      <input matInput formControlName="tagline" placeholder="A short description of your site" />
+      <mat-hint>Optional. A short phrase shown near the site title.</mat-hint>
+      @if (showError('tagline')) {
+        <mat-error>{{ errorMessage('tagline') }}</mat-error>
+      }
     </mat-form-field>
-  </div>
-  <div>
-    <button mat-raised-button color="primary" type="submit">Save settings</button>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Logo URL</mat-label>
+      <input matInput formControlName="logo_url" placeholder="https://example.com/logo.png" />
+      <mat-hint>Optional. Absolute URL to the site logo image.</mat-hint>
+    </mat-form-field>
+  </section>
+
+  <section class="form-card" aria-labelledby="publishing-heading">
+    <h2 id="publishing-heading">Publishing</h2>
+    <p class="section-hint">Control how content is displayed and moderated.</p>
+
+    <div class="field-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Posts per page</mat-label>
+        <input matInput type="number" formControlName="posts_per_page" min="1" max="100" inputmode="numeric" />
+        <mat-hint>Number of posts shown per page (1–100).</mat-hint>
+        @if (showError('posts_per_page')) {
+          <mat-error>{{ errorMessage('posts_per_page') }}</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="checkbox-field">
+        <mat-checkbox formControlName="comments_enabled">Enable comments</mat-checkbox>
+        <p class="field-note">When disabled, readers cannot post new comments.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-card" aria-labelledby="social-heading" formGroupName="social_links">
+    <h2 id="social-heading">Social links</h2>
+    <p class="section-hint">Optional profile URLs used in site footer and metadata.</p>
+
+    <div class="field-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Twitter / X</mat-label>
+        <input matInput formControlName="twitter" placeholder="https://x.com/your-handle" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Facebook</mat-label>
+        <input matInput formControlName="facebook" placeholder="https://facebook.com/your-page" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Instagram</mat-label>
+        <input matInput formControlName="instagram" placeholder="https://instagram.com/your-handle" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>YouTube</mat-label>
+        <input matInput formControlName="youtube" placeholder="https://youtube.com/@your-channel" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>LinkedIn</mat-label>
+        <input matInput formControlName="linkedin" placeholder="https://linkedin.com/company/your-company" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>GitHub</mat-label>
+        <input matInput formControlName="github" placeholder="https://github.com/your-org" />
+      </mat-form-field>
+    </div>
+  </section>
+
+  <section class="form-card" aria-labelledby="seo-heading" formGroupName="seo_defaults">
+    <h2 id="seo-heading">SEO defaults</h2>
+    <p class="section-hint">Default metadata used when a post does not provide its own.</p>
+
+    <div class="field-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Default meta title</mat-label>
+        <input matInput formControlName="meta_title" placeholder="Site name — tagline" />
+        <mat-hint>Recommended: keep under 60 characters.</mat-hint>
+        @if (showError('seo_defaults.meta_title')) {
+          <mat-error>{{ errorMessage('seo_defaults.meta_title') }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Default meta description</mat-label>
+        <input matInput formControlName="meta_description" placeholder="A concise summary of the site" />
+        <mat-hint>Recommended: 120–160 characters.</mat-hint>
+        @if (showError('seo_defaults.meta_description')) {
+          <mat-error>{{ errorMessage('seo_defaults.meta_description') }}</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Default Open Graph image URL</mat-label>
+      <input matInput formControlName="og_image" placeholder="https://example.com/og-image.jpg" />
+      <mat-hint>Optional. Used when shared pages don't specify a social image.</mat-hint>
+    </mat-form-field>
+  </section>
+
+  <div class="form-actions">
+    <button mat-raised-button color="primary" type="submit" [disabled]="saving || (loading$ | async)">
+      @if (saving) {
+        <mat-icon>hourglass_top</mat-icon>
+      }
+      {{ saving ? 'Saving…' : 'Save settings' }}
+    </button>
+    <button mat-button type="button" (click)="reload()" [disabled]="saving">Reset</button>
+    @if (form.dirty) {
+      <span class="dirty-hint" role="status">You have unsaved changes.</span>
+    }
   </div>
 </form>

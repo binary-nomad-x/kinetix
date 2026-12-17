@@ -12,6 +12,7 @@ export const MediaActions = createActionGroup({
     'Create Media': props<{ item: MediaItem }>(),
     'Create Media Success': props<{ item: MediaItem }>(),
     'Create Media Failure': props<{ error: string }>(),
+    'Upload File': props<{ file: File }>(),
     'Update Media': props<{ item: MediaItem }>(),
     'Update Media Success': props<{ item: MediaItem }>(),
     'Update Media Failure': props<{ error: string }>(),

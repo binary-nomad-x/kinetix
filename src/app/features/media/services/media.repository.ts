@@ -9,6 +9,8 @@ export abstract class MediaRepository {
   abstract getMediaItem(id: string): Observable<MediaItem | undefined>;
   /** Simulated upload that adds an item. */
   abstract uploadMedia(item: MediaItem): Observable<MediaItem>;
+  /** Uploads a real file (mock: data URL; HTTP: multipart). */
+  abstract upload(file: File): Observable<MediaItem>;
   /** Updates metadata such as alt text. */
   abstract updateMedia(item: MediaItem): Observable<MediaItem>;
   /** Deletes an item by id. */

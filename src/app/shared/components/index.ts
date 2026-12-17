@@ -1,4 +1,5 @@
 export * from './confirm-dialog';
+export * from './toast';
 export * from './data-table';
 export * from './empty-state';
 export * from './loading-spinner';

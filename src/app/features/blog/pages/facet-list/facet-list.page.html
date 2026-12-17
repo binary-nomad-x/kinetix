@@ -1,11 +1,27 @@
-<app-page-header [title]="value" subtitle="Published posts in this collection."></app-page-header>
+<app-page-header [title]="value" [subtitle]="'Published posts in this ' + facetLabel.toLowerCase() + '.'"></app-page-header>
 @if (facets$ | async; as facets) {
-  <mat-chip-set aria-label="Related collections">
-    @for (facet of facets; track facet.slug) {
-      <a mat-chip [routerLink]="linkFor(facet.slug)">{{ facet.label }} ({{ facet.count }})</a>
-    }
-  </mat-chip-set>
+  @if (facets.length) {
+    <nav class="facets" aria-label="Related collections">
+      @for (facet of facets; track facet.slug) {
+        <a mat-chip [class.active]="isActive(facet.slug)" [routerLink]="linkFor(facet.slug)">
+          {{ facet.label }} <span class="count">({{ facet.count }})</span>
+        </a>
+      }
+    </nav>
+  }
 }
 @if (page$ | async; as page) {
-  <app-post-list [posts]="page.posts" emptyMessage="No published posts in this collection."></app-post-list>
+  @if (page.total) {
+    <p class="result-count">{{ page.total }} {{ page.total === 1 ? 'post' : 'posts' }}</p>
+    <app-post-list [posts]="page.posts" emptyMessage="No published posts in this collection."></app-post-list>
+    <app-pagination
+      [page]="page.page"
+      [pageSize]="page.pageSize"
+      [total]="page.total"
+      (pageChange)="pages.setPage($event)"
+      (pageSizeChange)="pages.setPageSize($event)">
+    </app-pagination>
+  } @else {
+    <app-post-list [posts]="[]" emptyMessage="No published posts in this collection."></app-post-list>
+  }
 }

@@ -44,7 +44,8 @@ export class CommentMockRepository
       map((comment) => {
         if (!comment) return undefined;
         const updated: Comment = { ...comment, status };
-        this.subject.next(this.subject.value.map((item) => (item.id === id ? updated : item)));
+        const current = this.subject.value ?? [];
+        this.subject.next(current.map((item) => (item.id === id ? updated : item)));
         return updated;
       }),
     );

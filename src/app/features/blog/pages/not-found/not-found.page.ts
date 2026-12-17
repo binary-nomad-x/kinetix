@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { EmptyStateComponent } from '@shared/components';
 
 /** Fallback page for unmatched client routes. */
@@ -11,4 +11,11 @@ import { EmptyStateComponent } from '@shared/components';
   templateUrl: './not-found.page.html',
   styleUrl: './not-found.page.css',
 })
-export class NotFoundPage {}
+export class NotFoundPage {
+  private readonly router = inject(Router);
+
+  /** Handles the empty-state action by returning to the blog index. */
+  backToBlog(): void {
+    void this.router.navigate(['/blog']);
+  }
+}

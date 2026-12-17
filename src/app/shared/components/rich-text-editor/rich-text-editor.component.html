@@ -1,12 +1,68 @@
-<div class="tabs">
-  <button mat-button type="button" [class.active]="!preview" (click)="preview = false">Write</button>
-  <button mat-button type="button" [class.active]="preview" (click)="preview = true">Preview</button>
+<div class="editor-shell">
+  <div class="toolbar-row">
+    <div class="tabs" role="tablist" aria-label="Editor view">
+      <button mat-button type="button" role="tab" [attr.aria-selected]="!preview" [class.active]="!preview" (click)="preview = false">
+        Write
+      </button>
+      <button mat-button type="button" role="tab" [attr.aria-selected]="preview" [class.active]="preview" (click)="preview = true">
+        Preview
+      </button>
+    </div>
+    @if (!preview) {
+      <div class="toolbar" role="toolbar" aria-label="Formatting toolbar">
+        <button mat-icon-button type="button" matTooltip="Heading" aria-label="Insert heading" [disabled]="disabled" (click)="prefixLine('## ')">
+          <mat-icon>title</mat-icon>
+        </button>
+        <button mat-icon-button type="button" matTooltip="Bold" aria-label="Bold" [disabled]="disabled" (click)="insert('**', '**', 'bold text')">
+          <mat-icon>format_bold</mat-icon>
+        </button>
+        <button mat-icon-button type="button" matTooltip="Italic" aria-label="Italic" [disabled]="disabled" (click)="insert('*', '*', 'italic text')">
+          <mat-icon>format_italic</mat-icon>
+        </button>
+        <button mat-icon-button type="button" matTooltip="Link" aria-label="Insert link" [disabled]="disabled" (click)="insert('[', '](https://)', 'link text')">
+          <mat-icon>link</mat-icon>
+        </button>
+        <button mat-icon-button type="button" matTooltip="Bullet list" aria-label="Insert bullet list" [disabled]="disabled" (click)="prefixLine('- ')">
+          <mat-icon>format_list_bulleted</mat-icon>
+        </button>
+        <button mat-icon-button type="button" matTooltip="Quote" aria-label="Insert quote" [disabled]="disabled" (click)="prefixLine('> ')">
+          <mat-icon>format_quote</mat-icon>
+        </button>
+        <button mat-icon-button type="button" matTooltip="Inline code" aria-label="Insert inline code" [disabled]="disabled" (click)="insert('`', '`', 'code')">
+          <mat-icon>code</mat-icon>
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (preview) {
+    <div class="preview-panel">
+      @if (value.trim()) {
+        <div class="preview rich-content" [innerHTML]="value | safeHtml"></div>
+      } @else {
+        <p class="preview-empty">Nothing to preview yet. Switch to Write and add some content.</p>
+      }
+    </div>
+  } @else {
+    <mat-form-field appearance="outline" class="editor-field">
+      <mat-label>{{ label }}</mat-label>
+      <textarea
+        matInput
+        rows="12"
+        #editorInput
+        [value]="value"
+        [disabled]="disabled"
+        [attr.aria-invalid]="errorText ? 'true' : null"
+        aria-describedby="editor-hint"
+        (input)="onInput(editorInput.value)"
+        (blur)="onBlur()">
+      </textarea>
+      <mat-hint id="editor-hint">
+        {{ hint }} · {{ wordCount }} {{ wordCount === 1 ? 'word' : 'words' }} · ~{{ readingTime }} min read
+      </mat-hint>
+      @if (errorText) {
+        <mat-error>{{ errorText }}</mat-error>
+      }
+    </mat-form-field>
+  }
 </div>
-@if (preview) {
-  <div class="preview" [innerHTML]="render(value)"></div>
-} @else {
-  <mat-form-field appearance="outline" class="editor">
-    <mat-label>Content (Markdown or HTML)</mat-label>
-    <textarea matInput rows="12" #editor [value]="value" (input)="onInput(editor.value)"></textarea>
-  </mat-form-field>
-}

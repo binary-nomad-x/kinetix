@@ -1,25 +1,187 @@
-<app-page-header title="Media" subtitle="Images and assets available to posts."></app-page-header>
-<p class="note">Uploads are simulated in this demo; real file storage is pending the backend phase.</p>
-<label class="add">
-  Add by URL
-  <input type="url" placeholder="https://…" (change)="addUrl($event)" />
-</label>
-@if (media$ | async; as media) {
-  @if (media.length) {
-    <div class="grid">
-      @for (item of media; track item.id) {
-        <figure class="item">
-          <img [src]="item.url" [alt]="item.alt" loading="lazy" />
-          <figcaption class="meta">
-            {{ item.filename }} · {{ item.created_at | date: 'shortDate' }}
-            <button mat-icon-button (click)="confirmDelete(item)" aria-label="Delete media">
-              <mat-icon>delete</mat-icon>
-            </button>
-          </figcaption>
-        </figure>
+<app-page-header title="Media" subtitle="Images and assets available to posts.">
+  <button mat-stroked-button type="button" (click)="startCreate()" [disabled]="saving">Add media</button>
+</app-page-header>
+
+@if (vm$ | async; as vm) {
+  <section class="stats" aria-label="Media summary">
+    <app-stat-card label="Assets" [value]="vm.allTotal" icon="image" tone="primary"></app-stat-card>
+    <app-stat-card label="Stored size" [value]="formatSize(vm.totalSize)" icon="storage" tone="info"></app-stat-card>
+  </section>
+
+  @if (vm.error) {
+    <div class="error-banner" role="alert">
+      <mat-icon aria-hidden="true">error_outline</mat-icon>
+      <span>Could not load media: {{ vm.error }}</span>
+      <button mat-button type="button" (click)="retry()">Retry</button>
+    </div>
+  }
+
+  <form
+    class="editor-card"
+    [formGroup]="form"
+    (ngSubmit)="save()"
+    novalidate
+    [attr.aria-label]="editingId ? 'Edit media' : 'Add media'">
+    <div class="editor-heading">
+      <h2 id="media-form-heading">{{ editingId ? 'Edit media' : 'Add media' }}</h2>
+      @if (editingId) {
+        <button mat-button type="button" (click)="startCreate()" [disabled]="saving">Cancel edit</button>
       }
     </div>
+
+    <app-image-picker
+      formControlName="url"
+      label="Image URL or local file"
+      hint="Paste an https image URL or choose a local image (max 5 MB)."
+      [required]="true"
+      [errorText]="showError(form.controls.url) ? 'Choose an image or enter a valid image URL.' : ''">
+    </app-image-picker>
+
+    <div class="field-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Alt text</mat-label>
+        <input matInput formControlName="alt" placeholder="Describe the image for screen readers" />
+        <mat-hint>Explain the image's purpose; avoid “image of” prefixes.</mat-hint>
+        @if (showError(form.controls.alt)) {
+          <mat-error>Alt text is required.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Filename</mat-label>
+        <input matInput formControlName="filename" placeholder="photo.jpg" autocomplete="off" (input)="onFilenameInput()" />
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          matTooltip="Derive metadata from URL"
+          aria-label="Derive metadata from URL"
+          (click)="deriveFromUrl()">
+          <mat-icon>auto_fix_high</mat-icon>
+        </button>
+        <mat-hint>Defaults to the URL's filename; edit to change the display name.</mat-hint>
+        @if (showError(form.controls.filename)) {
+          <mat-error>A filename is required.</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <p class="metadata-note">
+      Type: <strong>{{ form.controls.mime.value || 'unknown' }}</strong>
+      · Size: <strong>{{ formatSize(form.controls.size.value) }}</strong>
+      · Local files are previewed as data URLs and their metadata is saved in this demo store; no server upload occurs.
+    </p>
+
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit" [disabled]="saving || deletingId !== null">
+        @if (saving) { <mat-icon>hourglass_top</mat-icon> }
+        {{ saving ? 'Saving…' : editingId ? 'Save changes' : 'Add media' }}
+      </button>
+      @if (editingId) {
+        <button mat-button type="button" (click)="startCreate()" [disabled]="saving">Cancel</button>
+      }
+    </div>
+  </form>
+
+  <div class="toolbar">
+    <app-search-input
+      placeholder="Search media…"
+      ariaLabel="Search media"
+      [value]="vm.search"
+      (search)="onSearch($event)">
+    </app-search-input>
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Type</mat-label>
+      <mat-select [value]="vm.type" (selectionChange)="onTypeFilter($event.value)">
+        <mat-option value="all">All media</mat-option>
+        <mat-option value="image">Images</mat-option>
+        <mat-option value="other">Other</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  @if (vm.loading && !vm.allTotal) {
+    <app-loading-spinner label="Loading media…"></app-loading-spinner>
+  } @else if (vm.error && vm.allTotal === 0) {
+    <p class="retry-hint">Media could not be loaded. Use Retry above to try again.</p>
+  } @else if (vm.allTotal === 0) {
+    <app-empty-state
+      icon="image"
+      title="No media yet"
+      message="Add an image URL or choose a local file using the form above."
+      actionLabel="Add media"
+      (action)="startCreate()">
+    </app-empty-state>
+  } @else if (vm.total === 0) {
+    <app-empty-state
+      icon="search"
+      title="No matching media"
+      message="Try another search or clear the filters."
+      actionLabel="Clear filters"
+      (action)="clearFilters()">
+    </app-empty-state>
   } @else {
-    <app-empty-state icon="image" title="No media yet" message="Add an image by URL to see it here."></app-empty-state>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Preview</th>
+            <th scope="col">Filename &amp; alt text</th>
+            <th scope="col">Type</th>
+            <th scope="col">Size</th>
+            <th scope="col">Added</th>
+            <th scope="col" class="actions-cell">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of vm.items; track item.id) {
+            <tr [class.selected]="item.id === editingId">
+              <td>
+                <img class="thumb" [src]="item.url" [alt]="item.alt" loading="lazy" />
+              </td>
+              <td>
+                <span class="row-title">{{ item.filename }}</span>
+                <span class="row-sub">{{ item.alt || 'No alt text' }}</span>
+              </td>
+              <td><span class="count-badge">{{ item.mime }}</span></td>
+              <td>{{ formatSize(item.size) }}</td>
+              <td>{{ item.created_at | date: 'shortDate' }}</td>
+              <td class="actions-cell">
+                <button
+                  mat-icon-button
+                  type="button"
+                  matTooltip="Edit media metadata"
+                  [attr.aria-label]="'Edit ' + item.filename"
+                  [disabled]="saving || deletingId !== null"
+                  (click)="startEdit(item)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button
+                  mat-icon-button
+                  type="button"
+                  color="warn"
+                  matTooltip="Delete media"
+                  [attr.aria-label]="'Delete ' + item.filename"
+                  [disabled]="saving || deletingId !== null"
+                  (click)="confirmDelete(item)">
+                  @if (deletingId === item.id) {
+                    <mat-icon>hourglass_top</mat-icon>
+                  } @else {
+                    <mat-icon>delete</mat-icon>
+                  }
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <app-pagination
+      [page]="vm.page"
+      [pageSize]="vm.pageSize"
+      [total]="vm.total"
+      (pageChange)="onPage($event)"
+      (pageSizeChange)="onPageSize($event)">
+    </app-pagination>
   }
 }

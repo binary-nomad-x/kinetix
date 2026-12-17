@@ -1,1 +1,39 @@
-a { text-decoration: none; }
+:host {
+  display: block;
+}
+
+.archive-list {
+  display: block;
+  padding: 16px;
+  border: 1px solid var(--blog-border, var(--kx-blog-border));
+  border-radius: 4px;
+  background: var(--blog-surface, var(--kx-blog-surface));
+}
+
+.archive-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.archive-chip {
+  --mdc-chip-container-height: 30px;
+  --mdc-chip-elevated-container-color: #f4f6fb;
+  --mdc-chip-label-text-color: var(--kx-blog-link);
+  --mdc-chip-label-text-size: 13px;
+  --mdc-chip-outline-width: 1px;
+  --mdc-chip-outline-color: var(--kx-blog-border);
+  text-decoration: none;
+}
+
+.count {
+  margin-left: 4px;
+  color: var(--blog-muted, var(--kx-blog-meta));
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .archive-list {
+    padding: 12px;
+  }
+}

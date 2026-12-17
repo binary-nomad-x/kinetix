@@ -6,7 +6,7 @@ import { ApiConfigService } from '@core/services';
 import { Tag } from '@features/tags/models';
 import { TagRepository } from './tag.repository';
 
-/** HTTP implementation. TODO: enable when `/api/tags` exists. */
+/** HTTP implementation against the endpoints documented in `.ai/API_CONTRACT.md`. */
 @Injectable()
 export class TagHttpRepository extends HttpCollectionRepository<Tag> implements TagRepository {
   constructor(http: HttpClient, config: ApiConfigService) {
@@ -22,7 +22,7 @@ export class TagHttpRepository extends HttpCollectionRepository<Tag> implements 
   }
 
   getTagBySlug(slug: string): Observable<Tag> {
-    return this.http.get<Tag>(`${this.baseUrl}/slug/${slug}`); // TODO: GET /api/tags/slug/:slug
+    return this.http.get<Tag>(this.endpoints.tags.bySlug(slug));
   }
 
   createTag(tag: Tag): Observable<Tag> {

@@ -3,17 +3,35 @@
     <h2>Leave a comment</h2>
     <mat-form-field appearance="outline">
       <mat-label>Name</mat-label>
-      <input matInput formControlName="authorName" />
+      <input matInput formControlName="authorName" autocomplete="name" />
+      @if (form.controls.authorName.hasError('required')) {
+        <mat-error>Enter your name.</mat-error>
+      } @else if (form.controls.authorName.hasError('minlength')) {
+        <mat-error>Use at least 2 characters.</mat-error>
+      }
     </mat-form-field>
     <mat-form-field appearance="outline">
       <mat-label>Email</mat-label>
-      <input matInput type="email" formControlName="authorEmail" />
+      <input matInput type="email" formControlName="authorEmail" autocomplete="email" />
+      @if (form.controls.authorEmail.hasError('required')) {
+        <mat-error>Enter your email address.</mat-error>
+      } @else if (form.controls.authorEmail.hasError('email')) {
+        <mat-error>Enter a valid email address.</mat-error>
+      }
     </mat-form-field>
     <mat-form-field appearance="outline">
       <mat-label>Comment</mat-label>
-      <textarea matInput rows="4" formControlName="content"></textarea>
+      <textarea matInput rows="4" formControlName="content" placeholder="Share your thoughts…"></textarea>
+      <mat-hint>{{ form.controls.content.value.length }} characters · minimum 3</mat-hint>
+      @if (form.controls.content.hasError('required')) {
+        <mat-error>Write a comment first.</mat-error>
+      } @else if (form.controls.content.hasError('minlength')) {
+        <mat-error>Use at least 3 characters.</mat-error>
+      }
     </mat-form-field>
-    <button mat-raised-button color="primary" type="submit">Post comment</button>
+    <button mat-raised-button color="primary" type="submit" [disabled]="submitting || form.invalid">
+      {{ submitting ? 'Submitting…' : 'Post comment' }}
+    </button>
     <p class="hint">New comments are reviewed before appearing publicly.</p>
   </form>
 }

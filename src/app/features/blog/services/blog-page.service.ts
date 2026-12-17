@@ -23,6 +23,14 @@ export class BlogPageService {
     this.pageState$.next(1);
   }
 
+  /** Clears facet + search (used when navigating to /blog). */
+  reset(): void {
+    this.facetState$.next({ facet: null, value: '' });
+    this.termState$.next('');
+    this.sortState$.next('newest');
+    this.pageState$.next(1);
+  }
+
   /** Sets the free-text query and resets paging. */
   setTerm(term: string): void {
     this.termState$.next(term);
@@ -80,8 +88,9 @@ export class BlogPageService {
         return sort === 'oldest' ? delta : -delta;
       });
       const total = result.length;
-      const start = (page - 1) * pageSize;
-      return { posts: result.slice(start, start + pageSize), total, page, pageSize };
+      const safePage = Math.min(page, Math.max(1, Math.ceil(total / pageSize)));
+      const start = (safePage - 1) * pageSize;
+      return { posts: result.slice(start, start + pageSize), total, page: safePage, pageSize };
     }),
   );
 

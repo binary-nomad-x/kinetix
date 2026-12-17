@@ -1,35 +1,193 @@
-<app-page-header title="Categories" subtitle="Group posts into browsable topics."></app-page-header>
-<form [formGroup]="form" (ngSubmit)="create()">
-  <mat-form-field appearance="outline">
-    <mat-label>Name</mat-label>
-    <input matInput formControlName="name" />
-  </mat-form-field>
-  <mat-form-field appearance="outline">
-    <mat-label>Slug</mat-label>
-    <input matInput formControlName="slug" />
-  </mat-form-field>
-  <mat-form-field appearance="outline">
-    <mat-label>Description</mat-label>
-    <input matInput formControlName="description" />
-  </mat-form-field>
-  <button mat-raised-button color="primary" type="submit">Add category</button>
-</form>
-<table>
-  <thead>
-    <tr><th>Name</th><th>Slug</th><th>Posts</th><th></th></tr>
-  </thead>
-  <tbody>
-    @for (category of categories$ | async; track category.id) {
-      <tr>
-        <td>{{ category.name }}</td>
-        <td>{{ category.slug }}</td>
-        <td>{{ category.post_count }}</td>
-        <td>
-          <button mat-icon-button (click)="confirmDelete(category)" aria-label="Delete category">
-            <mat-icon>delete</mat-icon>
-          </button>
-        </td>
-      </tr>
-    }
-  </tbody>
-</table>
+<app-page-header title="Categories" subtitle="Group posts into browsable topics.">
+  <button mat-stroked-button type="button" (click)="startCreate()" [disabled]="saving">New category</button>
+</app-page-header>
+
+@if (vm$ | async; as vm) {
+  <section class="stats" aria-label="Category summary">
+    <app-stat-card label="Categories" [value]="vm.allTotal" icon="category" tone="primary"></app-stat-card>
+    <app-stat-card label="Posts grouped" [value]="vm.totalPosts" icon="article" tone="info"></app-stat-card>
+  </section>
+
+  @if (vm.error) {
+    <div class="error-banner" role="alert">
+      <mat-icon aria-hidden="true">error_outline</mat-icon>
+      <span>Could not load categories: {{ vm.error }}</span>
+      <button mat-button type="button" (click)="retry()">Retry</button>
+    </div>
+  }
+
+  <form
+    class="editor-card"
+    [formGroup]="form"
+    (ngSubmit)="save()"
+    novalidate
+    [attr.aria-label]="editingId ? 'Edit category' : 'New category'">
+    <div class="editor-heading">
+      <h2 id="category-form-heading">{{ editingId ? 'Edit category' : 'Add category' }}</h2>
+      @if (editingId) {
+        <button mat-button type="button" (click)="startCreate()" [disabled]="saving">Cancel edit</button>
+      }
+    </div>
+
+    <div class="field-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Name</mat-label>
+        <input matInput formControlName="name" placeholder="e.g. Angular" autocomplete="off" />
+        <mat-hint>A short, human-readable category name.</mat-hint>
+        @if (showError(form.controls.name)) {
+          <mat-error>A category name is required.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>URL slug</mat-label>
+        <input matInput formControlName="slug" placeholder="angular" autocomplete="off" (input)="onSlugInput()" />
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          matTooltip="Generate from name"
+          aria-label="Generate slug from name"
+          (click)="generateSlug()">
+          <mat-icon>auto_fix_high</mat-icon>
+        </button>
+        <mat-hint>Lowercase letters, numbers and hyphens. Used in the public URL.</mat-hint>
+        @if (showError(form.controls.slug)) {
+          <mat-error>{{ slugError }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Parent category</mat-label>
+        <mat-select formControlName="parent_id">
+          <mat-option value="">None (top level)</mat-option>
+          @for (parent of vm.all; track parent.id) {
+            @if (parent.id !== editingId) {
+              <mat-option [value]="parent.id">{{ parent.name }}</mat-option>
+            }
+          }
+        </mat-select>
+        <mat-hint>Optional. The current category is excluded to prevent self-nesting.</mat-hint>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="description-field">
+        <mat-label>Description</mat-label>
+        <textarea matInput rows="2" formControlName="description" placeholder="What belongs in this category?"></textarea>
+        <mat-hint>Optional. Shown on category archives.</mat-hint>
+      </mat-form-field>
+    </div>
+
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit" [disabled]="saving || deletingId !== null">
+        @if (saving) { <mat-icon>hourglass_top</mat-icon> }
+        {{ saving ? 'Saving…' : editingId ? 'Save changes' : 'Add category' }}
+      </button>
+      @if (editingId) {
+        <button mat-button type="button" (click)="startCreate()" [disabled]="saving">Cancel</button>
+      }
+    </div>
+  </form>
+
+  <div class="toolbar">
+    <app-search-input
+      placeholder="Search categories…"
+      ariaLabel="Search categories"
+      [value]="vm.search"
+      (search)="onSearch($event)">
+    </app-search-input>
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Post count</mat-label>
+      <mat-select [value]="vm.status" (selectionChange)="onStatusFilter($event.value)">
+        <mat-option value="all">All categories</mat-option>
+        <mat-option value="with-posts">With posts</mat-option>
+        <mat-option value="no-posts">No posts</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  @if (vm.loading && !vm.allTotal) {
+    <app-loading-spinner label="Loading categories…"></app-loading-spinner>
+  } @else if (vm.error && vm.allTotal === 0) {
+    <p class="retry-hint">Categories could not be loaded. Use Retry above to try again.</p>
+  } @else if (vm.allTotal === 0) {
+    <app-empty-state
+      icon="category"
+      title="No categories yet"
+      message="Add your first category using the form above."
+      actionLabel="New category"
+      (action)="startCreate()">
+    </app-empty-state>
+  } @else if (vm.total === 0) {
+    <app-empty-state
+      icon="search"
+      title="No matching categories"
+      message="Try another search or clear the filters."
+      actionLabel="Clear filters"
+      (action)="clearFilters()">
+    </app-empty-state>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Slug</th>
+            <th scope="col">Posts</th>
+            <th scope="col">Created</th>
+            <th scope="col" class="actions-cell">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (category of vm.items; track category.id) {
+            <tr [class.selected]="category.id === editingId">
+              <td>
+                <span class="row-title">{{ category.name }}</span>
+                <span class="row-sub">{{ category.description || 'No description' }}</span>
+                @if (category.parent_id) {
+                  <span class="row-sub">Nested category</span>
+                }
+              </td>
+              <td><code>{{ category.slug }}</code></td>
+              <td>
+                <span class="count-badge">{{ category.post_count }} {{ category.post_count === 1 ? 'post' : 'posts' }}</span>
+              </td>
+              <td>{{ category.created_at | date: 'shortDate' }}</td>
+              <td class="actions-cell">
+                <button
+                  mat-icon-button
+                  type="button"
+                  matTooltip="Edit category"
+                  [attr.aria-label]="'Edit ' + category.name"
+                  [disabled]="saving || deletingId !== null"
+                  (click)="startEdit(category)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button
+                  mat-icon-button
+                  type="button"
+                  color="warn"
+                  matTooltip="Delete category"
+                  [attr.aria-label]="'Delete ' + category.name"
+                  [disabled]="saving || deletingId !== null"
+                  (click)="confirmDelete(category)">
+                  @if (deletingId === category.id) {
+                    <mat-icon>hourglass_top</mat-icon>
+                  } @else {
+                    <mat-icon>delete</mat-icon>
+                  }
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <app-pagination
+      [page]="vm.page"
+      [pageSize]="vm.pageSize"
+      [total]="vm.total"
+      (pageChange)="onPage($event)"
+      (pageSizeChange)="onPageSize($event)">
+    </app-pagination>
+  }
+}
