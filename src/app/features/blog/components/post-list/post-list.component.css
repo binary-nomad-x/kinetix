@@ -18,11 +18,10 @@
   border: 0;
 }
 
-.post-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: 1.25rem;
-  align-items: stretch;
+.post-list .post-grid {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--blog-border, var(--kx-blog-border));
 }
 
 .post-grid-item {
@@ -38,11 +37,4 @@
   display: flex;
   justify-content: center;
   padding-top: 1.5rem;
-}
-
-@media (max-width: 599px) {
-  .post-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
 }

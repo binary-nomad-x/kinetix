@@ -428,3 +428,60 @@ button.mat-mdc-icon-button:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   Public blog presentation — THN-inspired pager (shared component untouched)
+   ========================================================================== */
+
+.blog-shell app-pagination .pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 24px 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--kx-blog-border);
+  font-size: 14px;
+}
+
+.blog-shell app-pagination .pagination button {
+  width: auto;
+  height: auto;
+  min-width: 0;
+  padding: 6px 10px;
+  border-radius: 0;
+  color: var(--kx-blog-link);
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.blog-shell app-pagination .pagination button.active {
+  background: transparent;
+  color: var(--kx-blog-heading);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.blog-shell app-pagination .pagination button[aria-label='Previous page'],
+.blog-shell app-pagination .pagination button[aria-label='Next page'] {
+  padding: 6px 0;
+}
+
+.blog-shell app-pagination .pagination button[aria-label='Previous page'] mat-icon,
+.blog-shell app-pagination .pagination button[aria-label='Next page'] mat-icon {
+  display: none;
+}
+
+.blog-shell app-pagination .pagination button[aria-label='Previous page']::after {
+  content: '‹ Older';
+}
+
+.blog-shell app-pagination .pagination button[aria-label='Next page']::after {
+  content: 'Newer ›';
+}
+
+.blog-shell app-pagination .pagination .size-field {
+  width: 96px;
+  margin-left: auto;
+  font-size: 12px;
+}

@@ -1,51 +1,35 @@
-<mat-card class="post-card" [class.compact]="compact">
+<article class="post-card" [class.compact]="compact">
   @if (post.featuredImage) {
-    <img
-      mat-card-image
-      class="post-image"
-      [src]="post.featuredImage"
-      [alt]="imageAlt"
-      loading="lazy"
-    />
+    <a class="image-link" [routerLink]="postUrl" [attr.aria-label]="imageAlt" tabindex="-1">
+      <img class="post-image" [src]="post.featuredImage" [alt]="imageAlt" loading="lazy" />
+    </a>
   }
 
-  <mat-card-header class="post-header">
-    <mat-card-title class="post-title">
+  <div class="post-body">
+    <a class="category-label" [routerLink]="categoryUrl">{{ post.categoryName }}</a>
+    <h3 class="post-title">
       <a class="title-link" [routerLink]="postUrl">{{ post.title }}</a>
-    </mat-card-title>
-    <mat-card-subtitle class="meta-line">
-      <a class="category-chip" [routerLink]="categoryUrl">{{ post.categoryName }}</a>
+    </h3>
+    <p class="meta-line">
       @if (post.publishedAt) {
-        <span class="separator" aria-hidden="true">·</span>
         <time [attr.datetime]="post.publishedAt">{{ post.publishedAt | date: 'mediumDate' }}</time>
+        <span class="separator" aria-hidden="true">·</span>
       }
+      <a [routerLink]="authorUrl">{{ post.authorName }}</a>
       <span class="separator" aria-hidden="true">·</span>
       <span>{{ post.readingTime | number }} min read</span>
       @if (post.views > 0) {
         <span class="separator" aria-hidden="true">·</span>
         <span>{{ post.views | number }} views</span>
       }
-    </mat-card-subtitle>
-  </mat-card-header>
-
-  <mat-card-content class="post-content">
+    </p>
     <p class="excerpt">{{ excerptText }}</p>
     @if (post.tags.length) {
-      <mat-chip-set class="tags" aria-label="Tags for this post">
+      <nav class="tags" aria-label="Tags for this post">
         @for (tag of post.tags; track tag.slug) {
-          <a mat-chip [routerLink]="tagUrl(tag)" [attr.aria-label]="'Posts tagged ' + tag.name">
-            {{ tag.name }}
-          </a>
+          <a [routerLink]="tagUrl(tag)" [attr.aria-label]="'Posts tagged ' + tag.name">{{ tag.name }}</a>
         }
-      </mat-chip-set>
+      </nav>
     }
-  </mat-card-content>
-
-  <mat-card-actions class="post-actions">
-    <a mat-button color="primary" class="read-link" [routerLink]="postUrl"
-      [attr.aria-label]="'Read more about ' + post.title">
-      Read more
-    </a>
-    <span class="author">By <a [routerLink]="authorUrl">{{ post.authorName }}</a></span>
-  </mat-card-actions>
-</mat-card>
+  </div>
+</article>
