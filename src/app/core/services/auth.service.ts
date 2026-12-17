@@ -24,12 +24,11 @@ export class AuthService {
     );
   }
 
-  /** Authenticates and stores the token pair; resolves null on bad credentials. */
+  /** Authenticates and stores the token pair; surfaces API error messages. */
   login(email: string, password: string): Observable<User | null> {
     return this.repository.login({ email, password }).pipe(
       tap((response) => this.persistSession(response)),
       map((response) => response.user),
-      catchError(() => of(null)),
     );
   }
 

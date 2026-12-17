@@ -5,7 +5,7 @@ import { ApiConfigService } from '@core/services';
 import { SiteSettings } from '@features/settings/models';
 import { SettingsRepository } from './settings.repository';
 
-/** HTTP implementation. TODO: enable when `/api/settings` exists. */
+/** HTTP implementation against the endpoints documented in `.ai/API_CONTRACT.md`. */
 @Injectable()
 export class SettingsHttpRepository implements SettingsRepository {
   private readonly url: string;

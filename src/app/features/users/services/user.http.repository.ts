@@ -6,7 +6,7 @@ import { ApiConfigService } from '@core/services';
 import { User } from '@features/users/models';
 import { UserRepository } from './user.repository';
 
-/** HTTP implementation. TODO: enable when `/api/users` exists. */
+/** HTTP implementation against the endpoints documented in `.ai/API_CONTRACT.md`. */
 @Injectable()
 export class UserHttpRepository extends HttpCollectionRepository<User> implements UserRepository {
   constructor(http: HttpClient, config: ApiConfigService) {
@@ -22,11 +22,11 @@ export class UserHttpRepository extends HttpCollectionRepository<User> implement
   }
 
   getUserByEmail(email: string): Observable<User> {
-    return this.http.get<User>(`${this.baseUrl}/email/${email}`); // TODO: GET /api/users/email/:email
+    return this.http.get<User>(this.endpoints.users.byEmail(email));
   }
 
   getUserBySlug(slug: string): Observable<User> {
-    return this.http.get<User>(`${this.baseUrl}/slug/${slug}`); // TODO: GET /api/users/slug/:slug
+    return this.http.get<User>(this.endpoints.users.bySlug(slug));
   }
 
   createUser(user: User): Observable<User> {

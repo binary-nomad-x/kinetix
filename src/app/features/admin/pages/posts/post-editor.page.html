@@ -1,52 +1,133 @@
-<app-page-header [title]="postId ? 'Edit post' : 'New post'"></app-page-header>
-<form [formGroup]="form" (ngSubmit)="save()">
-  <mat-form-field appearance="outline">
-    <mat-label>Title</mat-label>
-    <input matInput formControlName="title" />
-  </mat-form-field>
-  <mat-form-field appearance="outline">
-    <mat-label>Slug</mat-label>
-    <input matInput formControlName="slug" />
-  </mat-form-field>
-  <mat-form-field appearance="outline">
-    <mat-label>Excerpt</mat-label>
-    <textarea matInput rows="2" formControlName="excerpt"></textarea>
-  </mat-form-field>
-  <app-rich-text-editor [value]="form.getRawValue().description" (valueChange)="form.patchValue({ description: $event })"></app-rich-text-editor>
-  <app-image-picker [url]="form.getRawValue().featured_image" (urlChange)="form.patchValue({ featured_image: $event })"></app-image-picker>
-  <div class="row">
-    <mat-form-field appearance="outline">
-      <mat-label>Category</mat-label>
-      <mat-select formControlName="category_id">
-        @for (category of categories$ | async; track category.id) {
-          <mat-option [value]="category.id">{{ category.name }}</mat-option>
+<app-page-header [title]="postId ? 'Edit post' : 'New post'" [subtitle]="postId ? 'Update the article and its publishing details.' : 'Create a new article for the blog.'">
+  <a mat-stroked-button routerLink="/admin/posts">Back to posts</a>
+</app-page-header>
+
+@if (error$ | async; as error) {
+  <p class="error-banner" role="alert">{{ error }}</p>
+}
+
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <section class="form-card" aria-labelledby="content-heading">
+    <h2 id="content-heading">Content</h2>
+    <div class="field-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Title</mat-label>
+        <input matInput formControlName="title" placeholder="A clear, descriptive title" autocomplete="off" />
+        <mat-hint>A short, specific title that works in search results.</mat-hint>
+        @if (showError(form.controls.title)) {
+          <mat-error>
+            @if (form.controls.title.hasError('required')) { A title is required. }
+            @else if (form.controls.title.hasError('minlength')) { Use at least 3 characters. }
+          </mat-error>
         }
-      </mat-select>
-    </mat-form-field>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>URL slug</mat-label>
+        <input matInput formControlName="slug" placeholder="my-post-title" autocomplete="off" (input)="onSlugInput()" />
+        <button mat-icon-button matSuffix type="button" matTooltip="Generate from title" aria-label="Generate slug from title" (click)="generateSlug()">
+          <mat-icon>auto_fix_high</mat-icon>
+        </button>
+        <mat-hint>Lowercase letters, numbers and hyphens. Used in the public URL.</mat-hint>
+        @if (showError(form.controls.slug)) {
+          <mat-error>{{ slugError }}</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
     <mat-form-field appearance="outline">
-      <mat-label>Status</mat-label>
-      <mat-select formControlName="status">
-        <mat-option value="draft">Draft</mat-option>
-        <mat-option value="published">Published</mat-option>
-        <mat-option value="scheduled">Scheduled</mat-option>
-        <mat-option value="archived">Archived</mat-option>
-      </mat-select>
+      <mat-label>Excerpt</mat-label>
+      <textarea matInput rows="2" formControlName="excerpt" placeholder="A one-sentence summary shown on cards and search results"></textarea>
+      <mat-hint>{{ form.controls.excerpt.value.length }}/300 characters</mat-hint>
+      @if (showError(form.controls.excerpt)) {
+        <mat-error>
+          @if (form.controls.excerpt.hasError('required')) { An excerpt is required. }
+          @else if (form.controls.excerpt.hasError('maxlength')) { Keep the excerpt under 300 characters. }
+        </mat-error>
+      }
     </mat-form-field>
-  </div>
-  <app-tag-input [tags]="form.getRawValue().tag_ids" (tagsChange)="form.patchValue({ tag_ids: $event })"></app-tag-input>
-  <mat-checkbox formControlName="is_published">Published</mat-checkbox>
-  <div class="row">
+
+    <app-rich-text-editor
+      formControlName="description"
+      label="Article content"
+      hint="Use the toolbar for headings, lists, links and emphasis."
+      [errorText]="showError(form.controls.description) ? 'Article content is required.' : ''">
+    </app-rich-text-editor>
+
+    <app-image-picker
+      formControlName="featured_image"
+      label="Featured image URL"
+      [errorText]="showError(form.controls.featured_image) ? 'Enter a valid image URL.' : ''">
+    </app-image-picker>
+  </section>
+
+  <section class="form-card" aria-labelledby="taxonomy-heading">
+    <h2 id="taxonomy-heading">Organisation & publishing</h2>
+    <div class="field-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Category</mat-label>
+        <mat-select formControlName="category_id">
+          @for (category of categories$ | async; track category.id) {
+            <mat-option [value]="category.id">{{ category.name }}</mat-option>
+          }
+        </mat-select>
+        <mat-hint>Groups the post with related articles.</mat-hint>
+        @if (showError(form.controls.category_id)) {
+          <mat-error>Choose a category.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status" (selectionChange)="onStatusChange($event.value)">
+          <mat-option value="draft">Draft</mat-option>
+          <mat-option value="published">Published</mat-option>
+          <mat-option value="scheduled">Scheduled</mat-option>
+          <mat-option value="archived">Archived</mat-option>
+        </mat-select>
+        <mat-hint>Published posts are visible on the public blog.</mat-hint>
+      </mat-form-field>
+    </div>
+
+    @if (tags$ | async; as tags) {
+      <app-tag-input
+        [tags]="selectedTagNames"
+        [suggestions]="tagNames(tags)"
+        label="Tags"
+        (tagsChange)="onTagsChange($event)">
+      </app-tag-input>
+    }
+
+    <mat-checkbox formControlName="is_published" (change)="onPublishedChange($event.checked)">
+      Published
+    </mat-checkbox>
+    <p class="field-note">Equivalent to the Published status. Use Draft to keep working before release.</p>
+  </section>
+
+  <section class="form-card" aria-labelledby="seo-heading">
+    <h2 id="seo-heading">Search engine metadata</h2>
+    <div class="field-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Meta title</mat-label>
+        <input matInput formControlName="meta_title" placeholder="Overrides the post title in search results" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Meta description</mat-label>
+        <input matInput formControlName="meta_description" placeholder="A short description for search engines" />
+      </mat-form-field>
+    </div>
     <mat-form-field appearance="outline">
-      <mat-label>Meta title</mat-label>
-      <input matInput formControlName="meta_title" />
+      <mat-label>Social image URL</mat-label>
+      <input matInput formControlName="og_image" placeholder="https://example.com/social-image.jpg" />
+      <mat-hint>Optional Open Graph image used when the post is shared.</mat-hint>
     </mat-form-field>
-    <mat-form-field appearance="outline">
-      <mat-label>Meta description</mat-label>
-      <input matInput formControlName="meta_description" />
-    </mat-form-field>
-  </div>
-  <div>
-    <button mat-raised-button color="primary" type="submit">Save post</button>
+  </section>
+
+  <div class="form-actions">
+    <button mat-raised-button color="primary" type="submit" [disabled]="saving">
+      @if (saving) { <mat-icon>hourglass_top</mat-icon> }
+      {{ saving ? 'Saving…' : postId ? 'Save changes' : 'Create post' }}
+    </button>
     <a mat-button routerLink="/admin/posts">Cancel</a>
   </div>
 </form>

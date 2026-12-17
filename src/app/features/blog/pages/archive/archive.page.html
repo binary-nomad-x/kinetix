@@ -1,8 +1,31 @@
-<app-page-header title="Archives" subtitle="Browse posts by publication month."></app-page-header>
+<app-page-header
+  title="Archives"
+  subtitle="Browse posts by publication month.">
+</app-page-header>
+
 @if (months$ | async; as months) {
-  <mat-chip-set aria-label="Monthly archives">
-    @for (month of months; track month.slug) {
-      <a mat-chip [routerLink]="['/blog/archive', month.slug]">{{ month.label }} ({{ month.count }})</a>
-    }
-  </mat-chip-set>
+  @if (months.length) {
+    <section class="archive-list" aria-label="Available monthly archives">
+      <mat-chip-set class="archive-chips" aria-label="Monthly archives">
+        @for (month of months; track month.slug) {
+          <a
+            mat-chip
+            class="archive-chip"
+            [routerLink]="['/blog/archive', month.slug]"
+            [attr.aria-label]="month.label + '. ' + month.description">
+            {{ month.label }}
+            <span class="count">({{ month.count }})</span>
+          </a>
+        }
+      </mat-chip-set>
+    </section>
+  } @else {
+    <app-empty-state
+      icon="calendar_month"
+      title="No archives yet"
+      message="Once posts are published, their months will appear here.">
+    </app-empty-state>
+  }
+} @else {
+  <app-loading-spinner label="Loading archives…"></app-loading-spinner>
 }

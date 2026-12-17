@@ -15,6 +15,7 @@ export const API = {
   posts: {
     list: '/posts',
     detail: (id: string): string => `/posts/${id}`,
+    bySlug: (slug: string): string => `/posts/slug/${encodeURIComponent(slug)}`,
     create: '/posts',
     update: (id: string): string => `/posts/${id}`,
     delete: (id: string): string => `/posts/${id}`,
@@ -26,6 +27,7 @@ export const API = {
   categories: {
     list: '/categories',
     detail: (id: string): string => `/categories/${id}`,
+    bySlug: (slug: string): string => `/categories/slug/${encodeURIComponent(slug)}`,
     create: '/categories',
     update: (id: string): string => `/categories/${id}`,
     delete: (id: string): string => `/categories/${id}`,
@@ -33,6 +35,7 @@ export const API = {
   tags: {
     list: '/tags',
     detail: (id: string): string => `/tags/${id}`,
+    bySlug: (slug: string): string => `/tags/slug/${encodeURIComponent(slug)}`,
     create: '/tags',
     update: (id: string): string => `/tags/${id}`,
     delete: (id: string): string => `/tags/${id}`,
@@ -51,6 +54,8 @@ export const API = {
   users: {
     list: '/users',
     detail: (id: string): string => `/users/${id}`,
+    byEmail: (email: string): string => `/users/email/${encodeURIComponent(email)}`,
+    bySlug: (slug: string): string => `/users/slug/${encodeURIComponent(slug)}`,
     create: '/users',
     update: (id: string): string => `/users/${id}`,
     delete: (id: string): string => `/users/${id}`,

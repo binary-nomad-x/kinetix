@@ -1,37 +1,60 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnDestroy } from '@angular/core';
 import { MatChipsModule } from '@angular/material/chips';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Observable } from 'rxjs';
-import { PageHeaderComponent } from '@shared/components';
+import { combineLatest, map, Observable, Subscription, switchMap } from 'rxjs';
+import { PageHeaderComponent, PaginationComponent } from '@shared/components';
 import { BlogFacet } from '../../blog.constants';
-import { BlogFacetView } from '../../models';
 import { PostListComponent } from '../../components';
+import { BlogFacetView } from '../../models';
 import { BlogDataService, BlogPageService } from '../../services';
 
 /** Shared list page for category, tag, author and month facets. */
 @Component({
   selector: 'app-facet-list-page',
   standalone: true,
-  imports: [AsyncPipe, RouterLink, MatChipsModule, PageHeaderComponent, PostListComponent],
+  imports: [AsyncPipe, RouterLink, MatChipsModule, PageHeaderComponent, PaginationComponent, PostListComponent],
   templateUrl: './facet-list.page.html',
   styleUrl: './facet-list.page.css',
 })
-export class FacetListPage {
+export class FacetListPage implements OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly data = inject(BlogDataService);
-  private readonly pages = inject(BlogPageService);
+  /** Public facade used by template callbacks. */
+  readonly pages = inject(BlogPageService);
+  private readonly subscription: Subscription;
+
   /** Facet handled by the active route. */
-  readonly facet = this.route.snapshot.data['facet'] as BlogFacet;
+  facet: BlogFacet = this.route.snapshot.data['facet'] as BlogFacet;
   /** Facet value from the URL. */
-  readonly value = this.route.snapshot.paramMap.get('slug') ?? '';
+  value = this.route.snapshot.paramMap.get('slug') ?? '';
   /** Filtered page view. */
   readonly page$ = this.pages.page$;
   /** Chips for navigating between facets of the same kind. */
-  readonly facets$: Observable<BlogFacetView[]> = this.facetsFor(this.facet);
+  readonly facets$: Observable<BlogFacetView[]> = this.route.data.pipe(
+    switchMap((routeData) => this.facetsFor(routeData['facet'] as BlogFacet)),
+  );
 
   constructor() {
-    this.pages.setFacet(this.facet, this.value);
+    this.subscription = combineLatest([this.route.data, this.route.paramMap]).subscribe(
+      ([data, params]) => {
+        this.facet = data['facet'] as BlogFacet;
+        this.value = params.get('slug') ?? '';
+        this.pages.setFacet(this.facet, this.value);
+      },
+    );
+  }
+
+  /** Human-readable facet label for the page heading. */
+  get facetLabel(): string {
+    const labels: Record<BlogFacet, string> = {
+      category: 'Category',
+      tag: 'Tag',
+      author: 'Author',
+      archive: 'Archive',
+      search: 'Search',
+    };
+    return labels[this.facet] ?? 'Collection';
   }
 
   /** Builds the route link for a facet chip. */
@@ -44,6 +67,15 @@ export class FacetListPage {
       search: 'search',
     };
     return ['/blog', segment[this.facet], facetValue];
+  }
+
+  /** True when a chip points to the currently active facet value. */
+  isActive(facetValue: string): boolean {
+    return facetValue === this.value;
+  }
+
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
   }
 
   private facetsFor(facet: BlogFacet): Observable<BlogFacetView[]> {

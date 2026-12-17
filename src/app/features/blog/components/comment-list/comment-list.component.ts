@@ -1,4 +1,4 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, UpperCasePipe } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { Comment } from '@features/comments/models';
 
@@ -6,7 +6,7 @@ import { Comment } from '@features/comments/models';
 @Component({
   selector: 'app-comment-list',
   standalone: true,
-  imports: [DatePipe],
+  imports: [DatePipe, UpperCasePipe],
   templateUrl: './comment-list.component.html',
   styleUrl: './comment-list.component.css',
 })

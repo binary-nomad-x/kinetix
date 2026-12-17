@@ -6,7 +6,7 @@ import { ApiConfigService } from '@core/services';
 import { MediaItem } from '@features/media/models';
 import { MediaRepository } from './media.repository';
 
-/** HTTP implementation. TODO: enable when `/api/media` and file storage exist. */
+/** HTTP implementation against the endpoints documented in `.ai/API_CONTRACT.md`. */
 @Injectable()
 export class MediaHttpRepository extends HttpCollectionRepository<MediaItem> implements MediaRepository {
   constructor(http: HttpClient, config: ApiConfigService) {

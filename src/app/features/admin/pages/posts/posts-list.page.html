@@ -1,60 +1,165 @@
 <app-page-header title="Posts" subtitle="Create, edit and publish blog posts.">
-  <a mat-raised-button color="primary" routerLink="/admin/posts/new">New post</a>
+  <a mat-raised-button color="primary" routerLink="/admin/posts/new">
+    <mat-icon>add</mat-icon>
+    New post
+  </a>
 </app-page-header>
+
+@if (error$ | async; as error) {
+  <p class="error-banner" role="alert"><mat-icon>error_outline</mat-icon> {{ error }}</p>
+}
+
 <div class="toolbar">
-  <app-search-input placeholder="Search posts…" (search)="onSearch($event)"></app-search-input>
-</div>
-@if (loading$ | async) {
-  <p>Loading…</p>
-} @else {
-  @if (posts$ | async; as posts) {
-    @if (posts.length) {
-    <div class="bulk">
-      <mat-checkbox [checked]="allSelected(posts)" (change)="toggleAll(posts, $event.checked)">
-        Select all
-      </mat-checkbox>
-      <button mat-stroked-button color="warn" [disabled]="!selected.size" (click)="bulkDelete()">
-        Delete selected ({{ selected.size }})
-      </button>
-    </div>
-    <table>
-      <thead>
-        <tr>
-          <th></th>
-          <th>Title</th>
-          <th>Status</th>
-          <th>Published</th>
-          <th>Views</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (post of posts; track post.id) {
-          @if (matches(post)) {
-            <tr>
-              <td>
-                <mat-checkbox [checked]="selected.has(post.id)" (change)="toggle(post.id, $event.checked)" [attr.aria-label]="'Select ' + post.title">
-                </mat-checkbox>
-              </td>
-              <td><a [routerLink]="['/admin/posts/edit', post.id]">{{ post.title }}</a></td>
-              <td><app-status-badge [status]="post.status"></app-status-badge></td>
-              <td>{{ post.published_at | date: 'shortDate' }}</td>
-              <td>{{ post.views }}</td>
-              <td>
-                <a mat-icon-button [routerLink]="['/admin/posts/edit', post.id]" aria-label="Edit post">
-                  <mat-icon>edit</mat-icon>
-                </a>
-                <button mat-icon-button (click)="confirmDelete(post)" aria-label="Delete post">
-                  <mat-icon>delete</mat-icon>
-                </button>
-              </td>
-            </tr>
-          }
+  <app-search-input placeholder="Search title, excerpt or slug…" (search)="onSearch($event)"></app-search-input>
+  @if (view$ | async; as view) {
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Status</mat-label>
+      <mat-select [value]="view.status" (selectionChange)="onStatus($event.value)">
+        <mat-option value="">All statuses</mat-option>
+        <mat-option value="published">Published</mat-option>
+        <mat-option value="draft">Draft</mat-option>
+        <mat-option value="scheduled">Scheduled</mat-option>
+        <mat-option value="archived">Archived</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Category</mat-label>
+      <mat-select [value]="view.categoryId" (selectionChange)="onCategory($event.value)">
+        <mat-option value="">All categories</mat-option>
+        @for (category of view.categories; track category.id) {
+          <mat-option [value]="category.id">{{ category.name }}</mat-option>
         }
-      </tbody>
-    </table>
-  } @else {
-    <app-empty-state title="No posts yet" message="Create your first post to get started." actionLabel="New post"></app-empty-state>
+      </mat-select>
+    </mat-form-field>
+    @if (view.search || view.status || view.categoryId) {
+      <button mat-stroked-button type="button" (click)="clearFilters()">
+        <mat-icon>filter_alt_off</mat-icon> Clear
+      </button>
+    }
   }
+</div>
+
+@if (loading$ | async) {
+  <app-loading-spinner label="Loading posts…"></app-loading-spinner>
+} @else {
+  @if (view$ | async; as view) {
+    <p class="result-count">
+      Showing {{ view.rows.length }} of {{ view.total }} posts
+      @if (view.allCount) {
+        <span>· {{ view.publishedCount }} published</span>
+      }
+    </p>
+
+    @if (view.rows.length) {
+      <div class="bulkbar">
+        <mat-checkbox
+          [checked]="allSelected(view.rows)"
+          [indeterminate]="!allSelected(view.rows) && selected.size > 0"
+          (change)="toggleAll(view.rows, $event.checked)"
+          aria-label="Select all posts on this page">
+        </mat-checkbox>
+        <span class="bulk-label">{{ selected.size }} selected</span>
+        <button
+          mat-stroked-button
+          color="primary"
+          type="button"
+          [disabled]="!selected.size || busy"
+          (click)="bulkPublish(view)">
+          <mat-icon>publish</mat-icon> Publish selected
+        </button>
+        <button
+          mat-stroked-button
+          color="warn"
+          type="button"
+          [disabled]="!selected.size || busy"
+          (click)="bulkDelete(view)">
+          <mat-icon>delete</mat-icon> Delete selected
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" class="select-col"><span class="sr-only">Select</span></th>
+              <th scope="col">Post</th>
+              <th scope="col">Category</th>
+              <th scope="col">Status</th>
+              <th scope="col">Published</th>
+              <th scope="col" class="numeric">Views</th>
+              <th scope="col" class="action-col"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (post of view.rows; track post.id) {
+              <tr>
+                <td>
+                  <mat-checkbox
+                    [checked]="selected.has(post.id)"
+                    (change)="toggle(post.id, $event.checked)"
+                    [attr.aria-label]="'Select ' + post.title">
+                  </mat-checkbox>
+                </td>
+                <td>
+                  <div class="post-cell">
+                    @if (post.featured_image) {
+                      <img [src]="post.featured_image" [alt]="post.title" loading="lazy" />
+                    }
+                    <div>
+                      <a class="post-title" [routerLink]="['/admin/posts/edit', post.id]">{{ post.title }}</a>
+                      <span class="post-slug">/{{ post.slug }}</span>
+                    </div>
+                  </div>
+                </td>
+                <td>{{ categoryName(view.categories, post) }}</td>
+                <td><app-status-badge [status]="post.status"></app-status-badge></td>
+                <td>{{ post.published_at | date: 'mediumDate' }}</td>
+                <td class="numeric">{{ post.views | number }}</td>
+                <td>
+                  <button
+                    mat-icon-button
+                    type="button"
+                    [matMenuTriggerFor]="postMenu"
+                    [attr.aria-label]="'Actions for ' + post.title">
+                    <mat-icon>more_vert</mat-icon>
+                  </button>
+                  <mat-menu #postMenu="matMenu">
+                    <a mat-menu-item [routerLink]="['/admin/posts/edit', post.id]">
+                      <mat-icon>edit</mat-icon><span>Edit</span>
+                    </a>
+                    <a mat-menu-item [routerLink]="['/blog/post', post.slug]">
+                      <mat-icon>visibility</mat-icon><span>View post</span>
+                    </a>
+                    <button mat-menu-item type="button" [disabled]="busy" (click)="togglePublish(post)">
+                      <mat-icon>{{ post.is_published ? 'unpublished' : 'publish' }}</mat-icon>
+                      <span>{{ post.is_published ? 'Unpublish' : 'Publish' }}</span>
+                    </button>
+                    <button mat-menu-item type="button" [disabled]="busy" (click)="confirmDelete(post)">
+                      <mat-icon color="warn">delete</mat-icon><span>Delete</span>
+                    </button>
+                  </mat-menu>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <app-pagination
+        [page]="view.page"
+        [pageSize]="view.pageSize"
+        [total]="view.total"
+        (pageChange)="onPage($event, view.pageSize)"
+        (pageSizeChange)="onPage(1, $event)">
+      </app-pagination>
+    } @else {
+      <app-empty-state
+        [icon]="view.allCount ? 'search_off' : 'article'"
+        [title]="view.allCount ? 'No matching posts' : 'No posts yet'"
+        [message]="view.allCount ? 'Adjust the search or filters to see more results.' : 'Create your first post to get started.'"
+        [actionLabel]="view.allCount ? 'Clear filters' : 'New post'"
+        (action)="emptyAction(view.allCount > 0)">
+      </app-empty-state>
+    }
   }
 }

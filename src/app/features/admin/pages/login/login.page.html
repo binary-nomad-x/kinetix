@@ -1,17 +1,86 @@
-<div class="wrap">
-  <mat-card>
-    <h1>Admin sign in</h1>
-    <form [formGroup]="form" (ngSubmit)="submit()">
+<div class="login-wrap">
+  <mat-card class="login-card">
+    <div class="login-header">
+      <p class="brand">Kinetix</p>
+      <h1>Admin sign in</h1>
+      <p class="subtitle">Sign in to manage posts, comments, users, and settings.</p>
+    </div>
+
+    @if (serverError) {
+      <div class="server-error" role="alert" aria-live="polite">
+        <mat-icon aria-hidden="true">error</mat-icon>
+        <span>{{ serverError }}</span>
+      </div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="login-form" aria-label="Sign in form">
       <mat-form-field appearance="outline">
-        <mat-label>Email</mat-label>
-        <input matInput type="email" formControlName="email" autocomplete="email" />
+        <mat-label>Email address</mat-label>
+        <input
+          matInput
+          type="email"
+          formControlName="email"
+          autocomplete="email"
+          placeholder="you@example.com"
+          required
+          [attr.aria-invalid]="showError('email')"
+          aria-describedby="email-hint" />
+        <mat-icon matPrefix>mail</mat-icon>
+        <mat-hint id="email-hint">Use your admin account email.</mat-hint>
+        @if (showError('email')) {
+          <mat-error>{{ emailError }}</mat-error>
+        }
       </mat-form-field>
+
       <mat-form-field appearance="outline">
         <mat-label>Password</mat-label>
-        <input matInput type="password" formControlName="password" autocomplete="current-password" />
+        <input
+          matInput
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+          autocomplete="current-password"
+          placeholder="Enter your password"
+          required
+          [attr.aria-invalid]="showError('password')"
+          aria-describedby="password-hint" />
+        <mat-icon matPrefix>lock</mat-icon>
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          (click)="togglePasswordVisibility()"
+          [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+          [attr.aria-pressed]="showPassword">
+          <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        <mat-hint id="password-hint">Minimum 6 characters.</mat-hint>
+        @if (showError('password')) {
+          <mat-error>{{ passwordError }}</mat-error>
+        }
       </mat-form-field>
-      <button mat-raised-button color="primary" type="submit">Sign in</button>
+
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        class="submit-btn"
+        [disabled]="submitting || (loading$ | async)">
+        @if (submitting || (loading$ | async)) {
+          <mat-progress-spinner mode="indeterminate" diameter="18" aria-label="Signing in"></mat-progress-spinner>
+          <span>Signing in…</span>
+        } @else {
+          <span>Sign in</span>
+        }
+      </button>
     </form>
-    <p class="hint">Demo accounts: admin&#64;kinetix.test / admin123 · editor&#64;kinetix.test / editor123 · author&#64;kinetix.test / author123</p>
+
+    <div class="demo-accounts" aria-label="Demo accounts">
+      <p class="demo-title">Demo accounts</p>
+      <ul>
+        <li><code>admin&#64;kinetix.test</code> / <code>admin123</code></li>
+        <li><code>editor&#64;kinetix.test</code> / <code>editor123</code></li>
+        <li><code>author&#64;kinetix.test</code> / <code>author123</code></li>
+      </ul>
+    </div>
   </mat-card>
 </div>

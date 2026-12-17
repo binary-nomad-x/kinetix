@@ -1,5 +1,285 @@
-.post-detail { max-width: 800px; margin: 0 auto; }
-.hero { width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; }
-.content { white-space: pre-line; line-height: 1.75; margin: 2rem 0; }
-.meta, .author { color: #6b7280; }
-.notice { color: #2e7d32; }
+.post-detail {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 1.5rem;
+  color: #4b5563;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: #4338ca;
+}
+
+.back-link mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.post-header {
+  margin-bottom: 1.75rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4f46e5;
+}
+
+.eyebrow a {
+  text-decoration: none;
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin: 0 0 1.25rem;
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: #4b5563;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 0.85rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.views {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.views mat-icon {
+  font-size: 17px;
+  width: 17px;
+  height: 17px;
+}
+
+.hero-wrap {
+  margin: 0 0 2rem;
+}
+
+.hero {
+  display: block;
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+}
+
+.toc {
+  margin: 0 0 2rem;
+  padding: 1.1rem 1.35rem;
+  border: 1px solid #e0e7ff;
+  border-radius: 12px;
+  background: #eef2ff;
+}
+
+.toc-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4338ca;
+}
+
+.toc ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  columns: 2;
+  column-gap: 2rem;
+}
+
+.toc li {
+  margin: 0.2rem 0;
+  break-inside: avoid;
+  font-size: 0.88rem;
+}
+
+.toc li.toc-sub {
+  padding-left: 0.9rem;
+  font-size: 0.82rem;
+  color: #4b5563;
+}
+
+.toc a {
+  color: #312e81;
+  text-decoration: none;
+}
+
+.toc a:hover {
+  text-decoration: underline;
+}
+
+.content {
+  margin: 0 0 2.5rem;
+}
+
+.content-empty {
+  padding: 2rem;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  color: #6b7280;
+  text-align: center;
+}
+
+.post-footer {
+  display: grid;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.tags-label,
+.share-label,
+.author-label {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.share-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.share-row button,
+.share-row a {
+  min-height: 36px;
+  font-size: 0.8rem;
+}
+
+.share-row button mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  margin-right: 0.25rem;
+}
+
+.author-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1.15rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.author-avatar {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #e0e7ff;
+  color: #4338ca;
+}
+
+.author-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.author-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #111827;
+  text-decoration: none;
+}
+
+.author-name:hover {
+  color: #4338ca;
+}
+
+.author-note {
+  margin: 0.3rem 0 0;
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.comments-section {
+  margin: 2.5rem 0;
+}
+
+.section-title {
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
+}
+
+.not-found {
+  max-width: 520px;
+  margin: 4rem auto;
+  padding: 2rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.not-found-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: #94a3b8;
+}
+
+.not-found h1 {
+  font-size: 1.6rem;
+  margin: 0.5rem 0;
+}
+
+.not-found p {
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .toc ol {
+    columns: 1;
+  }
+
+  .meta-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .share-row {
+    gap: 0.35rem;
+  }
+}

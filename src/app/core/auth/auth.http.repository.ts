@@ -26,12 +26,12 @@ export class AuthHttpRepository implements AuthRepository {
   }
 
   logout(): Observable<void> {
-    // TODO: confirm whether the backend expects a body or just the Bearer header.
+    // Contract: POST /auth/logout with the Bearer header and an empty body.
     return this.http.post<void>(API.auth.logout, {});
   }
 
   refreshToken(): Observable<AuthResponse> {
-    // TODO: confirm whether the refresh token travels in the body or a cookie.
+    // Contract: POST /auth/refresh with { refresh_token } in the body.
     const refreshToken = localStorage.getItem(environment.refreshTokenStorageKey) ?? '';
     return this.http.post<AuthResponse>(API.auth.refresh, { refresh_token: refreshToken });
   }

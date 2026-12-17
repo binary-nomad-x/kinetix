@@ -8,7 +8,8 @@ import {
 } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { environment } from '@env/environment';
-import { API } from '@core/api';
+import { API, QueryParams } from '@core/api';
+import { queryCollection } from '@core/data';
 import { CORE_CONFIG } from '@core/core.config';
 import { Observable, of, timer, throwError } from 'rxjs';
 import { concatMap, map, shareReplay, tap } from 'rxjs/operators';
@@ -56,49 +57,27 @@ function failNow(status: number, message: string, errors?: Record<string, string
   );
 }
 
-/** Laravel-style paginated envelope with filtering, sorting and search. */
-function paginate(rows: Row[], params: URLSearchParams): HttpResponse<unknown> {
-  let result = [...rows];
-  const search = params.get('search')?.toLowerCase();
-  if (search) {
-    result = result.filter((row) =>
-      Object.values(row)
-        .map((value) => (typeof value === 'string' ? value : ''))
-        .join(' ')
-        .toLowerCase()
-        .includes(search),
-    );
-  }
-  for (const filter of ['status', 'category_id', 'tag_id', 'author_id', 'post_id']) {
-    const value = params.get(filter);
-    if (value) {
-      result = result.filter((row) => String(row[filter] ?? '') === value);
+/** Converts URL query parameters into the shared `QueryParams` shape. */
+function toQueryParams(params: URLSearchParams): QueryParams {
+  const query: QueryParams = {};
+  params.forEach((value, key) => {
+    if (value === '') return;
+    if (key === 'page' || key === 'per_page') {
+      query[key] = Number(value) || undefined;
+    } else if (key === 'is_published') {
+      if (value === 'true' || value === '1') query[key] = true;
+      else if (value === 'false' || value === '0') query[key] = false;
+    } else {
+      query[key] = value;
     }
-  }
-  const sort = params.get('sort');
-  if (sort) {
-    const order = params.get('order') === 'asc' ? 1 : -1;
-    result.sort((a, b) => String(a[sort] ?? '').localeCompare(String(b[sort] ?? '')) * order);
-  }
-  const perPage = Number(params.get('per_page') ?? 9);
-  const page = Math.max(1, Number(params.get('page') ?? 1));
-  const total = result.length;
-  const lastPage = Math.max(1, Math.ceil(total / perPage));
-  const start = (page - 1) * perPage;
-  return new HttpResponse({
-    status: 200,
-    body: {
-      data: result.slice(start, start + perPage),
-      meta: {
-        current_page: page,
-        per_page: perPage,
-        total,
-        last_page: lastPage,
-        from: total === 0 ? 0 : start + 1,
-        to: Math.min(start + perPage, total),
-      },
-    },
   });
+  return query;
+}
+
+/** Laravel-style paginated envelope using the shared query semantics. */
+function paginate(rows: Row[], params: URLSearchParams): HttpResponse<unknown> {
+  const result = queryCollection(rows, toQueryParams(params));
+  return new HttpResponse({ status: 200, body: result });
 }
 
 /** Builds the deterministic fake JWT used in mock mode. */
@@ -128,12 +107,15 @@ function validationErrors(resource: string, body: Row | null): Record<string, st
 }
 
 export const mockApiInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>, next) => {
-  if (!req.url.startsWith('/api/')) {
+  // Accept both relative `/api/...` URLs and absolute `https://host/api/...` URLs
+  // so mock and HTTP repositories can share the same endpoint constants.
+  const apiIndex = req.url.indexOf('/api/');
+  if (apiIndex < 0) {
     return next(req);
   }
   const http = inject(HttpClient);
   const method = req.method.toUpperCase();
-  const rawPath = req.url.slice('/api'.length);
+  const rawPath = req.url.slice(apiIndex + '/api'.length);
   const path = rawPath.split('?')[0];
   const params = new URLSearchParams(req.url.split('?')[1] ?? '');
   const body = (req.body ?? null) as Row | null;
@@ -219,6 +201,24 @@ export const mockApiInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>,
     });
   }
 
+  // --- Secondary lookup routes (used by HTTP repositories in mock mode) --------
+  const lookupPrefix = (endpoint: string): string => endpoint.replace(/^\//, '').replace(/\/$/, '');
+  const lookupRoutes: Array<{ prefix: string; resource: string; field: 'slug' | 'email' }> = [
+    { prefix: lookupPrefix(API.posts.bySlug('')), resource: 'posts', field: 'slug' },
+    { prefix: lookupPrefix(API.categories.bySlug('')), resource: 'categories', field: 'slug' },
+    { prefix: lookupPrefix(API.tags.bySlug('')), resource: 'tags', field: 'slug' },
+    { prefix: lookupPrefix(API.users.bySlug('')), resource: 'users', field: 'slug' },
+    { prefix: lookupPrefix(API.users.byEmail('')), resource: 'users', field: 'email' },
+  ];
+  for (const route of lookupRoutes) {
+    if (!path.startsWith(`${route.prefix}/`) || method !== 'GET') continue;
+    const value = decodeURIComponent(path.slice(route.prefix.length + 1)).toLowerCase();
+    return withCollection(route.resource, (rows) => {
+      const row = rows.find((item) => String(item[route.field]).toLowerCase() === value);
+      return row ? respond(row) : failNow(404, 'Not found');
+    });
+  }
+
   // --- Bulk actions ------------------------------------------------------------
   if (path === API.posts.bulkDelete && method === 'POST') {
     const ids = (body?.['ids'] ?? []) as string[];
@@ -282,6 +282,18 @@ export const mockApiInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>,
         return withCollection(resource, (rows) => {
           const row = rows.find((item) => String(item['id']) === id);
           return row ? respond(row) : failNow(404, 'Not found');
+        });
+      }
+      if (method === 'PATCH' && action === 'status') {
+        const status = String(body?.['status'] ?? '');
+        if (!status) return failNow(422, 'Validation failed', { status: ['A status is required.'] });
+        return withCollection(resource, (rows) => {
+          const updated = rows.map((row) =>
+            String(row['id']) === id ? { ...row, status, updated_at: new Date().toISOString() } : row,
+          );
+          db.set(resource, updated);
+          const saved = updated.find((row) => String(row['id']) === id);
+          return saved ? respond(saved) : failNow(404, 'Not found');
         });
       }
       if (method === 'PUT' || method === 'PATCH') {

@@ -1,14 +1,44 @@
-<mat-chip-set aria-label="Selected tags">
-  @for (tag of tags; track tag) {
-    <mat-chip (removed)="remove(tag)">
-      {{ tag }}
-      <button matChipRemove type="button" [attr.aria-label]="'Remove ' + tag">
-        <mat-icon>cancel</mat-icon>
-      </button>
-    </mat-chip>
+<div class="tag-input">
+  @if (tags.length) {
+    <mat-chip-set aria-label="Selected tags">
+      @for (tag of tags; track tag) {
+        <mat-chip (removed)="remove(tag)">
+          {{ tag }}
+          <button matChipRemove type="button" [attr.aria-label]="'Remove ' + tag">
+            <mat-icon>cancel</mat-icon>
+          </button>
+        </mat-chip>
+      }
+    </mat-chip-set>
   }
-</mat-chip-set>
-<mat-form-field appearance="outline" class="add-field">
-  <mat-label>{{ placeholder }}</mat-label>
-  <input matInput #tagInput (keydown.enter)="add(tagInput.value); tagInput.value = ''; $event.preventDefault()" />
-</mat-form-field>
+
+  <mat-form-field appearance="outline" class="add-field">
+    <mat-label>{{ label }}</mat-label>
+    <mat-icon matPrefix>label</mat-icon>
+    <input
+      matInput
+      #tagInput
+      [value]="draft"
+      [placeholder]="placeholder"
+      [attr.aria-invalid]="errorText || localError ? 'true' : null"
+      (input)="onInput(tagInput.value)"
+      (keydown)="onKeydown($event, tagInput)" />
+    <mat-hint>{{ hint }}</mat-hint>
+    @if (errorText) {
+      <mat-error>{{ errorText }}</mat-error>
+    } @else if (localError) {
+      <mat-error>{{ localError }}</mat-error>
+    }
+  </mat-form-field>
+
+  @if (filteredSuggestions.length) {
+    <div class="suggestions" aria-label="Tag suggestions">
+      <span class="suggestions-label">Suggestions:</span>
+      @for (suggestion of filteredSuggestions; track suggestion) {
+        <button mat-stroked-button type="button" class="suggestion" (click)="addSuggestion(suggestion)">
+          <mat-icon>add</mat-icon>{{ suggestion }}
+        </button>
+      }
+    </div>
+  }
+</div>

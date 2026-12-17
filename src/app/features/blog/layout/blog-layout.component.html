@@ -1,21 +1,54 @@
+<a class="skip-link" href="#blog-content">Skip to content</a>
+
 <div class="blog-shell" [class.dark]="(theme$ | async) === 'dark'">
   <mat-toolbar class="site-bar">
     <a class="brand" routerLink="/">{{ (settings$ | async)?.site_title || 'Kinetix' }}</a>
-    <nav aria-label="Main navigation">
-      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
-      <a routerLink="/blog" routerLinkActive="active">Blog</a>
-      <a routerLink="/blog/archive" routerLinkActive="active">Archives</a>
-      <a routerLink="/about" routerLinkActive="active">About</a>
-      <a routerLink="/contact" routerLinkActive="active">Contact</a>
+
+    <nav
+      class="nav"
+      id="blog-primary-nav"
+      aria-label="Primary navigation"
+      [class.open]="menuOpen">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+        (click)="closeMenu()">Home</a>
+      <a routerLink="/blog" routerLinkActive="active" (click)="closeMenu()">Blog</a>
+      <a routerLink="/blog/archive" routerLinkActive="active" (click)="closeMenu()">Archives</a>
+      <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About</a>
+      <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
     </nav>
-    <button mat-icon-button (click)="toggleTheme()" [attr.aria-label]="'Toggle colour theme'">
+
+    <span class="toolbar-spacer"></span>
+
+    <button
+      mat-icon-button
+      class="theme-toggle"
+      type="button"
+      [attr.aria-label]="(theme$ | async) === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+      (click)="toggleTheme()">
       <mat-icon>{{ (theme$ | async) === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
     </button>
+
     <a mat-stroked-button routerLink="/admin/login" class="admin-link">Admin</a>
+
+    <button
+      mat-icon-button
+      #menuToggle
+      class="menu-toggle"
+      type="button"
+      aria-controls="blog-primary-nav"
+      [attr.aria-expanded]="menuOpen"
+      [attr.aria-label]="menuOpen ? 'Close navigation menu' : 'Open navigation menu'"
+      (click)="toggleMenu()">
+      <mat-icon>{{ menuOpen ? 'close' : 'menu' }}</mat-icon>
+    </button>
   </mat-toolbar>
-  <main class="blog-main"><router-outlet></router-outlet></main>
+
+  <main id="blog-content" class="blog-main" tabindex="-1"><router-outlet></router-outlet></main>
+
   <footer class="site-footer">
-    <p>{{ (settings$ | async)?.tagline }}</p>
+    @if (settings$ | async; as settings) {
+      @if (settings.tagline) { <p class="tagline">{{ settings.tagline }}</p> }
+    }
     <nav aria-label="Footer navigation">
       <a routerLink="/privacy">Privacy</a>
       <a routerLink="/terms">Terms</a>

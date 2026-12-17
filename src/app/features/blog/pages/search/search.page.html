@@ -1,8 +1,25 @@
 <app-page-header title="Search" subtitle="Find a guide by title, topic or keyword."></app-page-header>
-<app-search-input (search)="onSearch($event)"></app-search-input>
+<div class="search-box">
+  <app-search-input [value]="initialQuery" placeholder="Search articles…" (search)="onSearch($event)"></app-search-input>
+</div>
 @if (page$ | async; as page) {
-  <app-post-list
-    [posts]="page.posts"
-    [emptyMessage]="initialQuery ? 'No matches for your query.' : 'Type a query to search.'">
-  </app-post-list>
+  @if (page.total) {
+    <p class="result-count">{{ page.total }} {{ page.total === 1 ? 'result' : 'results' }}</p>
+    <app-post-list [posts]="page.posts"></app-post-list>
+    <app-pagination
+      [page]="page.page"
+      [pageSize]="page.pageSize"
+      [total]="page.total"
+      (pageChange)="pages.setPage($event)"
+      (pageSizeChange)="pages.setPageSize($event)">
+    </app-pagination>
+  } @else {
+    <app-empty-state
+      icon="search_off"
+      title="No matches found"
+      [message]="initialQuery ? 'Try a different keyword or browse all posts.' : 'Type a query above to search the blog.'"
+      actionLabel="Browse all posts"
+      (action)="pages.setTerm('')">
+    </app-empty-state>
+  }
 }

@@ -1,12 +1,221 @@
-.blog-shell { min-height: 100vh; display: flex; flex-direction: column; }
-.site-bar { position: sticky; top: 0; z-index: 10; display: flex; gap: 1.5rem; }
-.brand { font-weight: 700; text-decoration: none; color: inherit; }
-nav { display: flex; gap: 1rem; flex: 1; }
-nav a { text-decoration: none; color: inherit; opacity: .8; }
-nav a.active { opacity: 1; text-decoration: underline; }
-.blog-main { flex: 1; width: min(1120px, 100%); margin: 0 auto; padding: 2rem 1rem; }
-.site-footer { padding: 2rem 1rem; background: #111827; color: #e5e7eb; }
-.site-footer nav { justify-content: center; margin-top: .5rem; }
-.blog-shell.dark { background: #111827; color: #e5e7eb; }
-.blog-shell.dark .site-bar { background: #1f2937; color: #e5e7eb; }
-.blog-shell.dark a { color: inherit; }
+:host {
+  display: block;
+}
+
+.blog-shell {
+  --blog-bg: var(--kx-bg);
+  --blog-surface: var(--kx-surface);
+  --blog-text: var(--kx-text);
+  --blog-muted: var(--kx-muted);
+  --blog-border: var(--kx-border);
+  --blog-primary: var(--kx-primary);
+  --blog-footer-bg: #111827;
+  --blog-footer-text: #e5e7eb;
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--blog-bg);
+  color: var(--blog-text);
+}
+
+.blog-shell.dark {
+  --blog-bg: #0b1220;
+  --blog-surface: #172033;
+  --blog-text: #e5e7eb;
+  --blog-muted: #cbd5e1;
+  --blog-border: #334155;
+  --blog-primary: #a5b4fc;
+  --blog-footer-bg: #0b1220;
+  --blog-footer-text: #e5e7eb;
+
+  color-scheme: dark;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0 0 8px 8px;
+  background: var(--blog-surface, var(--kx-surface));
+  color: var(--blog-text, var(--kx-text));
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+.site-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 64px;
+  padding-inline: clamp(0.75rem, 3vw, 1.5rem);
+  background: var(--blog-surface);
+  color: var(--blog-text);
+  box-shadow: 0 1px 0 var(--blog-border);
+}
+
+.brand {
+  flex: 0 0 auto;
+  color: inherit;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.brand:hover,
+.brand:focus-visible {
+  color: var(--blog-primary);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav a {
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  color: inherit;
+  font-size: 0.9rem;
+  opacity: 0.82;
+  text-decoration: none;
+}
+
+.nav a:hover,
+.nav a:focus-visible,
+.nav a.active {
+  opacity: 1;
+  background: color-mix(in srgb, var(--blog-primary) 14%, transparent);
+  text-decoration: none;
+}
+
+.nav a.active {
+  color: var(--blog-primary);
+  font-weight: 600;
+}
+
+.toolbar-spacer {
+  flex: 1 1 auto;
+}
+
+.admin-link {
+  flex: 0 0 auto;
+}
+
+.menu-toggle {
+  display: none;
+  flex: 0 0 auto;
+}
+
+.blog-main {
+  flex: 1;
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+.blog-main:focus {
+  outline: none;
+}
+
+.site-footer {
+  padding: 2rem 1rem;
+  background: var(--blog-footer-bg);
+  color: var(--blog-footer-text);
+  text-align: center;
+}
+
+.tagline {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.site-footer nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.site-footer nav a {
+  color: inherit;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.site-footer nav a:hover,
+.site-footer nav a:focus-visible {
+  text-decoration: underline;
+}
+
+/* Shared placeholders hard-code light-mode colours; scope the dark overrides here. */
+.blog-shell.dark ::ng-deep app-page-header .breadcrumbs,
+.blog-shell.dark ::ng-deep app-page-header p,
+.blog-shell.dark ::ng-deep app-empty-state .empty-state,
+.blog-shell.dark ::ng-deep app-loading-spinner .spinner {
+  color: var(--blog-muted);
+}
+
+.blog-shell.dark ::ng-deep app-empty-state h3 {
+  color: var(--blog-text);
+}
+
+@media (max-width: 760px) {
+  .site-bar {
+    flex-wrap: nowrap;
+  }
+
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15rem;
+    padding: 0.5rem clamp(0.75rem, 3vw, 1.5rem) 0.85rem;
+    background: var(--blog-surface);
+    border-bottom: 1px solid var(--blog-border);
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.12);
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  .nav a {
+    padding: 0.65rem 0.75rem;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand {
+    font-size: 1rem;
+  }
+
+  .site-bar {
+    gap: 0.35rem;
+  }
+
+  .admin-link {
+    font-size: 0.75rem;
+  }
+}

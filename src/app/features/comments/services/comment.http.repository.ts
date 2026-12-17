@@ -6,7 +6,7 @@ import { ApiConfigService } from '@core/services';
 import { Comment, CommentStatus } from '@features/comments/models';
 import { CommentRepository } from './comment.repository';
 
-/** HTTP implementation. TODO: enable when `/api/comments` exists. */
+/** HTTP implementation against the endpoints documented in `.ai/API_CONTRACT.md`. */
 @Injectable()
 export class CommentHttpRepository
   extends HttpCollectionRepository<Comment>

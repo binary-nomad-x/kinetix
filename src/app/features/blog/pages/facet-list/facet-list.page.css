@@ -1,2 +1,28 @@
 app-post-list { display: block; margin-top: 1.5rem; }
 a { text-decoration: none; }
+
+.facets {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.facets a.active {
+  background: #e0e7ff;
+  color: #3730a3;
+  font-weight: 600;
+}
+
+.count {
+  margin-left: 0.25rem;
+  opacity: 0.75;
+  font-size: 0.75rem;
+}
+
+.result-count {
+  margin: 1rem 0 0;
+  color: #6b7280;
+  font-size: 0.875rem;
+}

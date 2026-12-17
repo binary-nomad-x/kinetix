@@ -1,31 +1,120 @@
-@if (post$ | async; as post) {
-  <article class="post-detail">
-    <a routerLink="/blog" (click)="clearFilters()">← All posts</a>
-    <h1>{{ post.title }}</h1>
-    <app-post-meta [post]="post"></app-post-meta>
-    @if (post.featuredImage) {
-      <img class="hero" [src]="post.featuredImage" [alt]="post.title" />
-    }
-    <div class="content">{{ post.description }}</div>
-    <mat-chip-set aria-label="Tags">
-      @for (tag of post.tags; track tag.slug) {
-        <a mat-chip [routerLink]="['/blog/tag', tag.slug]">{{ tag.name }}</a>
+@if (state$ | async; as state) {
+  @if (state.loading) {
+    <app-loading-spinner label="Loading post…"></app-loading-spinner>
+  } @else {
+    @if (state.post; as post) {
+    <article class="post-detail">
+      <a class="back-link" routerLink="/blog" (click)="clearFilters()">
+        <mat-icon aria-hidden="true">arrow_back</mat-icon>
+        <span>All posts</span>
+      </a>
+
+      <header class="post-header">
+        <p class="eyebrow">
+          <a [routerLink]="['/blog/category', post.categorySlug]">{{ post.categoryName }}</a>
+        </p>
+        <h1>{{ post.title }}</h1>
+        <p class="lead">{{ post.excerpt }}</p>
+        <div class="meta-row">
+          <app-post-meta [post]="post"></app-post-meta>
+          <span class="views" aria-label="Views">
+            <mat-icon aria-hidden="true">visibility</mat-icon>{{ post.views | number }}
+          </span>
+        </div>
+      </header>
+
+      @if (post.featuredImage) {
+        <figure class="hero-wrap">
+          <img class="hero" [src]="post.featuredImage" [alt]="post.title" loading="eager" />
+        </figure>
       }
-    </mat-chip-set>
-    <p class="author">
-      Written by <a [routerLink]="['/blog/author', post.authorSlug]">{{ post.authorName }}</a>
-    </p>
-    @if (comments$ | async; as comments) {
-      <app-comment-list [comments]="comments"></app-comment-list>
-      <app-comment-form (submitComment)="addComment(post.id, $event)"></app-comment-form>
-      @if (submitted) {
-        <p class="notice">Your comment is awaiting moderation.</p>
+
+      @if (article$ | async; as article) {
+        @if (article.toc.length > 2) {
+          <nav class="toc" aria-label="Table of contents">
+            <p class="toc-title">On this page</p>
+            <ol>
+              @for (heading of article.toc; track heading.id) {
+                <li [class.toc-sub]="heading.level === 3">
+                  <a [href]="'#' + heading.id">{{ heading.text }}</a>
+                </li>
+              }
+            </ol>
+          </nav>
+        }
+
+        @if (article.html) {
+          <div class="content rich-content" [innerHTML]="article.html"></div>
+        } @else {
+          <p class="content-empty">This post has no content yet.</p>
+        }
       }
+
+      <footer class="post-footer">
+        @if (post.tags.length) {
+          <div class="tags-block">
+            <span class="tags-label">Tags</span>
+            <mat-chip-set aria-label="Tags">
+              @for (tag of post.tags; track tag.slug) {
+                <a mat-chip [routerLink]="['/blog/tag', tag.slug]">{{ tag.name }}</a>
+              }
+            </mat-chip-set>
+          </div>
+        }
+
+        <div class="share-row" aria-label="Share this post">
+          <span class="share-label">Share</span>
+          <a mat-stroked-button [href]="shareUrl('x', post)" target="_blank" rel="noopener noreferrer">X</a>
+          <a mat-stroked-button [href]="shareUrl('linkedin', post)" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a mat-stroked-button [href]="shareUrl('facebook', post)" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <button mat-stroked-button type="button" (click)="copyLink()">
+            <mat-icon>link</mat-icon>Copy link
+          </button>
+        </div>
+
+        <div class="author-card">
+          <div class="author-avatar" aria-hidden="true">
+            @if (post.authorAvatar) {
+              <img [src]="post.authorAvatar" [alt]="post.authorName" loading="lazy" />
+            } @else {
+              <mat-icon>person</mat-icon>
+            }
+          </div>
+          <div class="author-body">
+            <p class="author-label">Written by</p>
+            <a class="author-name" [routerLink]="['/blog/author', post.authorSlug]">{{ post.authorName }}</a>
+            <p class="author-note">Read more from this author and explore related guides.</p>
+          </div>
+        </div>
+      </footer>
+
+      <section class="comments-section" aria-labelledby="comments-heading">
+        @if (comments$ | async; as comments) {
+          <h2 id="comments-heading" class="section-title">Discussion ({{ comments.length }})</h2>
+          <app-comment-list [comments]="comments"></app-comment-list>
+        } @else {
+          <h2 id="comments-heading" class="section-title">Discussion</h2>
+        }
+        <app-comment-form [submitting]="submittingComment" (submitComment)="addComment(post.id, $event)"></app-comment-form>
+        @if (commentError) {
+          <p class="error-banner" role="alert">{{ commentError }}</p>
+        }
+        @if (submitted) {
+          <p class="success-banner" role="status">Your comment was submitted and is awaiting moderation.</p>
+        }
+      </section>
+
+      @if (related$ | async; as related) {
+        <app-related-posts [posts]="related"></app-related-posts>
+      }
+    </article>
+    } @else {
+    <section class="not-found">
+      <mat-icon class="not-found-icon" aria-hidden="true">article</mat-icon>
+      <h1>Post not found</h1>
+      <p>This post may have been unpublished, moved, or the link may be incorrect.</p>
+      <a mat-raised-button color="primary" routerLink="/blog">Browse posts</a>
+    </section>
     }
-    @if (related$ | async; as related) {
-      <app-related-posts [posts]="related"></app-related-posts>
-    }
-  </article>
-} @else {
-  <app-loading-spinner label="Loading post…"></app-loading-spinner>
+  }
 }

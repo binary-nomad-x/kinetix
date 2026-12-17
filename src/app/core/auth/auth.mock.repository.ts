@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { Observable, defer, map, of, timer } from 'rxjs';
+import { Observable, defer, map, throwError, timer } from 'rxjs';
 import { CORE_CONFIG } from '@core/core.config';
 import { environment } from '@env/environment';
 import { UserRepository } from '@features/users/services/user.repository';
@@ -84,17 +84,13 @@ export class AuthMockRepository implements AuthRepository {
   }
 
   refreshToken(): Observable<AuthResponse> {
-    // The mock layer has no persistent refresh token; callers re-authenticate.
-    return of({
-      access_token: '',
-      token_type: 'Bearer',
-      expires_in: 0,
-      user: null as unknown as User,
-    });
+    // Mock mode has no persisted refresh token; the real repository handles it.
+    return throwError(() => new Error('Token refresh is available only with the REST API.'));
   }
 
   me(): Observable<User> {
-    throw new Error('Mock `me` is resolved by AuthService from the stored user profile.');
+    // AuthService resolves the mock profile from storage and never calls `me`.
+    return throwError(() => new Error('Mock sessions are hydrated from the stored user profile.'));
   }
 
   forgotPassword(_email: string): Observable<void> {

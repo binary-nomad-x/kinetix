@@ -7,6 +7,8 @@ import { ApiConfigService } from '@core/services';
 /**
  * Base for HTTP repositories. Endpoints follow `API` constants; the resource
  * name doubles as the API path segment (e.g. `posts` → `/posts`).
+ * List responses may be either a plain array or a Laravel-style paginated
+ * envelope (`{ data, meta }`); both are unwrapped to an array.
  */
 export abstract class HttpCollectionRepository<T extends { id: string }> {
   protected constructor(
@@ -31,9 +33,12 @@ export abstract class HttpCollectionRepository<T extends { id: string }> {
     return httpParams;
   }
 
-  /** GET /api/<resource> (plain array fallback). */
-  protected getAll(): Observable<T[]> {
-    return this.http.get<T[]>(this.baseUrl);
+  /** GET /api/<resource> (unwraps an array or paginated envelope). */
+  protected getAll(params: QueryParams = {}): Observable<T[]> {
+    const options = Object.keys(params).length ? { params: this.toParams(params) } : {};
+    return this.http
+      .get<T[] | PaginatedResponse<T>>(this.baseUrl, options)
+      .pipe(map((response) => (Array.isArray(response) ? response : response.data)));
   }
 
   /** GET /api/<resource>?page=…&per_page=… (paginated envelope). */

@@ -38,7 +38,11 @@ export class PostListPage {
   constructor() {
     const facet = this.route.snapshot.data['facet'] as BlogFacet | undefined;
     const value = this.route.snapshot.paramMap.get(facet ?? '') ?? '';
-    if (facet && value) this.pages.setFacet(facet, value);
+    if (facet && value) {
+      this.pages.setFacet(facet, value);
+    } else {
+      this.pages.reset();
+    }
   }
 
   /** Applies a search term from the debounced input. */

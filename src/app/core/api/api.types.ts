@@ -4,17 +4,20 @@ export interface ApiResponse<T> {
   message?: string;
 }
 
+/** Pagination metadata returned by Laravel-style list endpoints. */
+export interface PaginationMeta {
+  current_page: number;
+  per_page: number;
+  total: number;
+  last_page: number;
+  from: number;
+  to: number;
+}
+
 /** Laravel-style paginated list envelope. */
 export interface PaginatedResponse<T> {
   data: T[];
-  meta: {
-    current_page: number;
-    per_page: number;
-    total: number;
-    last_page: number;
-    from: number;
-    to: number;
-  };
+  meta: PaginationMeta;
   links?: { first?: string; last?: string; prev?: string; next?: string };
 }
 
@@ -27,17 +30,39 @@ export interface ApiError {
   code?: string;
 }
 
-/** Query parameters accepted by list endpoints. */
+/**
+ * Wire error bodies supported by `normalizeApiError`. Both the flat Laravel
+ * shape (`{ message, errors }`) and the nested contract shape
+ * (`{ error: { message, details } }`) are accepted.
+ */
+export interface ApiErrorResponse {
+  message?: string;
+  errors?: Record<string, string[]>;
+  code?: string;
+  error?: {
+    message?: string;
+    code?: string;
+    details?: Record<string, string[]>;
+    errors?: Record<string, string[]>;
+  };
+}
+
+/** Query parameters accepted by list endpoints (mirrors REST query strings). */
 export interface QueryParams {
   page?: number;
   per_page?: number;
   search?: string;
+  /** Alias some backends use for `search`. */
+  q?: string;
   sort?: string;
   order?: 'asc' | 'desc';
   status?: string;
+  is_published?: boolean;
+  slug?: string;
   category_id?: string;
   tag_id?: string;
   author_id?: string;
+  post_id?: string;
   [key: string]: string | number | boolean | undefined;
 }
 

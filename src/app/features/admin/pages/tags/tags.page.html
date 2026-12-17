@@ -1,31 +1,168 @@
-<app-page-header title="Tags" subtitle="Labels used to filter and cross-link posts."></app-page-header>
-<form [formGroup]="form" (ngSubmit)="create()">
-  <mat-form-field appearance="outline">
-    <mat-label>Name</mat-label>
-    <input matInput formControlName="name" />
-  </mat-form-field>
-  <mat-form-field appearance="outline">
-    <mat-label>Slug</mat-label>
-    <input matInput formControlName="slug" />
-  </mat-form-field>
-  <button mat-raised-button color="primary" type="submit">Add tag</button>
-</form>
-<table>
-  <thead>
-    <tr><th>Name</th><th>Slug</th><th>Posts</th><th></th></tr>
-  </thead>
-  <tbody>
-    @for (tag of tags$ | async; track tag.id) {
-      <tr>
-        <td>{{ tag.name }}</td>
-        <td>{{ tag.slug }}</td>
-        <td>{{ tag.post_count }}</td>
-        <td>
-          <button mat-icon-button (click)="confirmDelete(tag)" aria-label="Delete tag">
-            <mat-icon>delete</mat-icon>
-          </button>
-        </td>
-      </tr>
-    }
-  </tbody>
-</table>
+<app-page-header title="Tags" subtitle="Labels used to filter and cross-link posts.">
+  <button mat-stroked-button type="button" (click)="startCreate()" [disabled]="saving">New tag</button>
+</app-page-header>
+
+@if (vm$ | async; as vm) {
+  <section class="stats" aria-label="Tag summary">
+    <app-stat-card label="Tags" [value]="vm.allTotal" icon="label" tone="primary"></app-stat-card>
+    <app-stat-card label="Posts tagged" [value]="vm.totalPosts" icon="article" tone="info"></app-stat-card>
+  </section>
+
+  @if (vm.error) {
+    <div class="error-banner" role="alert">
+      <mat-icon aria-hidden="true">error_outline</mat-icon>
+      <span>Could not load tags: {{ vm.error }}</span>
+      <button mat-button type="button" (click)="retry()">Retry</button>
+    </div>
+  }
+
+  <form
+    class="editor-card"
+    [formGroup]="form"
+    (ngSubmit)="save()"
+    novalidate
+    [attr.aria-label]="editingId ? 'Edit tag' : 'New tag'">
+    <div class="editor-heading">
+      <h2 id="tag-form-heading">{{ editingId ? 'Edit tag' : 'Add tag' }}</h2>
+      @if (editingId) {
+        <button mat-button type="button" (click)="startCreate()" [disabled]="saving">Cancel edit</button>
+      }
+    </div>
+
+    <div class="field-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Name</mat-label>
+        <input matInput formControlName="name" placeholder="e.g. Angular" autocomplete="off" />
+        <mat-hint>A short label that readers will recognise.</mat-hint>
+        @if (showError(form.controls.name)) {
+          <mat-error>A tag name is required.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>URL slug</mat-label>
+        <input matInput formControlName="slug" placeholder="angular" autocomplete="off" (input)="onSlugInput()" />
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          matTooltip="Generate from name"
+          aria-label="Generate slug from name"
+          (click)="generateSlug()">
+          <mat-icon>auto_fix_high</mat-icon>
+        </button>
+        <mat-hint>Lowercase letters, numbers and hyphens. Used in filter URLs.</mat-hint>
+        @if (showError(form.controls.slug)) {
+          <mat-error>{{ slugError }}</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit" [disabled]="saving || deletingId !== null">
+        @if (saving) { <mat-icon>hourglass_top</mat-icon> }
+        {{ saving ? 'Saving…' : editingId ? 'Save changes' : 'Add tag' }}
+      </button>
+      @if (editingId) {
+        <button mat-button type="button" (click)="startCreate()" [disabled]="saving">Cancel</button>
+      }
+    </div>
+  </form>
+
+  <div class="toolbar">
+    <app-search-input
+      placeholder="Search tags…"
+      ariaLabel="Search tags"
+      [value]="vm.search"
+      (search)="onSearch($event)">
+    </app-search-input>
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Post count</mat-label>
+      <mat-select [value]="vm.status" (selectionChange)="onStatusFilter($event.value)">
+        <mat-option value="all">All tags</mat-option>
+        <mat-option value="with-posts">With posts</mat-option>
+        <mat-option value="no-posts">No posts</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  @if (vm.loading && !vm.allTotal) {
+    <app-loading-spinner label="Loading tags…"></app-loading-spinner>
+  } @else if (vm.error && vm.allTotal === 0) {
+    <p class="retry-hint">Tags could not be loaded. Use Retry above to try again.</p>
+  } @else if (vm.allTotal === 0) {
+    <app-empty-state
+      icon="label"
+      title="No tags yet"
+      message="Add your first tag using the form above."
+      actionLabel="New tag"
+      (action)="startCreate()">
+    </app-empty-state>
+  } @else if (vm.total === 0) {
+    <app-empty-state
+      icon="search"
+      title="No matching tags"
+      message="Try another search or clear the filters."
+      actionLabel="Clear filters"
+      (action)="clearFilters()">
+    </app-empty-state>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Slug</th>
+            <th scope="col">Posts</th>
+            <th scope="col">Created</th>
+            <th scope="col" class="actions-cell">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (tag of vm.items; track tag.id) {
+            <tr [class.selected]="tag.id === editingId">
+              <td><span class="row-title">{{ tag.name }}</span></td>
+              <td><code>{{ tag.slug }}</code></td>
+              <td>
+                <span class="count-badge">{{ tag.post_count }} {{ tag.post_count === 1 ? 'post' : 'posts' }}</span>
+              </td>
+              <td>{{ tag.created_at | date: 'shortDate' }}</td>
+              <td class="actions-cell">
+                <button
+                  mat-icon-button
+                  type="button"
+                  matTooltip="Edit tag"
+                  [attr.aria-label]="'Edit ' + tag.name"
+                  [disabled]="saving || deletingId !== null"
+                  (click)="startEdit(tag)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button
+                  mat-icon-button
+                  type="button"
+                  color="warn"
+                  matTooltip="Delete tag"
+                  [attr.aria-label]="'Delete ' + tag.name"
+                  [disabled]="saving || deletingId !== null"
+                  (click)="confirmDelete(tag)">
+                  @if (deletingId === tag.id) {
+                    <mat-icon>hourglass_top</mat-icon>
+                  } @else {
+                    <mat-icon>delete</mat-icon>
+                  }
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <app-pagination
+      [page]="vm.page"
+      [pageSize]="vm.pageSize"
+      [total]="vm.total"
+      (pageChange)="onPage($event)"
+      (pageSizeChange)="onPageSize($event)">
+    </app-pagination>
+  }
+}

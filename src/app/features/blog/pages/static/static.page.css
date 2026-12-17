@@ -1,1 +1,37 @@
-.body { max-width: 720px; line-height: 1.7; }
+:host {
+  display: block;
+}
+
+.static-content {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.body {
+  color: var(--blog-muted, var(--kx-muted));
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.body p {
+  margin: 0;
+}
+
+.newsletter-panel {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  border: 1px solid var(--blog-border, var(--kx-border));
+  border-radius: var(--kx-radius, 12px);
+  background: var(--blog-surface, var(--kx-surface));
+  color: var(--blog-text, var(--kx-text));
+}
+
+@media (max-width: 600px) {
+  .body {
+    font-size: 1rem;
+  }
+
+  .newsletter-panel {
+    padding: 1rem;
+  }
+}

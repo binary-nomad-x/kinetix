@@ -1,9 +1,188 @@
-<h1>Dashboard</h1>
-<div class="grid">
-  <app-stat-card label="Posts" [value]="(posts$ | async)?.length || 0" icon="article"></app-stat-card>
-  <app-stat-card label="Comments" [value]="(comments$ | async)?.length || 0" icon="comment"></app-stat-card>
-  <app-stat-card label="Categories" [value]="(categories$ | async)?.length || 0" icon="category"></app-stat-card>
-  <app-stat-card label="Tags" [value]="(tags$ | async)?.length || 0" icon="label"></app-stat-card>
-  <app-stat-card label="Users" [value]="(users$ | async)?.length || 0" icon="people"></app-stat-card>
-  <app-stat-card label="Media" [value]="(media$ | async)?.length || 0" icon="image"></app-stat-card>
-</div>
+<app-page-header
+  title="Dashboard"
+  subtitle="A quick view of publishing, engagement and moderation across Kinetix.">
+  <a mat-flat-button color="primary" routerLink="/admin/posts/new">
+    <mat-icon>add</mat-icon>
+    New post
+  </a>
+</app-page-header>
+
+@if (error$ | async; as error) {
+  <p class="error-banner" role="alert"><mat-icon>error_outline</mat-icon> {{ error }}</p>
+}
+
+@if (loading$ | async) {
+  <app-loading-spinner label="Loading dashboard…"></app-loading-spinner>
+} @else {
+  @if (vm$ | async; as vm) {
+  <section class="stats" aria-label="Key metrics">
+    <app-stat-card
+      label="Published posts"
+      [value]="vm.metrics.publishedPosts"
+      icon="article"
+      tone="primary"
+      [trend]="vm.metrics.postsThisMonth + ' published this month'"
+      [trendDirection]="vm.metrics.postsThisMonth > 0 ? 'up' : 'neutral'"
+      [hint]="vm.metrics.totalPosts + ' posts in total'">
+    </app-stat-card>
+    <app-stat-card
+      label="Drafts & scheduled"
+      [value]="vm.metrics.draftPosts + vm.metrics.scheduledPosts"
+      icon="edit_note"
+      tone="info"
+      [hint]="vm.metrics.draftPosts + ' drafts · ' + vm.metrics.scheduledPosts + ' scheduled'">
+    </app-stat-card>
+    <app-stat-card
+      label="Total views"
+      [value]="vm.metrics.totalViews"
+      icon="visibility"
+      tone="success"
+      [hint]="'Across ' + vm.metrics.publishedPosts + ' published posts'">
+    </app-stat-card>
+    <app-stat-card
+      label="Comments"
+      [value]="vm.metrics.totalComments"
+      icon="comment"
+      tone="warning"
+      [trend]="vm.metrics.pendingComments + ' awaiting review'"
+      [trendDirection]="vm.metrics.pendingComments > 0 ? 'down' : 'up'"
+      [hint]="vm.metrics.approvalRate + '% approval rate'">
+    </app-stat-card>
+  </section>
+
+  <section class="charts" aria-label="Analytics">
+    <article class="chart-card wide">
+      <header class="chart-header">
+        <div>
+          <h2>Publishing activity</h2>
+          <p>Published posts over the last six months.</p>
+        </div>
+        <mat-icon aria-hidden="true">calendar_month</mat-icon>
+      </header>
+      @if (vm.hasActivity) {
+        <div class="chart-box">
+          <canvas
+            baseChart
+            type="bar"
+            [data]="vm.publishingChart"
+            [options]="barOptions"
+            aria-label="Bar chart of published posts by month"
+            role="img">
+          </canvas>
+        </div>
+      } @else {
+        <app-empty-state
+          icon="bar_chart"
+          title="No publishing activity yet"
+          message="Publish a post to start tracking activity over time.">
+        </app-empty-state>
+      }
+    </article>
+
+    <article class="chart-card wide">
+      <header class="chart-header">
+        <div>
+          <h2>Engagement trend</h2>
+          <p>Views and comments by publication month.</p>
+        </div>
+        <mat-icon aria-hidden="true">trending_up</mat-icon>
+      </header>
+      @if (vm.hasActivity) {
+        <div class="chart-box">
+          <canvas
+            baseChart
+            type="line"
+            [data]="vm.engagementChart"
+            [options]="lineOptions"
+            aria-label="Line chart of views and comments by month"
+            role="img">
+          </canvas>
+        </div>
+      } @else {
+        <app-empty-state
+          icon="show_chart"
+          title="No engagement data yet"
+          message="Once readers view and comment on posts, the trend will appear here.">
+        </app-empty-state>
+      }
+    </article>
+
+    <article class="chart-card">
+      <header class="chart-header">
+        <div>
+          <h2>Categories</h2>
+          <p>Published posts per category.</p>
+        </div>
+        <mat-icon aria-hidden="true">category</mat-icon>
+      </header>
+      @if (vm.hasCategories) {
+        <div class="chart-box doughnut">
+          <canvas
+            baseChart
+            type="doughnut"
+            [data]="vm.categoryChart"
+            [options]="doughnutOptions"
+            aria-label="Doughnut chart of published posts by category"
+            role="img">
+          </canvas>
+        </div>
+      } @else {
+        <app-empty-state
+          icon="category"
+          title="No category data"
+          message="Assign a category to a published post to see the distribution.">
+        </app-empty-state>
+      }
+    </article>
+
+    <article class="chart-card">
+      <header class="chart-header">
+        <div>
+          <h2>Comment moderation</h2>
+          <p>Current comment statuses.</p>
+        </div>
+        <mat-icon aria-hidden="true">forum</mat-icon>
+      </header>
+      @if (vm.metrics.totalComments) {
+        <div class="chart-box doughnut">
+          <canvas
+            baseChart
+            type="doughnut"
+            [data]="vm.moderationChart"
+            [options]="doughnutOptions"
+            aria-label="Doughnut chart of comment moderation statuses"
+            role="img">
+          </canvas>
+        </div>
+      } @else {
+        <app-empty-state
+          icon="comment"
+          title="No comments yet"
+          message="Moderation stats will appear as readers join the discussion.">
+        </app-empty-state>
+      }
+    </article>
+  </section>
+
+  <section class="quick-actions" aria-labelledby="quick-actions-heading">
+    <h2 id="quick-actions-heading">Quick actions</h2>
+    <div class="action-grid">
+      <a mat-stroked-button routerLink="/admin/posts">
+        <mat-icon>list_alt</mat-icon> Manage posts
+      </a>
+      <a mat-stroked-button routerLink="/admin/comments">
+        <mat-icon>rate_review</mat-icon> Review comments
+        @if (vm.metrics.pendingComments) {
+          <span class="action-count">{{ vm.metrics.pendingComments }}</span>
+        }
+      </a>
+      <a mat-stroked-button routerLink="/admin/media">
+        <mat-icon>photo_library</mat-icon> Media library
+      </a>
+      <a mat-stroked-button routerLink="/admin/settings">
+        <mat-icon>settings</mat-icon> Site settings
+      </a>
+    </div>
+  </section>
+  }
+}

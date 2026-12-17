@@ -1,0 +1,107 @@
+.login-wrap {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+}
+
+.login-card {
+  width: min(440px, 100%);
+  padding: 1.5rem;
+  border-radius: 16px;
+}
+
+.login-header {
+  margin-bottom: 1rem;
+}
+
+.brand {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  color: #1d4ed8;
+  letter-spacing: 0.02em;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: #111827;
+}
+
+.subtitle {
+  margin: 0.5rem 0 0;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+.server-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.server-error mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+}
+
+.login-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.submit-btn {
+  min-height: 44px;
+  margin-top: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.demo-accounts {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.demo-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.demo-accounts ul {
+  margin: 0;
+  padding-left: 1rem;
+  color: #4b5563;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.demo-accounts code {
+  font-size: 0.8rem;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 1.1rem;
+  }
+}

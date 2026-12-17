@@ -1,39 +1,32 @@
 import { inject, Injectable } from '@angular/core';
-import { MatSnackBar, MatSnackBarConfig } from '@angular/material/snack-bar';
+import { ToastOptions } from '@shared/models';
+import { ToastService } from './toast.service';
 
-/** Centralised snackbar notifications for success, error, warning, and info. */
+/**
+ * Backwards-compatible notification facade over the unified `ToastService`.
+ * New code can inject either service; both render the same toast UI.
+ */
 @Injectable({ providedIn: 'root' })
 export class NotificationService {
-  private readonly snackBar = inject(MatSnackBar);
-
-  private show(message: string, kind: string, action: string): void {
-    const config: MatSnackBarConfig = {
-      duration: 3500,
-      horizontalPosition: 'end',
-      verticalPosition: 'top',
-      panelClass: ['custom-snackbar', `snackbar-${kind}`],
-      politeness: 'polite',
-    };
-    this.snackBar.open(message, action, config);
-  }
+  private readonly toast = inject(ToastService);
 
   /** Shows a success notification. */
-  success(message: string, action = 'Close'): void {
-    this.show(message, 'success', action);
+  success(message: string, options?: ToastOptions): void {
+    this.toast.success(message, options);
   }
 
   /** Shows an error notification. */
-  error(message: string, action = 'Dismiss'): void {
-    this.show(message, 'error', action);
+  error(message: string, options?: ToastOptions): void {
+    this.toast.error(message, options);
   }
 
   /** Shows a warning notification. */
-  warning(message: string, action = 'Close'): void {
-    this.show(message, 'warning', action);
+  warning(message: string, options?: ToastOptions): void {
+    this.toast.warning(message, options);
   }
 
   /** Shows an informational notification. */
-  info(message: string, action = 'Close'): void {
-    this.show(message, 'info', action);
+  info(message: string, options?: ToastOptions): void {
+    this.toast.info(message, options);
   }
 }

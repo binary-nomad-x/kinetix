@@ -1,9 +1,25 @@
-@if (posts.length) {
-  <div class="post-grid">
-    @for (post of posts; track post.id) {
-      <app-post-card [post]="post"></app-post-card>
+@if (loading && !posts.length) {
+  <app-loading-spinner label="Loading posts…"></app-loading-spinner>
+} @else if (posts.length) {
+  <section class="post-list" [attr.aria-label]="heading">
+    <h2 class="sr-only">{{ heading }}</h2>
+    <div class="post-grid">
+      @for (post of posts; track post.id) {
+        <article class="post-grid-item">
+          <app-post-card [post]="post"></app-post-card>
+        </article>
+      }
+    </div>
+    @if (loading) {
+      <div class="loading-more">
+        <app-loading-spinner [diameter]="28" label="Loading more posts…"></app-loading-spinner>
+      </div>
     }
-  </div>
+  </section>
 } @else {
-  <p class="empty">{{ emptyMessage }}</p>
+  <app-empty-state
+    icon="article"
+    title="No posts to show"
+    [message]="emptyMessage">
+  </app-empty-state>
 }

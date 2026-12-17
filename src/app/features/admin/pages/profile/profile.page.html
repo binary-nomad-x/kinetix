@@ -1,14 +1,90 @@
-<app-page-header title="Profile" subtitle="Your mock account details."></app-page-header>
-@if (user$ | async; as user) {
-  <mat-card>
-    <dl>
-      <dt>Name</dt><dd>{{ user.name }}</dd>
-      <dt>Email</dt><dd>{{ user.email }}</dd>
-      <dt>Role</dt><dd>{{ user.role }}</dd>
-      <dt>Status</dt><dd>{{ user.status }}</dd>
-      <dt>Joined</dt><dd>{{ user.created_at | date: 'mediumDate' }}</dd>
-    </dl>
-  </mat-card>
-} @else {
-  <p>Signed out.</p>
+<app-page-header title="Profile" subtitle="Your account details and access information.">
+  <a mat-stroked-button routerLink="/admin/settings">
+    <mat-icon>settings</mat-icon>
+    Site settings
+  </a>
+</app-page-header>
+
+@if (vm$ | async; as vm) {
+  @if (vm.loading) {
+    <mat-progress-bar mode="indeterminate" aria-label="Loading profile"></mat-progress-bar>
+  }
+
+  @if (vm.error) {
+    <div class="error-banner" role="alert">
+      <span>{{ vm.error }}</span>
+    </div>
+  }
+
+  @if (vm.user; as user) {
+    <div class="profile-layout">
+      <mat-card class="profile-card">
+        <div class="profile-header">
+          <div class="avatar" aria-hidden="true">
+            @if (user.avatar) {
+              <img [src]="user.avatar" [alt]="user.name + ' avatar'" class="avatar-img" />
+            } @else {
+              <span class="avatar-fallback">{{ initial(user) }}</span>
+            }
+          </div>
+          <div class="profile-identity">
+            <h2 class="profile-name">{{ user.name }}</h2>
+            <p class="profile-email">{{ user.email }}</p>
+            <div class="badges">
+              <app-status-badge [status]="user.role"></app-status-badge>
+              <app-status-badge [status]="user.status"></app-status-badge>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-body">
+          <dl class="details">
+            <div class="detail-row">
+              <dt>Name</dt>
+              <dd>{{ user.name }}</dd>
+            </div>
+            <div class="detail-row">
+              <dt>Email</dt>
+              <dd><a class="email-link" [href]="'mailto:' + user.email">{{ user.email }}</a></dd>
+            </div>
+            <div class="detail-row">
+              <dt>Role</dt>
+              <dd>{{ user.role }}</dd>
+            </div>
+            <div class="detail-row">
+              <dt>Status</dt>
+              <dd>{{ user.status }}</dd>
+            </div>
+            <div class="detail-row">
+              <dt>Slug</dt>
+              <dd>{{ user.slug }}</dd>
+            </div>
+            <div class="detail-row">
+              <dt>Member since</dt>
+              <dd>
+                <time [attr.datetime]="user.created_at">{{ user.created_at | date: 'longDate' }}</time>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </mat-card>
+
+      <mat-card class="bio-card">
+        <h3>About</h3>
+        <p class="bio-text">{{ bioText(user) }}</p>
+
+        <div class="profile-note" role="note">
+          <mat-icon aria-hidden="true">info</mat-icon>
+          <p>Profile editing is not available yet because no profile update service is wired up. Contact an administrator if your details need to change.</p>
+        </div>
+      </mat-card>
+    </div>
+  } @else {
+    <app-empty-state
+      icon="person_off"
+      title="No profile available"
+      message="You are not signed in, or your profile could not be loaded.">
+      <a mat-raised-button color="primary" routerLink="/admin/login">Go to sign in</a>
+    </app-empty-state>
+  }
 }

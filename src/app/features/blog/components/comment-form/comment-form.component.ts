@@ -15,6 +15,10 @@ import { MatInputModule } from '@angular/material/input';
 export class CommentFormComponent {
   /** Whether comments are enabled in site settings. */
   @Input() enabled = true;
+  /** True while the parent is submitting a comment. */
+  @Input() submitting = false;
+  /** Optional server error message. */
+  @Input() error = '';
   /** Emits the submitted comment fields. */
   @Output() readonly submitComment = new EventEmitter<{
     authorName: string;

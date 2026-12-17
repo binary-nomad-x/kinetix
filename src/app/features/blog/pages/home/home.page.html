@@ -1,13 +1,72 @@
-<section class="hero">
-  <h1>Practical Angular, shared clearly.</h1>
-  <p>Guides, patterns and notes from the Kinetix team.</p>
-  <a mat-raised-button color="primary" routerLink="/blog">Browse all posts</a>
-</section>
-<section>
-  <h2>Latest posts</h2>
-  <app-post-list [posts]="(latest$ | async)?.slice(0, 6) || []"></app-post-list>
-</section>
-<section class="signup">
-  <h2>Get new posts by email</h2>
+@if (posts$ | async; as posts) {
+  @if (posts.length) {
+    @if (featured$ | async; as hero) {
+      <section class="featured" aria-labelledby="featured-heading">
+        <div class="featured-copy">
+          <p class="kicker">Featured story</p>
+          <h1 id="featured-heading">{{ hero.title }}</h1>
+          <p class="featured-excerpt">{{ hero.excerpt }}</p>
+          <app-post-meta [post]="hero"></app-post-meta>
+          <a mat-raised-button color="primary" [routerLink]="['/blog/post', hero.slug]">
+            Read article <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+          </a>
+        </div>
+        @if (hero.featuredImage) {
+          <img class="featured-image" [src]="hero.featuredImage" [alt]="hero.title" />
+        } @else {
+          <div class="featured-placeholder" aria-hidden="true"><mat-icon>article</mat-icon></div>
+        }
+      </section>
+    }
+
+    <section class="latest" aria-labelledby="latest-heading">
+      <div class="section-heading">
+        <h2 id="latest-heading">Latest posts</h2>
+        <a mat-button routerLink="/blog">View all <mat-icon aria-hidden="true">arrow_forward</mat-icon></a>
+      </div>
+      <app-post-list [posts]="latest(posts)"></app-post-list>
+    </section>
+
+    @if (trending$ | async; as trending) {
+      @if (trending.length) {
+        <section class="trending" aria-labelledby="trending-heading">
+          <div class="section-heading">
+            <h2 id="trending-heading">Trending now</h2>
+            <mat-icon aria-hidden="true">trending_up</mat-icon>
+          </div>
+          <ol class="trending-list">
+            @for (post of trending; track post.id) {
+              <li>
+                <a [routerLink]="['/blog/post', post.slug]">
+                  <span class="trending-rank">{{ $index + 1 }}</span>
+                  <span class="trending-copy">
+                    <strong>{{ post.title }}</strong>
+                    <small>{{ post.views | number }} views · {{ post.readingTime }} min read</small>
+                  </span>
+                  <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+                </a>
+              </li>
+            }
+          </ol>
+        </section>
+      }
+    }
+  } @else {
+    <app-empty-state
+      icon="article"
+      title="No published posts yet"
+      message="Once posts are published they will appear here."
+      actionLabel="Browse the blog" (action)="browse()">
+    </app-empty-state>
+  }
+} @else {
+  <app-loading-spinner label="Loading articles…"></app-loading-spinner>
+}
+
+<section class="signup" aria-labelledby="signup-heading">
+  <div>
+    <h2 id="signup-heading">Get new posts by email</h2>
+    <p>Occasional guides and patterns, straight to your inbox.</p>
+  </div>
   <app-newsletter-form></app-newsletter-form>
 </section>

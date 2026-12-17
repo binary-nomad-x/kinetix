@@ -1,8 +1,31 @@
-<h2 mat-dialog-title>{{ data.title }}</h2>
-<mat-dialog-content>
-  <p>{{ data.message }}</p>
-</mat-dialog-content>
-<mat-dialog-actions align="end">
-  <button mat-button (click)="dialogRef.close(false)">{{ data.cancelLabel || 'Cancel' }}</button>
-  <button mat-raised-button color="warn" (click)="dialogRef.close(true)">{{ data.confirmLabel || 'Confirm' }}</button>
-</mat-dialog-actions>
+<div class="dialog-shell" [class]="'dialog-shell tone-' + tone" role="alertdialog" aria-modal="true">
+  <div class="dialog-header">
+    <span class="dialog-icon" aria-hidden="true">
+      <mat-icon>{{ icon }}</mat-icon>
+    </span>
+    <h2 mat-dialog-title>{{ data.title }}</h2>
+  </div>
+  <mat-dialog-content>
+    <p class="dialog-message">{{ data.message }}</p>
+    @if (data.detail) {
+      <p class="dialog-detail">{{ data.detail }}</p>
+    }
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" [disabled]="loading" (click)="cancel()">
+      {{ data.cancelLabel || 'Cancel' }}
+    </button>
+    <button
+      mat-flat-button
+      type="button"
+      class="confirm-button"
+      [color]="tone === 'primary' ? 'primary' : 'warn'"
+      [disabled]="loading"
+      (click)="confirm()">
+      @if (loading) {
+        <mat-progress-spinner mode="indeterminate" diameter="18" aria-label="Working"></mat-progress-spinner>
+      }
+      <span>{{ loading ? 'Working…' : data.confirmLabel || 'Confirm' }}</span>
+    </button>
+  </mat-dialog-actions>
+</div>
