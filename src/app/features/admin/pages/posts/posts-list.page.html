@@ -103,7 +103,7 @@
                 <td>
                   <div class="post-cell">
                     @if (post.featured_image) {
-                      <img [src]="post.featured_image" [alt]="post.title" loading="lazy" />
+                      <img [src]="post.featured_image" [alt]="post.title" loading="lazy" appImageFallback />
                     }
                     <div>
                       <a class="post-title" [routerLink]="['/admin/posts/edit', post.id]">{{ post.title }}</a>

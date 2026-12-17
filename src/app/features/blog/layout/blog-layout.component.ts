@@ -7,6 +7,7 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
 import { Store } from '@ngrx/store';
 import { selectSiteSettings } from '@features/settings';
 import { selectTheme, UiActions } from '@features/ui';
+import { ImageFallbackDirective } from '@shared/directives/image-fallback.directive';
 import { NewsletterFormComponent } from '../components';
 import { BlogDataService } from '../services';
 
@@ -23,6 +24,7 @@ import { BlogDataService } from '../services';
     RouterOutlet,
     MatButtonModule,
     MatIconModule,
+    ImageFallbackDirective,
     NewsletterFormComponent,
   ],
   templateUrl: './blog-layout.component.html',

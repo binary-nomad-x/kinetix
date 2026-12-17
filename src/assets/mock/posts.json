@@ -5,7 +5,7 @@
     "slug": "mastering-angular-17-standalone-components",
     "excerpt": "Mastering Angular 17 Standalone Components — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": null,
+    "featured_image": "https://picsum.photos/seed/mastering-angular-17-standalone-components/800/450",
     "category_id": "cat-01",
     "tag_ids": [
       "tag-01",
@@ -30,7 +30,7 @@
     "slug": "a-practical-guide-to-ngrx-entity-state",
     "excerpt": "A Practical Guide to NgRx Entity State — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": "https://picsum.photos/seed/post-02/1200/630",
+    "featured_image": "https://picsum.photos/seed/post-02/800/450",
     "category_id": "cat-03",
     "tag_ids": [
       "tag-02",
@@ -55,7 +55,7 @@
     "slug": "strict-typescript-beyond-the-basics",
     "excerpt": "Strict TypeScript: Beyond the Basics — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": "https://picsum.photos/seed/post-03/1200/630",
+    "featured_image": "https://picsum.photos/seed/post-03/800/450",
     "category_id": "cat-02",
     "tag_ids": [
       "tag-03",
@@ -80,7 +80,7 @@
     "slug": "rxjs-operators-every-angular-developer-should-know",
     "excerpt": "RxJS Operators Every Angular Developer Should Know — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": "https://picsum.photos/seed/post-04/1200/630",
+    "featured_image": "https://picsum.photos/seed/post-04/800/450",
     "category_id": "cat-05",
     "tag_ids": [
       "tag-04",
@@ -105,7 +105,7 @@
     "slug": "designing-responsive-admin-dashboards",
     "excerpt": "Designing Responsive Admin Dashboards — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": "https://picsum.photos/seed/post-05/1200/630",
+    "featured_image": "https://picsum.photos/seed/post-05/800/450",
     "category_id": "cat-04",
     "tag_ids": [
       "tag-05",
@@ -130,7 +130,7 @@
     "slug": "lazy-loading-routes-for-faster-apps",
     "excerpt": "Lazy Loading Routes for Faster Apps — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": null,
+    "featured_image": "https://picsum.photos/seed/lazy-loading-routes-for-faster-apps/800/450",
     "category_id": "cat-01",
     "tag_ids": [
       "tag-06",
@@ -155,7 +155,7 @@
     "slug": "reactive-forms-with-typed-controls",
     "excerpt": "Reactive Forms with Typed Controls — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": "https://picsum.photos/seed/post-07/1200/630",
+    "featured_image": "https://picsum.photos/seed/post-07/800/450",
     "category_id": "cat-01",
     "tag_ids": [
       "tag-07",
@@ -180,7 +180,7 @@
     "slug": "repository-pattern-for-frontend-data-layers",
     "excerpt": "Repository Pattern for Frontend Data Layers — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": "https://picsum.photos/seed/post-08/1200/630",
+    "featured_image": "https://picsum.photos/seed/post-08/800/450",
     "category_id": "cat-03",
     "tag_ids": [
       "tag-08",
@@ -205,7 +205,7 @@
     "slug": "accessible-components-with-angular-material",
     "excerpt": "Accessible Components with Angular Material — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": "https://picsum.photos/seed/post-09/1200/630",
+    "featured_image": "https://picsum.photos/seed/post-09/800/450",
     "category_id": "cat-04",
     "tag_ids": [
       "tag-09",
@@ -230,7 +230,7 @@
     "slug": "unit-testing-angular-services-with-jasmine",
     "excerpt": "Unit Testing Angular Services with Jasmine — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": "https://picsum.photos/seed/post-10/1200/630",
+    "featured_image": "https://picsum.photos/seed/post-10/800/450",
     "category_id": "cat-06",
     "tag_ids": [
       "tag-10",
@@ -255,7 +255,7 @@
     "slug": "understanding-signals-and-change-detection",
     "excerpt": "Understanding Signals and Change Detection — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": null,
+    "featured_image": "https://picsum.photos/seed/understanding-signals-and-change-detection/800/450",
     "category_id": "cat-01",
     "tag_ids": [
       "tag-11",
@@ -280,7 +280,7 @@
     "slug": "building-a-mock-http-layer-for-development",
     "excerpt": "Building a Mock HTTP Layer for Development — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": "https://picsum.photos/seed/post-12/1200/630",
+    "featured_image": "https://picsum.photos/seed/post-12/800/450",
     "category_id": "cat-06",
     "tag_ids": [
       "tag-12",
@@ -305,7 +305,7 @@
     "slug": "seo-best-practices-for-angular-spas",
     "excerpt": "SEO Best Practices for Angular SPAs — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": "https://picsum.photos/seed/post-13/1200/630",
+    "featured_image": "https://picsum.photos/seed/post-13/800/450",
     "category_id": "cat-05",
     "tag_ids": [
       "tag-13",
@@ -330,7 +330,7 @@
     "slug": "the-ultimate-angular-cli-cheat-sheet",
     "excerpt": "The Ultimate Angular CLI Cheat Sheet — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": "https://picsum.photos/seed/post-14/1200/630",
+    "featured_image": "https://picsum.photos/seed/post-14/800/450",
     "category_id": "cat-08",
     "tag_ids": [
       "tag-14",
@@ -355,7 +355,7 @@
     "slug": "managing-state-with-feature-slices",
     "excerpt": "Managing State with Feature Slices — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": "https://picsum.photos/seed/post-15/1200/630",
+    "featured_image": "https://picsum.photos/seed/post-15/800/450",
     "category_id": "cat-03",
     "tag_ids": [
       "tag-01",
@@ -380,7 +380,7 @@
     "slug": "debugging-common-rxjs-memory-leaks",
     "excerpt": "Debugging Common RxJS Memory Leaks — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": null,
+    "featured_image": "https://picsum.photos/seed/debugging-common-rxjs-memory-leaks/800/450",
     "category_id": "cat-05",
     "tag_ids": [
       "tag-02",
@@ -405,7 +405,7 @@
     "slug": "dark-mode-with-css-custom-properties",
     "excerpt": "Dark Mode with CSS Custom Properties — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": "https://picsum.photos/seed/post-17/1200/630",
+    "featured_image": "https://picsum.photos/seed/post-17/800/450",
     "category_id": "cat-04",
     "tag_ids": [
       "tag-03",
@@ -430,7 +430,7 @@
     "slug": "advanced-ngrx-effects-patterns",
     "excerpt": "Advanced NgRx Effects Patterns — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": "https://picsum.photos/seed/post-18/1200/630",
+    "featured_image": "https://picsum.photos/seed/post-18/800/450",
     "category_id": "cat-03",
     "tag_ids": [
       "tag-04",
@@ -455,7 +455,7 @@
     "slug": "content-projection-in-angular",
     "excerpt": "Content Projection in Angular — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": "https://picsum.photos/seed/post-19/1200/630",
+    "featured_image": "https://picsum.photos/seed/post-19/800/450",
     "category_id": "cat-01",
     "tag_ids": [
       "tag-05",
@@ -480,7 +480,7 @@
     "slug": "scheduling-posts-data-model-design",
     "excerpt": "Scheduling Posts: Data Model Design — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": "https://picsum.photos/seed/post-20/1200/630",
+    "featured_image": "https://picsum.photos/seed/post-20/800/450",
     "category_id": "cat-03",
     "tag_ids": [
       "tag-06",
@@ -505,7 +505,7 @@
     "slug": "introducing-the-new-material-theme",
     "excerpt": "Introducing the New Material Theme — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": null,
+    "featured_image": "https://picsum.photos/seed/introducing-the-new-material-theme/800/450",
     "category_id": "cat-08",
     "tag_ids": [
       "tag-07",
@@ -530,7 +530,7 @@
     "slug": "why-i-switched-to-feature-folders",
     "excerpt": "Why I Switched to Feature Folders — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": "https://picsum.photos/seed/post-22/1200/630",
+    "featured_image": "https://picsum.photos/seed/post-22/800/450",
     "category_id": "cat-07",
     "tag_ids": [
       "tag-08",
@@ -555,7 +555,7 @@
     "slug": "my-angular-learning-roadmap",
     "excerpt": "My Angular Learning Roadmap — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": "https://picsum.photos/seed/post-23/1200/630",
+    "featured_image": "https://picsum.photos/seed/post-23/800/450",
     "category_id": "cat-07",
     "tag_ids": [
       "tag-09",
@@ -580,7 +580,7 @@
     "slug": "measuring-frontend-performance",
     "excerpt": "Measuring Frontend Performance — a practical, hands-on guide with examples you can apply to your own Angular projects today.",
     "description": "<p>This article walks through the concepts step by step, with real-world examples and tips learned from production applications.</p><h2>Why it matters</h2><p>Understanding the underlying model helps you make better architectural decisions and avoid common pitfalls.</p><h2>Getting started</h2><pre><code>npm install &amp;&amp; npm start</code></pre><p>Apply the patterns incrementally and verify each change with the test suite.</p>",
-    "featured_image": "https://picsum.photos/seed/post-24/1200/630",
+    "featured_image": "https://picsum.photos/seed/post-24/800/450",
     "category_id": "cat-08",
     "tag_ids": [
       "tag-10",

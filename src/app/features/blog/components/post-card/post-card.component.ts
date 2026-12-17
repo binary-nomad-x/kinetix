@@ -1,13 +1,14 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ImageFallbackDirective } from '@shared/directives/image-fallback.directive';
 import { BlogPostView } from '../../models';
 
 /** Flat story row used on the home page and all list views. */
 @Component({
   selector: 'app-post-card',
   standalone: true,
-  imports: [DatePipe, DecimalPipe, RouterLink],
+  imports: [DatePipe, DecimalPipe, RouterLink, ImageFallbackDirective],
   templateUrl: './post-card.component.html',
   styleUrl: './post-card.component.css',
 })

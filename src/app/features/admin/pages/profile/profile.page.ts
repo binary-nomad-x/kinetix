@@ -9,6 +9,7 @@ import { Store } from '@ngrx/store';
 import { catchError, map, of, startWith } from 'rxjs';
 import { AuthService } from '@core/services';
 import { EmptyStateComponent, PageHeaderComponent, StatusBadgeComponent } from '@shared/components';
+import { ImageFallbackDirective } from '@shared/directives/image-fallback.directive';
 import { selectCurrentUser } from '@features/auth';
 import { User } from '@features/users';
 
@@ -32,6 +33,7 @@ interface ProfileViewModel {
     MatIconModule,
     MatProgressBarModule,
     EmptyStateComponent,
+    ImageFallbackDirective,
     PageHeaderComponent,
     StatusBadgeComponent,
   ],
