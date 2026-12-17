@@ -1,5 +1,7 @@
 # PROJECT_CONTEXT
 
+> Last updated: 2026-12-17 — public blog visual migration to a The Hacker News-inspired flat news layout completed (Phases 1–4). Routes, data, state and behavior are unchanged; design tokens are documented in `.ai/DESIGN_REFERENCE.md`.
+
 ## Project
 - **Name:** Kinetix
 - **Type:** Angular 17 frontend-only blog platform / blog management system

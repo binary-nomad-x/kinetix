@@ -600,6 +600,80 @@ button.mat-mdc-icon-button:focus-visible {
   border-color: var(--kx-blog-border);
 }
 
+/* Dark theme: blog components use the aliases set on .blog-shell.dark. */
+.blog-shell.dark {
+  color: #e5e7eb;
+}
+
+.blog-shell :focus-visible {
+  outline-color: var(--blog-primary, var(--kx-blog-link));
+}
+
+.blog-shell.dark app-page-header .page-header,
+.blog-shell.dark app-pagination .pagination {
+  border-color: #334155;
+}
+
+.blog-shell.dark app-page-header .page-header h1,
+.blog-shell.dark .rich-content h1,
+.blog-shell.dark .rich-content h2,
+.blog-shell.dark .rich-content h3,
+.blog-shell.dark .rich-content h4,
+.blog-shell.dark .rich-content h5,
+.blog-shell.dark .rich-content h6,
+.blog-shell.dark .rich-content strong {
+  color: #e5e7eb;
+}
+
+.blog-shell.dark .rich-content {
+  color: #cbd5e1;
+}
+
+.blog-shell.dark .rich-content a,
+.blog-shell.dark .rich-content li::marker {
+  color: #a5b4fc;
+}
+
+.blog-shell.dark .rich-content blockquote {
+  border-left-color: #a5b4fc;
+  background: #172033;
+  color: #e5e7eb;
+}
+
+.blog-shell.dark .rich-content th {
+  background: #172033;
+}
+
+.blog-shell.dark app-empty-state .empty-state {
+  border-color: #334155;
+  background: #172033;
+  color: #cbd5e1;
+}
+
+.blog-shell.dark app-empty-state .empty-state h3 {
+  color: #e5e7eb;
+}
+
+.blog-shell.dark app-pagination .pagination button.active {
+  color: #e5e7eb;
+}
+
+.blog-shell.dark .section-heading h2,
+.blog-shell.dark .section-title,
+.blog-shell.dark .facets,
+.blog-shell.dark .related {
+  border-bottom-color: #a5b4fc;
+}
+
+.blog-shell.dark .sidebar-heading {
+  border-bottom-color: #a5b4fc;
+}
+
+.blog-shell app-loading-spinner {
+  display: block;
+  padding: 3rem 0;
+}
+
 @media (max-width: 720px) {
   .blog-shell app-page-header .page-header h1 {
     font-size: 26px;

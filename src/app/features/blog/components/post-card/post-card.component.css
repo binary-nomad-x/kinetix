@@ -75,10 +75,14 @@
 }
 
 .title-link:hover,
-.title-link:focus-visible,
-.image-link:hover .post-image {
+.title-link:focus-visible {
   color: var(--blog-primary, var(--kx-blog-link));
   text-decoration: underline;
+}
+
+.image-link:hover .post-image,
+.image-link:focus-visible .post-image {
+  opacity: 0.9;
 }
 
 .meta-line {
